@@ -248,7 +248,13 @@ const getEvaluation = (
 		due_at: isInPlan
 			? String(now + (index % 3 === 1 ? -1 : 1) * 24 * hour)
 			: undefined,
-		scorecard: isCompleted ? getLookup('Scorecard', index % 2) : undefined,
+		scorecard:
+			isCompleted || (isInPlan && status === InteractionStatus.Pending)
+				? {
+						...getLookup('Scorecard', index % 2),
+						allow_change: isInPlan ? index % 3 !== 0 : undefined,
+					}
+				: undefined,
 		score: isCompleted ? 50 + ((index * 13) % 51) : undefined,
 		rated_at: isCompleted ? String(createdAt + 2 * hour) : undefined,
 		skip_reason: isSkipped ? 'Not relevant' : undefined,
@@ -296,7 +302,7 @@ export const interactionsMock = Array.from(
 					? getLookup('Contact', index % 4)
 					: undefined,
 			agent,
-			team: getLookup('Team', index % 2),
+			team: getLookup('Team', index % 3),
 			source: isChat
 				? {
 						id: '9',
