@@ -6,11 +6,13 @@
         {{ answeredCount }}/{{ group.questions.length }}
       </wt-chip>
     </template>
-    <evaluation-card-criterion
-      v-for="question of group.questions"
-      :key="question.id"
-      :question="question"
-    />
+    <div class="evaluation-card-criteria-group__criteria">
+      <evaluation-card-criterion
+        v-for="question of group.questions"
+        :key="question.id"
+        :question="question"
+      />
+    </div>
   </wt-expansion-panel>
 </template>
 
@@ -38,3 +40,12 @@ const answeredCount = computed(
 		).length,
 );
 </script>
+
+<style scoped>
+.evaluation-card-criteria-group__criteria {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-xs);
+}
+</style>
