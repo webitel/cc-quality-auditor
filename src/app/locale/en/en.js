@@ -79,6 +79,16 @@ export default {
 			postprocessing: 'Postprocessing',
 			empty: 'There is no information yet',
 		},
+		addComment: 'Add a comment',
+		clearSection: 'Clear section',
+		writeComment: 'Write your comment',
+		criterionDescription: 'Criterion description',
+		changeScorecard: {
+			action: 'Change',
+			title: 'Change scorecard',
+			popupDescription:
+				"Do you want to change the scorecard? Your answers for the current scorecard will be cleared. This can't be undone.",
+		},
 	},
 	startPage: {
 		interactions: {

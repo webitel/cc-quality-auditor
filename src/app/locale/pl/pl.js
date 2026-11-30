@@ -80,6 +80,16 @@ export default {
 			postprocessing: 'Po zakończeniu',
 			empty: 'Brak informacji',
 		},
+		addComment: 'Dodaj komentarz',
+		clearSection: 'Wyczyść odpowiedź',
+		writeComment: 'Napisz komentarz',
+		criterionDescription: 'Opis kryterium',
+		changeScorecard: {
+			action: 'Zmień',
+			title: 'Zmień arkusz ocen',
+			popupDescription:
+				'Czy chcesz zmienić arkusz ocen? Odpowiedzi w bieżącym arkuszu zostaną wyczyszczone. Tej operacji nie można cofnąć.',
+		},
 	},
 	startPage: {
 		interactions: {
