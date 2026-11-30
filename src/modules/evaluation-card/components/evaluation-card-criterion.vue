@@ -27,6 +27,11 @@
         icon="clear"
         @click="clearAnswer"
       />
+      <wt-icon-btn
+        v-if="question.description"
+        icon="rounded-info"
+        @click="isDescriptionOpened = true"
+      />
     </div>
     <component
       :is="AnswerComponents[question.type]"
@@ -43,6 +48,11 @@
       :required="isCommentRequired"
       autoresize
     />
+    <evaluation-card-criterion-description-popup
+      v-if="isDescriptionOpened"
+      :description="question.description"
+      @close="isDescriptionOpened = false"
+    />
   </div>
 </template>
 
@@ -56,6 +66,7 @@ import { computed, ref } from 'vue';
 
 import { useEvaluationCardStore } from '../stores/evaluationCardStore';
 import type { EvaluationCardCriterion } from '../types/evaluationCardCriterion';
+import EvaluationCardCriterionDescriptionPopup from './evaluation-card-criterion-description-popup.vue';
 
 const { question } = defineProps<{
 	question: EvaluationCardCriterion;
@@ -68,6 +79,7 @@ const index = scorecard.value.questions.indexOf(question);
 const answer = computed(() => answers.value[index]);
 
 const isCommentOpened = ref(false);
+const isDescriptionOpened = ref(false);
 
 const AnswerComponents = {
 	[EngineAuditQuestionType.QuestionScore]: AuditFormQuestionScore,
