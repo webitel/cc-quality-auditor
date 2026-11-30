@@ -12,6 +12,14 @@ export default {
 		usedScorecardCantEdit:
 			'Сауалнамада бағалар бар, оны өңдеуге болмайды. Оны ашып, көшірме жасау үшін БАСҚАША САҚТАУ пайдаланыңыз.',
 		usedScorecardCantDelete: 'Сауалнама пайдаланылуда, оны жоюға болмайды.',
+		interactionType: 'Өзара әрекеттесу түрі',
+		interactionTypes: {
+			[ChannelType.Call]: 'Қоңырау',
+			[ChannelType.Chat]: 'Чат',
+			[ChannelType.Email]: 'Email',
+		},
+		noPositiveRequiredCriterion:
+			'Ең жоғары бағасы 0-ден асатын кемінде бір міндетті критерий қосыңыз.',
 	},
 	interactions: {
 		allInteractions: 'Барлық өзара әрекеттер',

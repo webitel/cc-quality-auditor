@@ -12,6 +12,14 @@ export default {
 		usedScorecardCantEdit:
 			'Анкета має оцінки, її не можна редагувати. Відкрийте її і скористайтеся ЗБЕРЕГТИ ЯК, щоб створити копію.',
 		usedScorecardCantDelete: 'Анкета використовується, її не можна видалити.',
+		interactionType: 'Тип взаємодії',
+		interactionTypes: {
+			[ChannelType.Call]: 'Дзвінок',
+			[ChannelType.Chat]: 'Чат',
+			[ChannelType.Email]: 'Email',
+		},
+		noPositiveRequiredCriterion:
+			'Додайте хоча б один обов’язковий критерій з максимальним балом більше 0.',
 	},
 	interactions: {
 		allInteractions: 'Усі взаємодії',
