@@ -251,7 +251,8 @@ const getEvaluation = (
 		scorecard:
 			isCompleted || (isInPlan && status === InteractionStatus.Pending)
 				? {
-						...getLookup('Scorecard', index % 2),
+						id: `${9001 + (index % 2)}`,
+						name: `Scorecard ${(index % 2) + 1}`,
 						allow_change: isInPlan ? index % 3 !== 0 : undefined,
 					}
 				: undefined,
