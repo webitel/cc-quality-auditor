@@ -15,7 +15,7 @@
     </div>
     <component
       :is="AnswerComponents[question.type]"
-      v-model:answer="answer"
+      v-model:answer="answers[index]"
       :question="question"
       mode="read"
     />
@@ -23,21 +23,23 @@
 </template>
 
 <script setup lang="ts">
-import type {
-	EngineQuestion,
-	EngineQuestionAnswer,
-} from '@webitel/api-services/gen/models';
+import type { EngineQuestion } from '@webitel/api-services/gen/models';
 import { EngineAuditQuestionType } from '@webitel/api-services/gen/models';
 import AuditFormQuestionOptions from '@webitel/ui-sdk/src/modules/AuditForm/components/form-questions/options/audit-form-question-options.vue';
 import AuditFormQuestionScore from '@webitel/ui-sdk/src/modules/AuditForm/components/form-questions/score/audit-form-question-score.vue';
 import AuditFormQuestionYes from '@webitel/ui-sdk/src/modules/AuditForm/components/form-questions/yes/audit-form-question-yes.vue';
+import { storeToRefs } from 'pinia';
 import { computed } from 'vue';
+
+import { useEvaluationCardStore } from '../stores/evaluationCardStore';
 
 const { question } = defineProps<{
 	question: EngineQuestion;
 }>();
 
-const answer = defineModel<EngineQuestionAnswer>('answer');
+const { scorecard, answers } = storeToRefs(useEvaluationCardStore());
+
+const index = scorecard.value.questions.indexOf(question);
 
 const AnswerComponents = {
 	[EngineAuditQuestionType.QuestionScore]: AuditFormQuestionScore,

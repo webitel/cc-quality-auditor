@@ -1,7 +1,4 @@
-import type {
-	EngineAuditForm,
-	EngineQuestionAnswer,
-} from '@webitel/api-services/gen/models';
+import type { EngineQuestionAnswer } from '@webitel/api-services/gen/models';
 import { defineStore } from 'pinia';
 import { ref } from 'vue';
 
@@ -10,13 +7,14 @@ import type {
 	InteractionKey,
 	InteractionResponseItem,
 } from '../../interactions/types/interaction';
+import type { EvaluationCardScorecard } from '../types/evaluationCardScorecard';
 
 export const useEvaluationCardStore = defineStore(
 	'audit/evaluation-card',
 	() => {
 		const interaction = ref<InteractionResponseItem | null>(null);
 		const isLoading = ref(false);
-		const scorecard = ref<EngineAuditForm | null>(null);
+		const scorecard = ref<EvaluationCardScorecard | null>(null);
 		const answers = ref<EngineQuestionAnswer[]>([]);
 
 		const refreshInteraction = async (key: InteractionKey) => {

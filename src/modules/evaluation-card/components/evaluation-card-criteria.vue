@@ -1,26 +1,41 @@
 <template>
   <div class="evaluation-card-criteria">
-    <evaluation-card-criterion
-      v-for="(question, index) of questions"
-      :key="index"
-      v-model:answer="answers[index]"
-      :question="question"
-    />
+    <template
+      v-for="item of items"
+      :key="item.id"
+    >
+      <evaluation-card-criteria-group
+        v-if="isGroupItem(item)"
+        :group="item"
+      />
+      <evaluation-card-criterion
+        v-else
+        :question="item"
+      />
+    </template>
   </div>
 </template>
 
 <script setup lang="ts">
-import type { EngineQuestion } from '@webitel/api-services/gen/models';
-import { storeToRefs } from 'pinia';
+import type {
+	AuditFormGroupModel,
+	AuditFormQuestionModel,
+} from '@webitel/ui-sdk/src/modules/AuditForm/scripts/criteriaTree';
+import {
+	isGroupItem,
+	toTree,
+} from '@webitel/ui-sdk/src/modules/AuditForm/scripts/criteriaTree';
+import { computed } from 'vue';
 
-import { useEvaluationCardStore } from '../stores/evaluationCardStore';
+import EvaluationCardCriteriaGroup from './evaluation-card-criteria-group.vue';
 import EvaluationCardCriterion from './evaluation-card-criterion.vue';
 
-defineProps<{
-	questions: EngineQuestion[];
+const { questions, groups } = defineProps<{
+	questions: AuditFormQuestionModel[];
+	groups: AuditFormGroupModel[];
 }>();
 
-const { answers } = storeToRefs(useEvaluationCardStore());
+const items = computed(() => toTree(groups, questions));
 </script>
 
 <style scoped>

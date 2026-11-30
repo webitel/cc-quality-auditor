@@ -15,6 +15,7 @@
     <evaluation-card-criteria
       v-else
       :questions="scorecard.questions"
+      :groups="scorecard.criteriaGroups"
     />
   </section>
 </template>
