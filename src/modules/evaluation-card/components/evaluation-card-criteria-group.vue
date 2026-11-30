@@ -2,6 +2,8 @@
   <wt-expansion-panel is-card>
     <template #title>
       {{ group.name }}
+    </template>
+    <template #actions>
       <wt-chip :color="ChipColor.SECONDARY">
         {{ answeredCount }}/{{ group.questions.length }}
       </wt-chip>
