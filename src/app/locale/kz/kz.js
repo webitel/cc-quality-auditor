@@ -60,6 +60,7 @@ export default {
 			[EvaluationCardTab.ScreenRecording]: 'Экран жазбасы',
 		},
 		evaluation: 'Бағалау',
+		selectScorecard: 'Бағалауды бастау үшін сауалнаманы таңдаңыз',
 		skip: {
 			action: 'Өткізіп жіберу',
 			title: 'Өзара әрекетті өткізіп жіберу',
