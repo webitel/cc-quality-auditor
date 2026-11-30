@@ -1,4 +1,7 @@
-import type { EngineLookup } from '@webitel/api-services/gen/models';
+import type {
+	EngineAuditForm,
+	EngineQuestionAnswer,
+} from '@webitel/api-services/gen/models';
 import { defineStore } from 'pinia';
 import { ref } from 'vue';
 
@@ -13,7 +16,8 @@ export const useEvaluationCardStore = defineStore(
 	() => {
 		const interaction = ref<InteractionResponseItem | null>(null);
 		const isLoading = ref(false);
-		const scorecard = ref<EngineLookup | null>(null);
+		const scorecard = ref<EngineAuditForm | null>(null);
+		const answers = ref<EngineQuestionAnswer[]>([]);
 
 		const refreshInteraction = async (key: InteractionKey) => {
 			interaction.value = await InteractionsAPIRepository.getInteraction(key);
@@ -22,6 +26,7 @@ export const useEvaluationCardStore = defineStore(
 		const loadInteraction = async (key: InteractionKey) => {
 			isLoading.value = true;
 			scorecard.value = null;
+			answers.value = [];
 			try {
 				await refreshInteraction(key);
 			} finally {
@@ -33,6 +38,7 @@ export const useEvaluationCardStore = defineStore(
 			interaction,
 			isLoading,
 			scorecard,
+			answers,
 			loadInteraction,
 			refreshInteraction,
 		};

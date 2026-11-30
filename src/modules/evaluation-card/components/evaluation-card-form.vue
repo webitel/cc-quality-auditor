@@ -12,6 +12,10 @@
       :image="darkMode ? EvaluationUnavailableDark : EvaluationUnavailableLight"
       :text="t('evaluationCard.selectScorecard')"
     />
+    <evaluation-card-criteria
+      v-else
+      :questions="scorecard.questions"
+    />
   </section>
 </template>
 
@@ -25,6 +29,7 @@ import { useAppearanceStore } from '../../appearance/stores/appearanceStore';
 import EvaluationUnavailableDark from '../assets/evaluation-unavailable-dark.svg';
 import EvaluationUnavailableLight from '../assets/evaluation-unavailable-light.svg';
 import { useEvaluationCardStore } from '../stores/evaluationCardStore';
+import EvaluationCardCriteria from './evaluation-card-criteria.vue';
 
 const { t } = useI18n();
 
@@ -40,6 +45,12 @@ const loadScorecards = (
 ) =>
 	AuditFormsAPI.getLookup({
 		...params,
+		fields: [
+			'id',
+			'name',
+			'questions',
+			'criteria_groups',
+		],
 		enabled: true,
 		active: true,
 		teamId: [
@@ -48,8 +59,11 @@ const loadScorecards = (
 	});
 
 const selectInitialScorecard = async () => {
-	scorecard.value = interaction.value?.evaluation?.scorecard ?? null;
-	if (!scorecard.value) {
+	if (interaction.value?.evaluation?.scorecard) {
+		scorecard.value = await AuditFormsAPI.get({
+			itemId: interaction.value.evaluation.scorecard.id,
+		});
+	} else {
 		const { items } = await loadScorecards({
 			size: 2,
 		});
