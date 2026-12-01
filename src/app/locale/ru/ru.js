@@ -99,6 +99,14 @@ export default {
 			position: '{n} из {m}',
 			saveAndNext: 'Сохранить и следующая',
 		},
+		result: {
+			mandatory: 'Обязательные',
+			optional: 'Опциональные',
+			selectYes: 'Выбор «Да»',
+			criticalViolations: 'Критические нарушения',
+			editedBy: 'Изменено',
+			less: 'Меньше',
+		},
 	},
 	startPage: {
 		interactions: {

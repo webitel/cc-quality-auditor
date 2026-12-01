@@ -99,6 +99,14 @@ export default {
 			position: '{n} din {m}',
 			saveAndNext: 'Salvează și următoarea',
 		},
+		result: {
+			mandatory: 'Obligatoriu',
+			optional: 'Opțional',
+			selectYes: 'Selectați «Da»',
+			criticalViolations: 'Încălcări critice',
+			editedBy: 'Editat de',
+			less: 'Mai puțin',
+		},
 	},
 	startPage: {
 		interactions: {

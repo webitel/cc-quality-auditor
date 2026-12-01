@@ -99,6 +99,14 @@ export default {
 			position: '{m} ішінен {n}',
 			saveAndNext: 'Сақтау және келесі',
 		},
+		result: {
+			mandatory: 'Міндетті',
+			optional: 'Қосымша',
+			selectYes: '«Иә» таңдау',
+			criticalViolations: 'Сыни бұзушылықтар',
+			editedBy: 'Өзгерткен',
+			less: 'Азырақ',
+		},
 	},
 	startPage: {
 		interactions: {

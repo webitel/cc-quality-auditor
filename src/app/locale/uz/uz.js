@@ -100,6 +100,14 @@ export default {
 			position: '{m} tadan {n}',
 			saveAndNext: 'Saqlash va keyingisi',
 		},
+		result: {
+			mandatory: 'Majburiy',
+			optional: 'Ixtiyoriy',
+			selectYes: '"Ha" ni tanlang',
+			criticalViolations: 'Muhim buzilishlar',
+			editedBy: 'Tahrirlagan',
+			less: 'Kamroq',
+		},
 	},
 	startPage: {
 		interactions: {

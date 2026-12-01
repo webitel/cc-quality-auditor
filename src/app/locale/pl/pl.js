@@ -100,6 +100,14 @@ export default {
 			position: '{n} z {m}',
 			saveAndNext: 'Zapisz i następna',
 		},
+		result: {
+			mandatory: 'Obowiązkowe',
+			optional: 'Opcjonalne',
+			selectYes: 'Wybierz „Tak”',
+			criticalViolations: 'Krytyczne naruszenia',
+			editedBy: 'Edytowane przez',
+			less: 'Mniej',
+		},
 	},
 	startPage: {
 		interactions: {

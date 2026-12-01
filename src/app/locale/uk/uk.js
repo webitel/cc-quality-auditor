@@ -98,6 +98,14 @@ export default {
 			position: '{n} з {m}',
 			saveAndNext: 'Зберегти й наступна',
 		},
+		result: {
+			mandatory: "Обов'язкові",
+			optional: 'Опціональні',
+			selectYes: 'Вибір «Так»',
+			criticalViolations: 'Критичні порушення',
+			editedBy: 'Змінено',
+			less: 'Менше',
+		},
 	},
 	startPage: {
 		interactions: {
