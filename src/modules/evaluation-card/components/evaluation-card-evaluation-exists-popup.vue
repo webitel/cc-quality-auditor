@@ -36,6 +36,7 @@ const emit = defineEmits<{
   flex-direction: column;
   align-items: center;
   gap: var(--spacing-xs);
+  padding: var(--spacing-lg) 0;
   text-align: center;
 }
 </style>
