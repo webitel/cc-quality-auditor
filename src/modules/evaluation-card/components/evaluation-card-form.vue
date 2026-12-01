@@ -47,6 +47,10 @@
       @change="setScorecard(nextScorecard)"
       @close="nextScorecard = null"
     />
+    <evaluation-card-evaluation-exists-popup
+      v-if="isExistsPopupOpened"
+      @close="isExistsPopupOpened = false"
+    />
   </section>
 </template>
 
@@ -65,6 +69,7 @@ import { useEvaluationCardStore } from '../stores/evaluationCardStore';
 import type { EvaluationCardScorecard } from '../types/evaluationCardScorecard';
 import EvaluationCardChangeScorecardPopup from './evaluation-card-change-scorecard-popup.vue';
 import EvaluationCardCriteria from './evaluation-card-criteria.vue';
+import EvaluationCardEvaluationExistsPopup from './evaluation-card-evaluation-exists-popup.vue';
 
 const { t } = useI18n();
 
@@ -149,11 +154,14 @@ const clear = () => {
 };
 
 const isLoading = ref(false);
+const isExistsPopupOpened = ref(false);
 
 const save = async () => {
 	try {
 		isLoading.value = true;
 		await evaluationCardStore.saveEvaluation();
+	} catch (err) {
+		isExistsPopupOpened.value = err.status === 409;
 	} finally {
 		isLoading.value = false;
 	}
