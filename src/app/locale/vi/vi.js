@@ -96,6 +96,10 @@ export default {
 			popupDescription:
 				'Tương tác này đã được đánh giá. Một người dùng khác đã lưu đánh giá cho tương tác này trong khi bạn đang thực hiện. Các thay đổi của bạn chưa được lưu.',
 		},
+		queue: {
+			position: '{n} trên {m}',
+			saveAndNext: 'Lưu và tiếp theo',
+		},
 	},
 	startPage: {
 		interactions: {
