@@ -52,7 +52,7 @@ import { InteractionStatus } from '@webitel/api-services/enums';
 import { useClose } from '@webitel/ui-sdk/composables';
 import { WtApplication, WtObject } from '@webitel/ui-sdk/enums';
 import { storeToRefs } from 'pinia';
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
 
@@ -110,12 +110,17 @@ const path = computed(() => [
 ]);
 
 const loadRouteInteraction = () =>
-	evaluationCardStore.loadInteraction({
-		type: InteractionType[route.params.type as string],
-		id: route.params.id as string,
-	});
+	evaluationCardStore.loadInteraction(
+		{
+			type: InteractionType[route.params.type as string],
+			id: route.params.id,
+		},
+		route.query.queue,
+	);
 
-loadRouteInteraction();
+watch(() => route.params.id, loadRouteInteraction, {
+	immediate: true,
+});
 </script>
 
 <style scoped>

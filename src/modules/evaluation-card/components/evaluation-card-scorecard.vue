@@ -1,8 +1,11 @@
 <template>
   <section class="evaluation-card-scorecard">
-    <h2 class="evaluation-card-scorecard__title typo-body-1-bold">
-      {{ t('evaluationCard.evaluation') }}
-    </h2>
+    <header class="evaluation-card-scorecard__header">
+      <h2 class="typo-body-1-bold">
+        {{ t('evaluationCard.evaluation') }}
+      </h2>
+      <evaluation-card-queue-navigation v-if="interaction?.queue" />
+    </header>
     <template v-if="interaction">
       <opened-evaluation-unavailable
         v-if="isUnavailable"
@@ -30,6 +33,7 @@ import InteractionsAssignPopup from '../../interactions/components/interactions-
 import { useUserinfoStore } from '../../userinfo/userInfoStore';
 import { useEvaluationCardStore } from '../stores/evaluationCardStore';
 import EvaluationCardForm from './evaluation-card-form.vue';
+import EvaluationCardQueueNavigation from './evaluation-card-queue-navigation.vue';
 import OpenedEvaluationUnavailable from './opened-evaluation-unavailable.vue';
 
 const { t } = useI18n();
@@ -67,5 +71,12 @@ const handleAssigned = () => {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-sm);
+}
+
+.evaluation-card-scorecard__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-xs);
 }
 </style>
