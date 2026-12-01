@@ -40,7 +40,7 @@
         v-if="isSkipPopupOpened"
         :evaluation-id="interaction.evaluation.id"
         @close="isSkipPopupOpened = false"
-        @skipped="close"
+        @skipped="handleSkipped"
       />
     </template>
   </wt-page-wrapper>
@@ -60,6 +60,7 @@ import { useUserAccessControl } from '../../../app/composables/useUserAccessCont
 import RoutePaths from '../../../app/router/_internals/RoutePaths.enum';
 import { InteractionType } from '../../interactions/enums/InteractionType.enum';
 import { useUserinfoStore } from '../../userinfo/userInfoStore';
+import { useEvaluationQueueNavigation } from '../composables/useEvaluationQueueNavigation';
 import { useEvaluationCardStore } from '../stores/evaluationCardStore';
 import EvaluationCardScorecard from './evaluation-card-scorecard.vue';
 import EvaluationCardSkipPopup from './evaluation-card-skip-popup.vue';
@@ -78,7 +79,15 @@ const { hasReadAccess, hasCreateAccess } = useUserAccessControl(
 	WtObject.AuditRating,
 );
 
+const { openQueueInteraction } = useEvaluationQueueNavigation();
+
 const isSkipPopupOpened = ref(false);
+
+const handleSkipped = () => {
+	isSkipPopupOpened.value = false;
+	const next = interaction.value.queue?.next;
+	return next ? openQueueInteraction(next) : close();
+};
 
 const isSkipAvailable = computed(
 	() =>

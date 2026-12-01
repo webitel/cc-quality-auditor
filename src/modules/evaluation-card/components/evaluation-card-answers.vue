@@ -11,10 +11,21 @@
     />
     <div class="evaluation-card-answers__actions">
       <div v-tooltip="!isValid && t('evaluationCard.save.answerAllRequired')">
-        <wt-button
+        <wt-button-select
+          v-if="interaction.queue?.next"
           :disabled="!isValid || !hasCreateAccess"
           :loading="isLoading"
-          @click="save"
+          :options="[{ text: t('evaluationCard.queue.saveAndNext') }]"
+          @click="save()"
+          @click:option="save(interaction.queue.next)"
+        >
+          {{ t('reusable.save') }}
+        </wt-button-select>
+        <wt-button
+          v-else
+          :disabled="!isValid || !hasCreateAccess"
+          :loading="isLoading"
+          @click="save()"
         >
           {{ t('reusable.save') }}
         </wt-button>
@@ -42,6 +53,8 @@ import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { useUserAccessControl } from '../../../app/composables/useUserAccessControl';
+import type { InteractionKey } from '../../interactions/types/interaction';
+import { useEvaluationQueueNavigation } from '../composables/useEvaluationQueueNavigation';
 import { requiresComment } from '../scripts/requiresComment';
 import { useEvaluationCardStore } from '../stores/evaluationCardStore';
 import EvaluationCardCriteria from './evaluation-card-criteria.vue';
@@ -50,9 +63,10 @@ import EvaluationCardEvaluationExistsPopup from './evaluation-card-evaluation-ex
 const { t } = useI18n();
 
 const evaluationCardStore = useEvaluationCardStore();
-const { scorecard, answers, comment, hasAnswers } =
+const { interaction, scorecard, answers, comment, hasAnswers } =
 	storeToRefs(evaluationCardStore);
 const { hasCreateAccess } = useUserAccessControl(WtObject.AuditRating);
+const { openQueueInteraction } = useEvaluationQueueNavigation();
 
 const isValid = computed(() =>
 	scorecard.value.questions.every((question, index) => {
@@ -69,10 +83,11 @@ const isValid = computed(() =>
 const isLoading = ref(false);
 const isExistsPopupOpened = ref(false);
 
-const save = async () => {
+const save = async (next?: InteractionKey) => {
 	try {
 		isLoading.value = true;
 		await evaluationCardStore.saveEvaluation();
+		if (next) openQueueInteraction(next);
 	} catch (err) {
 		isExistsPopupOpened.value = err.status === 409;
 	} finally {
