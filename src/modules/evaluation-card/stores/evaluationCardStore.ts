@@ -34,6 +34,22 @@ export const useEvaluationCardStore = defineStore(
 			}
 		};
 
+		const saveEvaluation = async () => {
+			const { type, id } = interaction.value;
+			await InteractionsAPIRepository.saveEvaluation({
+				interaction: {
+					type,
+					id,
+				},
+				scorecardId: scorecard.value.id,
+				answers: answers.value,
+				comment: comment.value,
+			});
+			answers.value = [];
+			comment.value = '';
+			await refreshInteraction(interaction.value);
+		};
+
 		return {
 			interaction,
 			isLoading,
@@ -42,6 +58,7 @@ export const useEvaluationCardStore = defineStore(
 			comment,
 			loadInteraction,
 			refreshInteraction,
+			saveEvaluation,
 		};
 	},
 );

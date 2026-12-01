@@ -25,7 +25,11 @@
       />
       <div class="evaluation-card-form__actions">
         <div v-tooltip="!isValid && t('evaluationCard.save.answerAllRequired')">
-          <wt-button :disabled="!isValid">
+          <wt-button
+            :disabled="!isValid"
+            :loading="isLoading"
+            @click="save"
+          >
             {{ t('reusable.save') }}
           </wt-button>
         </div>
@@ -64,9 +68,9 @@ import EvaluationCardCriteria from './evaluation-card-criteria.vue';
 
 const { t } = useI18n();
 
-const { interaction, scorecard, answers, comment } = storeToRefs(
-	useEvaluationCardStore(),
-);
+const evaluationCardStore = useEvaluationCardStore();
+const { interaction, scorecard, answers, comment } =
+	storeToRefs(evaluationCardStore);
 const { darkMode } = storeToRefs(useAppearanceStore());
 
 const isScorecardLocked = computed(
@@ -142,6 +146,17 @@ const hasAnswers = computed(() =>
 const clear = () => {
 	answers.value = [];
 	comment.value = '';
+};
+
+const isLoading = ref(false);
+
+const save = async () => {
+	try {
+		isLoading.value = true;
+		await evaluationCardStore.saveEvaluation();
+	} finally {
+		isLoading.value = false;
+	}
 };
 
 onMounted(selectInitialScorecard);
