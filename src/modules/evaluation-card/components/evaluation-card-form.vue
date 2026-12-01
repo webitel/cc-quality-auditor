@@ -23,6 +23,20 @@
         :label="t('reusable.comment')"
         autoresize
       />
+      <div class="evaluation-card-form__actions">
+        <div v-tooltip="!isValid && t('evaluationCard.save.answerAllRequired')">
+          <wt-button :disabled="!isValid">
+            {{ t('reusable.save') }}
+          </wt-button>
+        </div>
+        <wt-button
+          :disabled="!hasAnswers"
+          color="secondary"
+          @click="clear"
+        >
+          {{ t('reusable.cancel') }}
+        </wt-button>
+      </div>
     </template>
     <evaluation-card-change-scorecard-popup
       v-if="nextScorecard"
@@ -34,6 +48,7 @@
 
 <script setup lang="ts">
 import { AuditFormsAPI } from '@webitel/api-services/api';
+import { EngineAuditQuestionType } from '@webitel/api-services/gen/models';
 import { storeToRefs } from 'pinia';
 import { computed, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -41,6 +56,7 @@ import { useI18n } from 'vue-i18n';
 import { useAppearanceStore } from '../../appearance/stores/appearanceStore';
 import EvaluationUnavailableDark from '../assets/evaluation-unavailable-dark.svg';
 import EvaluationUnavailableLight from '../assets/evaluation-unavailable-light.svg';
+import { requiresComment } from '../scripts/requiresComment';
 import { useEvaluationCardStore } from '../stores/evaluationCardStore';
 import type { EvaluationCardScorecard } from '../types/evaluationCardScorecard';
 import EvaluationCardChangeScorecardPopup from './evaluation-card-change-scorecard-popup.vue';
@@ -107,6 +123,27 @@ const changeScorecard = (value: EvaluationCardScorecard) => {
 	}
 };
 
+const isValid = computed(() =>
+	scorecard.value.questions.every((question, index) => {
+		const { score, comment } = answers.value[index] ?? {};
+		const isAnswerMissing =
+			question.required &&
+			question.type !== EngineAuditQuestionType.QuestionYes &&
+			score == null;
+		const isCommentMissing = requiresComment(question, score) && !comment;
+		return !isAnswerMissing && !isCommentMissing;
+	}),
+);
+
+const hasAnswers = computed(() =>
+	answers.value.some((answer) => answer?.score != null),
+);
+
+const clear = () => {
+	answers.value = [];
+	comment.value = '';
+};
+
 onMounted(selectInitialScorecard);
 </script>
 
@@ -116,5 +153,11 @@ onMounted(selectInitialScorecard);
   flex: 1;
   flex-direction: column;
   gap: var(--spacing-sm);
+}
+
+.evaluation-card-form__actions {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-xs);
 }
 </style>
