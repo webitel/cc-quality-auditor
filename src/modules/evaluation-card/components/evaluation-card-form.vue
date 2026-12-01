@@ -13,11 +13,17 @@
       :image="darkMode ? EvaluationUnavailableDark : EvaluationUnavailableLight"
       :text="t('evaluationCard.selectScorecard')"
     />
-    <evaluation-card-criteria
-      v-else
-      :questions="scorecard.questions"
-      :groups="scorecard.criteriaGroups"
-    />
+    <template v-else>
+      <evaluation-card-criteria
+        :questions="scorecard.questions"
+        :groups="scorecard.criteriaGroups"
+      />
+      <wt-textarea
+        v-model:model-value="comment"
+        :label="t('reusable.comment')"
+        autoresize
+      />
+    </template>
     <evaluation-card-change-scorecard-popup
       v-if="nextScorecard"
       @change="setScorecard(nextScorecard)"
@@ -42,7 +48,7 @@ import EvaluationCardCriteria from './evaluation-card-criteria.vue';
 
 const { t } = useI18n();
 
-const { interaction, scorecard, answers } = storeToRefs(
+const { interaction, scorecard, answers, comment } = storeToRefs(
 	useEvaluationCardStore(),
 );
 const { darkMode } = storeToRefs(useAppearanceStore());
@@ -89,6 +95,7 @@ const nextScorecard = ref<EvaluationCardScorecard | null>(null);
 const setScorecard = (value: EvaluationCardScorecard) => {
 	scorecard.value = value;
 	answers.value = [];
+	comment.value = '';
 	nextScorecard.value = null;
 };
 

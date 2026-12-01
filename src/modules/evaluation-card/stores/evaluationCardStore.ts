@@ -16,6 +16,7 @@ export const useEvaluationCardStore = defineStore(
 		const isLoading = ref(false);
 		const scorecard = ref<EvaluationCardScorecard | null>(null);
 		const answers = ref<EngineQuestionAnswer[]>([]);
+		const comment = ref('');
 
 		const refreshInteraction = async (key: InteractionKey) => {
 			interaction.value = await InteractionsAPIRepository.getInteraction(key);
@@ -25,6 +26,7 @@ export const useEvaluationCardStore = defineStore(
 			isLoading.value = true;
 			scorecard.value = null;
 			answers.value = [];
+			comment.value = '';
 			try {
 				await refreshInteraction(key);
 			} finally {
@@ -37,6 +39,7 @@ export const useEvaluationCardStore = defineStore(
 			isLoading,
 			scorecard,
 			answers,
+			comment,
 			loadInteraction,
 			refreshInteraction,
 		};
