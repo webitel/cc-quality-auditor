@@ -1,6 +1,6 @@
 import type { EngineQuestionAnswer } from '@webitel/api-services/gen/models';
 import { defineStore } from 'pinia';
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 
 import InteractionsAPIRepository from '../../interactions/api/InteractionsAPIRepository';
 import type {
@@ -18,6 +18,15 @@ export const useEvaluationCardStore = defineStore(
 		const answers = ref<EngineQuestionAnswer[]>([]);
 		const comment = ref('');
 
+		const hasAnswers = computed(() =>
+			answers.value.some((answer) => answer?.score != null),
+		);
+
+		const clearAnswers = () => {
+			answers.value = [];
+			comment.value = '';
+		};
+
 		const refreshInteraction = async (key: InteractionKey) => {
 			interaction.value = await InteractionsAPIRepository.getInteraction(key);
 		};
@@ -25,8 +34,7 @@ export const useEvaluationCardStore = defineStore(
 		const loadInteraction = async (key: InteractionKey) => {
 			isLoading.value = true;
 			scorecard.value = null;
-			answers.value = [];
-			comment.value = '';
+			clearAnswers();
 			try {
 				await refreshInteraction(key);
 			} finally {
@@ -45,8 +53,7 @@ export const useEvaluationCardStore = defineStore(
 				answers: answers.value,
 				comment: comment.value,
 			});
-			answers.value = [];
-			comment.value = '';
+			clearAnswers();
 			await refreshInteraction(interaction.value);
 		};
 
@@ -56,6 +63,8 @@ export const useEvaluationCardStore = defineStore(
 			scorecard,
 			answers,
 			comment,
+			hasAnswers,
+			clearAnswers,
 			loadInteraction,
 			refreshInteraction,
 			saveEvaluation,
