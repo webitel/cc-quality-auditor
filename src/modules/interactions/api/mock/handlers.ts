@@ -220,6 +220,10 @@ export const interactionsHandlers = [
 			const evaluation = {
 				...item.evaluation,
 				id: item.evaluation?.id ?? `${5500 + interactionsMock.indexOf(item)}`,
+				assignee: item.evaluation?.assignee ?? {
+					id: '0',
+					name: 'Evaluator 1',
+				},
 				scorecard: {
 					id: scorecard_id,
 					name: `Scorecard ${scorecard_id}`,
