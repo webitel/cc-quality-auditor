@@ -60,8 +60,14 @@
             <template #name="{ item }">
               {{ item.name }}
             </template>
+            <template #interactionType="{ item }">
+              <wt-display-chip-items :items="getInteractionTypeItems(item)" />
+            </template>
             <template #scorecard="{ item }">
               {{ item.scorecard?.name }}
+            </template>
+            <template #evaluators="{ item }">
+              <wt-display-chip-items :items="item.evaluators" />
             </template>
             <template #state="{ item }">
               <wt-switcher
@@ -106,7 +112,7 @@
 
 <script setup lang="ts">
 import { DynamicFilterSearchComponent as DynamicFilterSearch } from '@webitel/ui-datalist/filters';
-import { WtTimeTooltip } from '@webitel/ui-sdk/components';
+import { WtDisplayChipItems, WtTimeTooltip } from '@webitel/ui-sdk/components';
 import {
 	AuditorSections,
 	FormatDateMode,
@@ -121,10 +127,12 @@ import { useI18n } from 'vue-i18n';
 
 import RoutePaths from '../../../app/router/_internals/RoutePaths.enum';
 import { usePlansDatalistStore } from '../stores';
+import type { PlanListItem } from '../types/plan';
 
 defineOptions({
 	components: {
 		DynamicFilterSearch,
+		WtDisplayChipItems,
 		WtTimeTooltip,
 	},
 });
@@ -174,6 +182,12 @@ const path = computed(() => [
 		route: RoutePaths.Plans,
 	},
 ]);
+
+const getInteractionTypeItems = (item: PlanListItem) =>
+	item.interactionTypes.map((type) => ({
+		id: type,
+		name: t(`objects.interactionType.${type}`),
+	}));
 
 const prettifyDateTime = (timestamp?: string) =>
 	formatDate(timestamp, FormatDateMode.DATETIME);
