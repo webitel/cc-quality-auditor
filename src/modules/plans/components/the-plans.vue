@@ -76,7 +76,10 @@
               {{ item.scorecard?.name }}
             </template>
             <template #evaluators="{ item }">
-              <wt-display-chip-items :items="item.evaluators" />
+              <wt-display-chip-items
+                :items="item.evaluators"
+                class="plans__evaluators"
+              />
             </template>
             <template #open="{ item }">
               <wt-item-link :link="getInteractionsLink()">
@@ -261,6 +264,10 @@ const { image: imageEmpty, text: textEmpty } = useTableEmpty(
 <style lang="scss" scoped>
 .plans {
   width: 100%;
+
+  &__evaluators {
+    white-space: nowrap;
+  }
 
   &__overdue--active {
     --wt-item-link-text-color: var(--error-color);
