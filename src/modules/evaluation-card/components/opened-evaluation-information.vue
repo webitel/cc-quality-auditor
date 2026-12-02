@@ -109,13 +109,14 @@ const callVariableRows = computed(() =>
 	toInformationRows(interaction?.call?.variables).filter(isFieldRowMatched),
 );
 
-const variableRows = computed(() =>
-	callVariableRows.value.filter(({ key }) => !CsatVariableKeys.includes(key)),
-);
+const filterCallVariableRows = (isCsat: boolean) =>
+	callVariableRows.value.filter(
+		({ key }) => CsatVariableKeys.includes(key) === isCsat,
+	);
 
-const csatRows = computed(() =>
-	callVariableRows.value.filter(({ key }) => CsatVariableKeys.includes(key)),
-);
+const variableRows = computed(() => filterCallVariableRows(false));
+
+const csatRows = computed(() => filterCallVariableRows(true));
 
 const postprocessingRows = computed<EvaluationCardInformationRow[]>(() =>
 	(interaction?.call?.forms ?? []).flatMap(({ agent, form_fields }) => {
