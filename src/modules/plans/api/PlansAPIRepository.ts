@@ -1,0 +1,70 @@
+import {
+	getDefaultGetListResponse,
+	getDefaultInstance,
+} from '@webitel/api-services/api/defaults';
+import {
+	applyTransform,
+	merge,
+	notify,
+	snakeToCamel,
+} from '@webitel/api-services/api/transformers';
+
+import type { GetPlansParams, PlanListItem } from '../types/plan';
+
+export const PlansUrl = '/v1/audit/plans';
+
+const instance = getDefaultInstance();
+
+const getList = async ({
+	search,
+	interactionType,
+	scorecard,
+	...params
+}: GetPlansParams) => {
+	try {
+		const { data } = await instance.get(PlansUrl, {
+			params: {
+				...params,
+				q: search,
+				interaction_type: interactionType,
+				scorecard_id: scorecard,
+			},
+		});
+		const { items, next } = applyTransform(data, [
+			snakeToCamel(),
+			merge(getDefaultGetListResponse()),
+		]);
+		return {
+			items: items as PlanListItem[],
+			next,
+		};
+	} catch (err) {
+		throw applyTransform(err, [
+			notify,
+		]);
+	}
+};
+
+const patch = async ({
+	id,
+	changes,
+}: {
+	id: string;
+	changes: Partial<PlanListItem>;
+}) => {
+	try {
+		const { data } = await instance.patch(`${PlansUrl}/${id}`, changes);
+		return data;
+	} catch (err) {
+		throw applyTransform(err, [
+			notify,
+		]);
+	}
+};
+
+const PlansAPIRepository = {
+	getList,
+	patch,
+};
+
+export default PlansAPIRepository;
