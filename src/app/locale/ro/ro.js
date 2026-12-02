@@ -48,6 +48,9 @@ export default {
 		interactions: {
 			text: 'Căutați apeluri, chaturi și e-mailuri, atribuiți-le sau evaluați-le.',
 		},
+		plans: {
+			text: 'Setați ce interacțiuni să fie evaluate, volumele și evaluatorii.',
+		},
 		scorecards: {
 			text: 'Creați fișe de evaluare, setați ponderea criteriilor și grupați întrebările.',
 		},

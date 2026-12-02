@@ -8,6 +8,8 @@ import RoutePaths from '../../../app/router/_internals/RoutePaths.enum';
 import { useUserinfoStore } from '../../userinfo/userInfoStore';
 import InteractionsSecDark from '../assets/interactions-section-dark.svg';
 import InteractionsSecLight from '../assets/interactions-section-light.svg';
+import PlansSecDark from '../assets/plans-section-dark.svg';
+import PlansSecLight from '../assets/plans-section-light.svg';
 import ScorecardsSecDark from '../assets/scorecards-section-dark.svg';
 import ScorecardsSecLight from '../assets/scorecards-section-light.svg';
 
@@ -41,6 +43,13 @@ export const useNavStore = defineStore('nav', () => {
 			),
 			route: RoutePaths.Interactions,
 		};
+		const plans = {
+			value: AuditorSections.Plans,
+			name: t(
+				`WtApplication.${WtApplication.Audit}.sections.${AuditorSections.Plans}`,
+			),
+			route: RoutePaths.Plans,
+		};
 		const scorecards = {
 			value: AuditorSections.Scorecards,
 			name: t(
@@ -50,6 +59,7 @@ export const useNavStore = defineStore('nav', () => {
 		};
 		const navItems = [
 			interactions,
+			plans,
 			scorecards,
 		];
 
@@ -73,6 +83,10 @@ export const useNavStore = defineStore('nav', () => {
 			[AuditorSections.Interactions]: {
 				dark: InteractionsSecDark,
 				light: InteractionsSecLight,
+			},
+			[AuditorSections.Plans]: {
+				dark: PlansSecDark,
+				light: PlansSecLight,
 			},
 			[AuditorSections.Scorecards]: {
 				dark: ScorecardsSecDark,

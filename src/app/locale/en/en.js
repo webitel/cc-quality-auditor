@@ -48,6 +48,9 @@ export default {
 		interactions: {
 			text: 'Search calls, chats, and emails, assign or evaluate them.',
 		},
+		plans: {
+			text: 'Set which interactions to evaluate, volumes, and evaluators.',
+		},
 		scorecards: {
 			text: 'Create evaluation forms, set criteria weights, and group questions.',
 		},
