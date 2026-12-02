@@ -44,6 +44,12 @@ export default {
 			[SearchMode.Description]: "Agent's comment",
 		},
 	},
+	plans: {
+		allPlans: 'All plans',
+		noPlans: 'No plans yet',
+		evaluators: 'Evaluators',
+		overdue: 'Overdue',
+	},
 	startPage: {
 		interactions: {
 			text: 'Search calls, chats, and emails, assign or evaluate them.',

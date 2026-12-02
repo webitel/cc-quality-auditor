@@ -44,6 +44,12 @@ export default {
 			[SearchMode.Description]: 'Comentario del agente',
 		},
 	},
+	plans: {
+		allPlans: 'Todos los planes',
+		noPlans: 'Aún no hay planes',
+		evaluators: 'Evaluadores',
+		overdue: 'Vencidas',
+	},
 	startPage: {
 		interactions: {
 			text: 'Busque llamadas, chats y correos electrónicos, asígnelos o evalúelos.',

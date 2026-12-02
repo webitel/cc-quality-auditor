@@ -45,6 +45,12 @@ export default {
 			[SearchMode.Description]: 'Agent izohi',
 		},
 	},
+	plans: {
+		allPlans: 'Barcha rejalar',
+		noPlans: "Hozircha rejalar yo'q",
+		evaluators: 'Baholovchilar',
+		overdue: "Muddati o'tgan",
+	},
 	startPage: {
 		interactions: {
 			text: "Qo'ng'iroqlar, chatlar va xatlarni qidiring, ularni tayinlang yoki baholang.",

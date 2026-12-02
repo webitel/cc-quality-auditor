@@ -45,6 +45,12 @@ export default {
 			[SearchMode.Description]: 'Bình luận của tác vụ',
 		},
 	},
+	plans: {
+		allPlans: 'Tất cả kế hoạch',
+		noPlans: 'Chưa có kế hoạch nào',
+		evaluators: 'Người đánh giá',
+		overdue: 'Quá hạn',
+	},
 	startPage: {
 		interactions: {
 			text: 'Tìm kiếm cuộc gọi, cuộc trò chuyện và email, phân công hoặc đánh giá chúng.',

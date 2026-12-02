@@ -43,6 +43,12 @@ export default {
 			[SearchMode.Description]: 'Коментар оператора',
 		},
 	},
+	plans: {
+		allPlans: 'Усі плани',
+		noPlans: 'Планів ще немає',
+		evaluators: 'Оцінювачі',
+		overdue: 'Прострочені',
+	},
 	startPage: {
 		interactions: {
 			text: 'Пошук дзвінків, чатів і листів, призначення та оцінювання.',

@@ -44,6 +44,12 @@ export default {
 			[SearchMode.Description]: 'Comentariul agentului',
 		},
 	},
+	plans: {
+		allPlans: 'Toate planurile',
+		noPlans: 'Încă nu există planuri',
+		evaluators: 'Evaluatori',
+		overdue: 'Restante',
+	},
 	startPage: {
 		interactions: {
 			text: 'Căutați apeluri, chaturi și e-mailuri, atribuiți-le sau evaluați-le.',

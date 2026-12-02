@@ -44,6 +44,12 @@ export default {
 			[SearchMode.Description]: 'Комментарий оператора',
 		},
 	},
+	plans: {
+		allPlans: 'Все планы',
+		noPlans: 'Планов пока нет',
+		evaluators: 'Оценщики',
+		overdue: 'Просроченные',
+	},
 	startPage: {
 		interactions: {
 			text: 'Поиск звонков, чатов и писем, назначение и оценивание.',
