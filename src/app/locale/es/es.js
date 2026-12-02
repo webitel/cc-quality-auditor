@@ -96,6 +96,10 @@ export default {
 			popupDescription:
 				'Esta interacción ya ha sido evaluada. Otro usuario guardó una evaluación de esta interacción mientras usted trabajaba en ella. Sus cambios no se guardaron.',
 		},
+		queue: {
+			position: '{n} de {m}',
+			saveAndNext: 'Guardar y siguiente',
+		},
 	},
 	startPage: {
 		interactions: {

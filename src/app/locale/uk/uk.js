@@ -94,6 +94,10 @@ export default {
 			popupDescription:
 				'Цю взаємодію вже оцінено. Інший користувач зберіг оцінку, поки ви працювали. Ваші зміни не збережено.',
 		},
+		queue: {
+			position: '{n} з {m}',
+			saveAndNext: 'Зберегти й наступна',
+		},
 	},
 	startPage: {
 		interactions: {

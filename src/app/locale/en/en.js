@@ -95,6 +95,10 @@ export default {
 			popupDescription:
 				"This interaction has already been evaluated. Another user saved an evaluation for this interaction while you were working on it. Your changes weren't saved.",
 		},
+		queue: {
+			position: '{n} of {m}',
+			saveAndNext: 'Save and next',
+		},
 	},
 	startPage: {
 		interactions: {

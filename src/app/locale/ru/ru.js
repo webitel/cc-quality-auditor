@@ -95,6 +95,10 @@ export default {
 			popupDescription:
 				'Это взаимодействие уже оценено. Другой пользователь сохранил оценку, пока вы работали. Ваши изменения не сохранены.',
 		},
+		queue: {
+			position: '{n} из {m}',
+			saveAndNext: 'Сохранить и следующая',
+		},
 	},
 	startPage: {
 		interactions: {
