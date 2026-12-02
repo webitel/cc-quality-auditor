@@ -18,10 +18,19 @@
             <wt-action-bar
               :include="[
                 IconAction.REFRESH,
+                IconAction.FILTERS,
                 IconAction.COLUMNS,
               ]"
               @click:refresh="loadDataList"
             >
+              <template #filters>
+                <filters-actions-menu
+                  :filters-manager="filtersManager"
+                  :filter-options="filtersOptions"
+                  :has-read-access="hasReadAccess"
+                  @filter:reset-all="resetFilters"
+                />
+              </template>
               <template #search-bar>
                 <dynamic-filter-search
                   :filters-manager="filtersManager"
@@ -87,6 +96,9 @@
             <template #modifiedBy="{ item }">
               {{ item.updatedBy?.name }}
             </template>
+            <template #column-filter="scope">
+              <plans-column-filter v-bind="scope" />
+            </template>
             <template #empty>
               <wt-empty
                 :image="imageEmpty"
@@ -111,7 +123,10 @@
 </template>
 
 <script setup lang="ts">
-import { DynamicFilterSearchComponent as DynamicFilterSearch } from '@webitel/ui-datalist/filters';
+import {
+	DynamicFilterSearchComponent as DynamicFilterSearch,
+	FiltersActionsMenuComponent as FiltersActionsMenu,
+} from '@webitel/ui-datalist/filters';
 import { WtDisplayChipItems, WtTimeTooltip } from '@webitel/ui-sdk/components';
 import {
 	AuditorSections,
@@ -126,18 +141,25 @@ import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import RoutePaths from '../../../app/router/_internals/RoutePaths.enum';
+import { useUserinfoStore } from '../../userinfo/userInfoStore';
+import { filtersOptions } from '../configs/filtersOptions';
 import { usePlansDatalistStore } from '../stores';
 import type { PlanListItem } from '../types/plan';
+import PlansColumnFilter from './plans-column-filter.vue';
 
 defineOptions({
 	components: {
 		DynamicFilterSearch,
+		FiltersActionsMenu,
 		WtDisplayChipItems,
 		WtTimeTooltip,
+		PlansColumnFilter,
 	},
 });
 
 const { t } = useI18n();
+
+const { hasReadAccess } = useUserinfoStore();
 
 const tableStore = usePlansDatalistStore();
 
@@ -169,6 +191,14 @@ const {
 } = tableStore;
 
 initialize();
+
+const resetFilters = () => {
+	filtersManager.value.reset({
+		exclude: [
+			'search',
+		],
+	});
+};
 
 const path = computed(() => [
 	{
