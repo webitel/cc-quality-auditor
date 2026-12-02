@@ -18,7 +18,7 @@
       />
     </div>
     <div class="evaluation-card-evaluation-answer__value typo-body-1">
-      <span class="evaluation-card-evaluation-answer__text">{{ answerText }}</span>
+      <span>{{ answerText }}</span>
       <wt-chip
         v-if="hasScore"
         color="secondary"
@@ -35,7 +35,7 @@
             :color="IconColor.SUCCESS"
             size="sm"
           />
-          <template v-else>{{ answer.score }}</template>
+          <span v-else>{{ answer.score }}</span>
         </span>
       </wt-chip>
     </div>
@@ -93,26 +93,23 @@ const { question } = defineProps<{
 const { t } = useI18n();
 
 const { evaluation } = storeToRefs(useEvaluationCardStore());
-const answer =
-	evaluation.value.answers[evaluation.value.questions.indexOf(question)] ?? {};
+const { questions, answers } = evaluation.value;
+const answer = answers[questions.indexOf(question)] ?? {};
 
 const isDescriptionOpened = ref(false);
 const isCollapsed = ref(true);
 const isLong = ref(false);
 const commentRef = useTemplateRef<HTMLElement>('comment');
 
-const isNotApplicable = computed(() => String(answer.score) === 'na');
-const isYes = computed(
-	() => question.type === EngineAuditQuestionType.QuestionYes,
-);
+const isNotApplicable = String(answer.score) === 'na';
+const isYes = question.type === EngineAuditQuestionType.QuestionYes;
 
-const hasScore = computed(() =>
-	isYes.value ? !!answer.score : answer.score != null && !isNotApplicable.value,
-);
+const hasScore =
+	!isNotApplicable && (isYes ? answer.score === 1 : answer.score != null);
 
 const answerText = computed(() => {
-	if (isNotApplicable.value) return t('webitelUI.auditForm.allowNa.label');
-	if (isYes.value) return t(answer.score ? 'vocabulary.yes' : 'vocabulary.no');
+	if (isNotApplicable) return t('webitelUI.auditForm.allowNa.label');
+	if (isYes) return t(answer.score ? 'vocabulary.yes' : 'vocabulary.no');
 	if (question.type === EngineAuditQuestionType.QuestionOption) {
 		return question.options?.find(({ score }) => score === answer.score)?.name;
 	}
@@ -120,9 +117,7 @@ const answerText = computed(() => {
 });
 
 onMounted(() => {
-	isLong.value =
-		!!commentRef.value &&
-		commentRef.value.scrollWidth > commentRef.value.clientWidth;
+	isLong.value = commentRef.value?.scrollWidth > commentRef.value?.clientWidth;
 });
 </script>
 
@@ -142,8 +137,11 @@ onMounted(() => {
   gap: var(--spacing-xs);
 }
 
+.evaluation-card-evaluation-answer__value {
+  justify-content: space-between;
+}
+
 .evaluation-card-evaluation-answer__name,
-.evaluation-card-evaluation-answer__text,
 .evaluation-card-evaluation-answer__comment-text {
   flex: 1;
 }
@@ -166,7 +164,6 @@ onMounted(() => {
 }
 
 .evaluation-card-evaluation-answer__toggle {
-  align-self: flex-start;
   color: var(--text-link-color);
   text-transform: uppercase;
 }
