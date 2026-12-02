@@ -45,6 +45,12 @@ export default {
 			[SearchMode.Description]: 'Komentarz agenta',
 		},
 	},
+	plans: {
+		allPlans: 'Wszystkie plany',
+		noPlans: 'Brak planów',
+		evaluators: 'Oceniający',
+		overdue: 'Zaległe',
+	},
 	startPage: {
 		interactions: {
 			text: 'Wyszukuj połączenia, czaty i e-maile, przydzielaj je lub oceniaj.',

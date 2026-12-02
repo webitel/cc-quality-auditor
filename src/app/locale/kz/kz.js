@@ -44,6 +44,12 @@ export default {
 			[SearchMode.Description]: 'Оператордың түсініктемесі',
 		},
 	},
+	plans: {
+		allPlans: 'Барлық жоспарлар',
+		noPlans: 'Әзірге жоспарлар жоқ',
+		evaluators: 'Бағалаушылар',
+		overdue: 'Мерзімі өткен',
+	},
 	startPage: {
 		interactions: {
 			text: 'Қоңыраулар, чаттар мен хаттарды іздеу, тағайындау және бағалау.',
