@@ -9,19 +9,158 @@
       </wt-page-header>
     </template>
     <template #main>
-      <section class="table-section" />
+      <section class="table-section">
+        <header class="table-title">
+          <h3 class="table-title__title typo-heading-3">
+            {{ t('plans.allPlans') }}
+          </h3>
+          <div class="table-title__actions-wrap">
+            <wt-action-bar
+              :include="[
+                IconAction.REFRESH,
+                IconAction.COLUMNS,
+              ]"
+              @click:refresh="loadDataList"
+            >
+              <template #search-bar>
+                <dynamic-filter-search
+                  :filters-manager="filtersManager"
+                  :is-filters-restoring="isFiltersRestoring"
+                  single-search-name="search"
+                  @filter:add="addFilter"
+                  @filter:update="updateFilter"
+                  @filter:delete="deleteFilter"
+                />
+              </template>
+              <template #columns>
+                <wt-table-column-select
+                  :headers="headers"
+                  @change="updateShownHeaders"
+                />
+              </template>
+            </wt-action-bar>
+          </div>
+        </header>
+
+        <div class="table-section__table-wrapper">
+          <wt-loader v-show="isLoading" />
+          <wt-table
+            v-show="!isLoading"
+            :data="dataList"
+            :headers="shownHeaders"
+            :selectable="false"
+            fixed-actions
+            sortable
+            resizable-columns
+            reorderable-columns
+            @sort="updateSort"
+            @column-resize="columnResize"
+            @column-reorder="columnReorder"
+          >
+            <template #name="{ item }">
+              {{ item.name }}
+            </template>
+            <template #scorecard="{ item }">
+              {{ item.scorecard?.name }}
+            </template>
+            <template #state="{ item }">
+              <wt-switcher
+                :model-value="item.enabled"
+                disabled
+              />
+            </template>
+            <template #createdAt="{ item }">
+              <wt-time-tooltip :text="prettifyDateTime(item.createdAt)" />
+            </template>
+            <template #createdBy="{ item }">
+              {{ item.createdBy?.name }}
+            </template>
+            <template #modifiedAt="{ item }">
+              <wt-time-tooltip :text="prettifyDateTime(item.updatedAt)" />
+            </template>
+            <template #modifiedBy="{ item }">
+              {{ item.updatedBy?.name }}
+            </template>
+            <template #empty>
+              <wt-empty
+                :image="imageEmpty"
+                :text="textEmpty"
+              />
+            </template>
+          </wt-table>
+          <wt-pagination
+            v-show="dataList.length"
+            :next="next"
+            :prev="page > 1"
+            :size="size"
+            debounce
+            @change="updateSize"
+            @next="updatePage(page + 1)"
+            @prev="updatePage(page - 1)"
+          />
+        </div>
+      </section>
     </template>
   </wt-page-wrapper>
 </template>
 
 <script setup lang="ts">
-import { AuditorSections, WtApplication } from '@webitel/ui-sdk/enums';
+import { DynamicFilterSearchComponent as DynamicFilterSearch } from '@webitel/ui-datalist/filters';
+import { WtTimeTooltip } from '@webitel/ui-sdk/components';
+import {
+	AuditorSections,
+	FormatDateMode,
+	IconAction,
+	WtApplication,
+} from '@webitel/ui-sdk/enums';
+import { useTableEmpty } from '@webitel/ui-sdk/src/modules/TableComponentModule/composables/useTableEmpty';
+import { formatDate } from '@webitel/ui-sdk/utils';
+import { storeToRefs } from 'pinia';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import RoutePaths from '../../../app/router/_internals/RoutePaths.enum';
+import { usePlansDatalistStore } from '../stores';
+
+defineOptions({
+	components: {
+		DynamicFilterSearch,
+		WtTimeTooltip,
+	},
+});
 
 const { t } = useI18n();
+
+const tableStore = usePlansDatalistStore();
+
+const {
+	dataList,
+	error,
+	isLoading,
+	page,
+	size,
+	next,
+	headers,
+	shownHeaders,
+	filtersManager,
+	isFiltersRestoring,
+} = storeToRefs(tableStore);
+
+const {
+	initialize,
+	loadDataList,
+	updatePage,
+	updateSize,
+	updateSort,
+	addFilter,
+	updateFilter,
+	deleteFilter,
+	updateShownHeaders,
+	columnResize,
+	columnReorder,
+} = tableStore;
+
+initialize();
 
 const path = computed(() => [
 	{
@@ -35,6 +174,23 @@ const path = computed(() => [
 		route: RoutePaths.Plans,
 	},
 ]);
+
+const prettifyDateTime = (timestamp?: string) =>
+	formatDate(timestamp, FormatDateMode.DATETIME);
+
+const { image: imageEmpty, text: textEmpty } = useTableEmpty(
+	{
+		dataList,
+		error,
+		filters: computed(() => filtersManager.value.getAllValues()),
+		isLoading,
+	},
+	() => ({
+		text: {
+			empty: t('plans.noPlans'),
+		},
+	}),
+);
 </script>
 
 <style lang="scss" scoped>
