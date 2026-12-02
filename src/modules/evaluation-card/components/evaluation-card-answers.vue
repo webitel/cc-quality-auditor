@@ -13,7 +13,7 @@
       <div v-tooltip="!isValid && t('evaluationCard.save.answerAllRequired')">
         <wt-button-select
           v-if="interaction.queue?.next"
-          :disabled="!isValid || !hasCreateAccess"
+          :disabled="!isValid || !hasSaveAccess"
           :loading="isLoading"
           :options="[{ text: t('evaluationCard.queue.saveAndNext') }]"
           @click="save()"
@@ -23,7 +23,7 @@
         </wt-button-select>
         <wt-button
           v-else
-          :disabled="!isValid || !hasCreateAccess"
+          :disabled="!isValid || !hasSaveAccess"
           :loading="isLoading"
           @click="save()"
         >
@@ -31,9 +31,9 @@
         </wt-button>
       </div>
       <wt-button
-        :disabled="!hasAnswers"
+        :disabled="!isEditing && !hasAnswers"
         color="secondary"
-        @click="evaluationCardStore.clearAnswers"
+        @click="cancel"
       >
         {{ t('reusable.cancel') }}
       </wt-button>
@@ -63,9 +63,20 @@ import EvaluationCardEvaluationExistsPopup from './evaluation-card-evaluation-ex
 const { t } = useI18n();
 
 const evaluationCardStore = useEvaluationCardStore();
-const { interaction, scorecard, answers, comment, hasAnswers } =
+const { interaction, scorecard, answers, comment, hasAnswers, isEditing } =
 	storeToRefs(evaluationCardStore);
-const { hasCreateAccess } = useUserAccessControl(WtObject.AuditRating);
+const { hasCreateAccess, hasUpdateAccess } = useUserAccessControl(
+	WtObject.AuditRating,
+);
+
+const hasSaveAccess = computed(() =>
+	isEditing.value ? hasUpdateAccess.value : hasCreateAccess.value,
+);
+
+const cancel = () =>
+	isEditing.value
+		? evaluationCardStore.resetEditing()
+		: evaluationCardStore.clearAnswers();
 const { openQueueInteraction } = useEvaluationQueueNavigation();
 
 const isValid = computed(() =>

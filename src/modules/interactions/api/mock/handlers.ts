@@ -316,6 +316,56 @@ export const interactionsHandlers = [
 			});
 		},
 	),
+	http.put(
+		`${import.meta.env.VITE_API_URL}${EvaluationsUrl}/:id`,
+		async ({ params, request }) => {
+			const id = params.id as string;
+			const item = interactionsMock.find(
+				({ status, evaluation }) =>
+					status === InteractionStatus.Completed && evaluation?.id === id,
+			);
+			if (!item) return passthrough();
+
+			const { answers, comment } = (await request.json()) as {
+				answers: {
+					score?: unknown;
+					comment?: string;
+				}[];
+				comment: string;
+			};
+			const scorecard =
+				scorecardsMock.find(({ id }) => id === item.evaluation.scorecard?.id) ??
+				scorecardsMock[0];
+			const previousAnswers = (savedEvaluations[id]?.answers ??
+				evaluationsMock[scorecard.id]?.answers ??
+				[]) as {
+				score?: unknown;
+				comment?: string;
+			}[];
+
+			savedEvaluations[id] = {
+				answers: answers.map((answer, index) => {
+					const previous = previousAnswers[index];
+					const isChanged =
+						answer?.score !== previous?.score ||
+						(answer?.comment ?? '') !== (previous?.comment ?? '');
+					return isChanged
+						? {
+								score: answer?.score,
+								comment: answer?.comment,
+								updated_by: {
+									id: '0',
+									name: 'Evaluator 1',
+								},
+								updated_at: String(Date.now()),
+							}
+						: previous;
+				}),
+				comment,
+			};
+			return HttpResponse.json(item.evaluation);
+		},
+	),
 	http.post(
 		`${import.meta.env.VITE_API_URL}${EvaluationsUrl}/assign`,
 		async ({ request }) => {

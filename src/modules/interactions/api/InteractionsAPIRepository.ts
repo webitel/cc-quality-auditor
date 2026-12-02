@@ -158,6 +158,28 @@ const saveEvaluation = async ({
 	}
 };
 
+const updateEvaluation = async ({
+	id,
+	answers,
+	comment,
+}: {
+	id: string;
+	answers: EngineQuestionAnswer[];
+	comment: string;
+}) => {
+	try {
+		const response = await instance.put(`${EvaluationsUrl}/${id}`, {
+			answers,
+			comment,
+		});
+		return response.data;
+	} catch (err) {
+		throw applyTransform(err, [
+			notify,
+		]);
+	}
+};
+
 const exportData = async (params: ExportInteractionsParams) => {
 	const response = await instance.post(
 		`${InteractionsUrl}/export`,
@@ -179,6 +201,7 @@ const InteractionsAPIRepository = {
 	skipEvaluation,
 	getEvaluation,
 	saveEvaluation,
+	updateEvaluation,
 	exportData,
 };
 
