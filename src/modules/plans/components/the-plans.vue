@@ -78,6 +78,19 @@
             <template #evaluators="{ item }">
               <wt-display-chip-items :items="item.evaluators" />
             </template>
+            <template #open="{ item }">
+              <wt-item-link :link="getInteractionsLink()">
+                {{ item.open }}
+              </wt-item-link>
+            </template>
+            <template #overdue="{ item }">
+              <wt-item-link
+                :class="{ 'plans__overdue--active': item.overdue > 0 }"
+                :link="getInteractionsLink(true)"
+              >
+                {{ item.overdue }}
+              </wt-item-link>
+            </template>
             <template #state="{ item }">
               <wt-switcher
                 :model-value="item.enabled"
@@ -143,6 +156,7 @@ import { useI18n } from 'vue-i18n';
 import RoutePaths from '../../../app/router/_internals/RoutePaths.enum';
 import { useUserinfoStore } from '../../userinfo/userInfoStore';
 import { filtersOptions } from '../configs/filtersOptions';
+import { getInteractionsLink } from '../scripts/getInteractionsLink';
 import { usePlansDatalistStore } from '../stores';
 import type { PlanListItem } from '../types/plan';
 import PlansColumnFilter from './plans-column-filter.vue';
@@ -240,5 +254,9 @@ const { image: imageEmpty, text: textEmpty } = useTableEmpty(
 <style lang="scss" scoped>
 .plans {
   width: 100%;
+
+  &__overdue--active {
+    --wt-item-link-text-color: var(--error-color);
+  }
 }
 </style>
