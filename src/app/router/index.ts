@@ -24,6 +24,7 @@ const Scorecards = () =>
 	import('../../modules/scorecards/components/the-scorecards.vue');
 const TheInteractions = () =>
 	import('../../modules/interactions/components/the-interactions.vue');
+const ThePlans = () => import('../../modules/plans/components/the-plans.vue');
 const OpenedEvaluation = () =>
 	import('../../modules/evaluation-card/components/opened-evaluation.vue');
 const AccessDenied = () =>
@@ -103,6 +104,11 @@ const routes: RouteRecordRaw[] = [
 					WtObject: WtObject.AuditRating,
 					UiSection: AuditorSections.Interactions,
 				},
+			},
+			{
+				path: RoutePaths.Plans,
+				name: AuditorSections.Plans,
+				component: ThePlans,
 			},
 			{
 				path: '/:pathMatch(.*)*',
