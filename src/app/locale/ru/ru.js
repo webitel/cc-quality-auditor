@@ -79,6 +79,16 @@ export default {
 			postprocessing: 'Постобработка',
 			empty: 'Информации пока нет',
 		},
+		addComment: 'Добавить комментарий',
+		clearSection: 'Очистить ответ',
+		writeComment: 'Напишите комментарий',
+		criterionDescription: 'Описание критерия',
+		changeScorecard: {
+			action: 'Изменить',
+			title: 'Изменить анкету',
+			popupDescription:
+				'Изменить анкету? Ответы в текущей анкете будут очищены. Это действие нельзя отменить.',
+		},
 	},
 	startPage: {
 		interactions: {
