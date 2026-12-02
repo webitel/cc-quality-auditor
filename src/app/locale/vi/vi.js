@@ -49,6 +49,9 @@ export default {
 		interactions: {
 			text: 'Tìm kiếm cuộc gọi, cuộc trò chuyện và email, phân công hoặc đánh giá chúng.',
 		},
+		plans: {
+			text: 'Thiết lập tương tác cần đánh giá, khối lượng và người đánh giá.',
+		},
 		scorecards: {
 			text: 'Tạo phiếu chấm điểm, đặt trọng số tiêu chí và nhóm câu hỏi.',
 		},

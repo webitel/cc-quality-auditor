@@ -49,6 +49,9 @@ export default {
 		interactions: {
 			text: "Qo'ng'iroqlar, chatlar va xatlarni qidiring, ularni tayinlang yoki baholang.",
 		},
+		plans: {
+			text: "Qaysi o'zaro aloqalarni baholash, hajmi va baholovchilarni sozlash.",
+		},
 		scorecards: {
 			text: 'Baholash varaqalarini yarating, mezonlar vaznini belgilang va savollarni guruhlang.',
 		},

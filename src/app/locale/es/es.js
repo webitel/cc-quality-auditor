@@ -48,6 +48,9 @@ export default {
 		interactions: {
 			text: 'Busque llamadas, chats y correos electrónicos, asígnelos o evalúelos.',
 		},
+		plans: {
+			text: 'Configure qué interacciones evaluar, los volúmenes y los evaluadores.',
+		},
 		scorecards: {
 			text: 'Cree hojas de puntuación, defina el peso de los criterios y agrupe las preguntas.',
 		},
