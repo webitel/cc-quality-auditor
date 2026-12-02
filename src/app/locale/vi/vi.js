@@ -90,6 +90,12 @@ export default {
 			popupDescription:
 				'Bạn có muốn thay đổi phiếu chấm điểm không? Các câu trả lời của phiếu hiện tại sẽ bị xóa. Không thể hoàn tác thao tác này.',
 		},
+		save: {
+			answerAllRequired: 'Trả lời tất cả các tiêu chí bắt buộc',
+			title: 'Đánh giá đã tồn tại',
+			popupDescription:
+				'Tương tác này đã được đánh giá. Một người dùng khác đã lưu đánh giá cho tương tác này trong khi bạn đang thực hiện. Các thay đổi của bạn chưa được lưu.',
+		},
 	},
 	startPage: {
 		interactions: {
