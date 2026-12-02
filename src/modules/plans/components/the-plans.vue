@@ -91,10 +91,16 @@
                 {{ item.overdue }}
               </wt-item-link>
             </template>
-            <template #state="{ item }">
+            <template #state="{ item, index }">
               <wt-switcher
                 :model-value="item.enabled"
-                disabled
+                @update:model-value="
+                  patchItemProperty({
+                    index,
+                    path: 'enabled',
+                    value: $event,
+                  })
+                "
               />
             </template>
             <template #createdAt="{ item }">
@@ -202,6 +208,7 @@ const {
 	updateShownHeaders,
 	columnResize,
 	columnReorder,
+	patchItemProperty,
 } = tableStore;
 
 initialize();
