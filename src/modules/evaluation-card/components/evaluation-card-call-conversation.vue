@@ -24,7 +24,7 @@
           :current-time="currentTime"
           @row-click="wave?.seekTo($event)"
           @refresh="emit('reload')"
-          @deleted="removeTranscript"
+          @delete="removeTranscript"
         />
       </div>
     </template>
