@@ -20,6 +20,7 @@ export const useEvaluationCardStore = defineStore(
 		const scorecard = ref<EvaluationCardScorecard | null>(null);
 		const answers = ref<EngineQuestionAnswer[]>([]);
 		const comment = ref('');
+		const isEditing = ref(false);
 
 		const hasAnswers = computed(() =>
 			answers.value.some((answer) => answer?.score != null),
@@ -48,6 +49,7 @@ export const useEvaluationCardStore = defineStore(
 			isLoading.value = true;
 			queueParams.value = params;
 			scorecard.value = null;
+			isEditing.value = false;
 			clearAnswers();
 			try {
 				await refreshInteraction(key);
@@ -56,7 +58,34 @@ export const useEvaluationCardStore = defineStore(
 			}
 		};
 
+		const startEditingEvaluation = () => {
+			const { questions, criteriaGroups } = evaluation.value;
+			scorecard.value = {
+				questions,
+				criteriaGroups,
+			};
+			answers.value = evaluation.value.answers;
+			comment.value = evaluation.value.comment;
+			isEditing.value = true;
+		};
+
+		const resetEditing = () => {
+			isEditing.value = false;
+			scorecard.value = null;
+			clearAnswers();
+		};
+
+		const updateEvaluation = async () => {
+			await InteractionsAPIRepository.updateEvaluation({
+				id: evaluation.value.id,
+				answers: answers.value,
+				comment: comment.value,
+			});
+			resetEditing();
+		};
+
 		const saveEvaluation = async () => {
+			if (isEditing.value) return updateEvaluation();
 			const { type, id } = interaction.value;
 			await InteractionsAPIRepository.saveEvaluation({
 				interaction: {
@@ -85,8 +114,11 @@ export const useEvaluationCardStore = defineStore(
 			scorecard,
 			answers,
 			comment,
+			isEditing,
 			hasAnswers,
 			clearAnswers,
+			startEditingEvaluation,
+			resetEditing,
 			loadInteraction,
 			loadEvaluation,
 			refreshInteraction,
