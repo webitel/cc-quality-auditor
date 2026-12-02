@@ -100,6 +100,14 @@ export default {
 			position: '{n} trên {m}',
 			saveAndNext: 'Lưu và tiếp theo',
 		},
+		result: {
+			mandatory: 'Bắt buộc',
+			optional: 'Tùy chọn',
+			selectYes: 'Chọn "Có"',
+			criticalViolations: 'Vi phạm nghiêm trọng',
+			editedBy: 'Chỉnh sửa bởi',
+			less: 'Thu gọn',
+		},
 	},
 	startPage: {
 		interactions: {

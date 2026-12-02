@@ -6,14 +6,15 @@ import type {
 	EngineCallServiceUpdateCallAnnotationBody,
 } from '@webitel/api-services/gen-wire/models';
 import { HttpResponse, http, passthrough } from 'msw';
-
 import {
 	isInRange,
 	isOneOf,
 	paginateItems,
 	sortItems,
 } from '../../../../mocks/utils';
+import { scorecardsMock } from '../../../evaluation-card/api/mock/scorecardsMock';
 import { EvaluationsUrl, InteractionsUrl } from '../InteractionsAPIRepository';
+import { evaluationsMock } from './evaluationsMock';
 import {
 	DeletedRecordingFileId,
 	getCallTranscripts,
@@ -204,14 +205,25 @@ const conflictInteraction = interactionsMock.find(
 	({ status }) => status === InteractionStatus.Pending,
 );
 
+const savedEvaluations: Record<
+	string,
+	{
+		answers: unknown[];
+		comment: string;
+	}
+> = {};
+
 export const interactionsHandlers = [
 	http.post(
 		`${import.meta.env.VITE_API_URL}${EvaluationsUrl}`,
 		async ({ request }) => {
-			const { interaction, scorecard_id } = (await request.json()) as {
-				interaction: InteractionKey;
-				scorecard_id: string;
-			};
+			const { interaction, scorecard_id, answers, comment } =
+				(await request.json()) as {
+					interaction: InteractionKey;
+					scorecard_id: string;
+					answers: unknown[];
+					comment: string;
+				};
 			const item = interactionsMock.find(
 				({ type, id }) => type === interaction.type && id === interaction.id,
 			);
@@ -254,7 +266,54 @@ export const interactionsHandlers = [
 
 			item.status = InteractionStatus.Completed;
 			item.evaluation = evaluation;
+			savedEvaluations[evaluation.id] = {
+				answers,
+				comment,
+			};
 			return HttpResponse.json(evaluation);
+		},
+	),
+	http.get(
+		`${import.meta.env.VITE_API_URL}${EvaluationsUrl}/:id`,
+		({ params }) => {
+			const item = interactionsMock.find(
+				({ status, evaluation }) =>
+					status === InteractionStatus.Completed &&
+					evaluation?.id === params.id,
+			);
+			if (!item) {
+				return HttpResponse.json(
+					{
+						code: 5,
+						message: 'Evaluation not found',
+					},
+					{
+						status: 404,
+					},
+				);
+			}
+
+			const { evaluation } = item;
+			const scorecard =
+				scorecardsMock.find(({ id }) => id === evaluation.scorecard?.id) ??
+				scorecardsMock[0];
+
+			return HttpResponse.json({
+				id: evaluation.id,
+				form: {
+					id: scorecard.id,
+					name: scorecard.name,
+				},
+				questions: scorecard.questions,
+				criteria_groups: scorecard.criteria_groups,
+				...evaluationsMock[scorecard.id],
+				...savedEvaluations[evaluation.id],
+				score_required: evaluation.score,
+				score_optional: 60,
+				rated_user: item.agent,
+				created_by: evaluation.assignee,
+				created_at: evaluation.rated_at,
+			});
 		},
 	),
 	http.post(
