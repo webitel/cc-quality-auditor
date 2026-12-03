@@ -55,4 +55,17 @@ export const plansHandlers = [
 		}
 		return HttpResponse.json(item);
 	}),
+	http.delete(`${PlansEndpoint}/:id`, ({ params }) => {
+		const index = plansMock.findIndex(({ id }) => id === params.id);
+		if (index === -1)
+			return new HttpResponse(null, {
+				status: 404,
+			});
+		if (plansMock[index].has_completed)
+			return new HttpResponse(null, {
+				status: 400,
+			});
+		plansMock.splice(index, 1);
+		return HttpResponse.json({});
+	}),
 ];

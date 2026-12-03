@@ -56,6 +56,12 @@ export default {
 				'El plan tiene {count} evaluación pendiente. Permanecerá en las colas de los evaluadores. | El plan tiene {count} evaluaciones pendientes. Permanecerán en las colas de los evaluadores.',
 			removeFromQueues: 'Quitarlas de las colas',
 		},
+		delete: {
+			popupDescription:
+				'¿Estás seguro de que quieres eliminar el plan? Esta acción no se puede deshacer.',
+			withEvaluationsHint:
+				'Un plan con evaluaciones no se puede eliminar. Desactívalo en su lugar.',
+		},
 	},
 	startPage: {
 		interactions: {

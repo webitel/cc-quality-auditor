@@ -56,6 +56,12 @@ export default {
 				'Planul are {count} evaluare în așteptare. Aceasta va rămâne în cozile evaluatorilor. | Planul are {count} evaluări în așteptare. Acestea vor rămâne în cozile evaluatorilor.',
 			removeFromQueues: 'Elimină-le din cozi',
 		},
+		delete: {
+			popupDescription:
+				'Sigur doriți să ștergeți planul? Această acțiune nu poate fi anulată.',
+			withEvaluationsHint:
+				'Planul cu evaluări nu poate fi șters. Dezactivați-l în schimb.',
+		},
 	},
 	startPage: {
 		interactions: {

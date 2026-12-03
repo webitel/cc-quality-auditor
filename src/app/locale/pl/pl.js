@@ -57,6 +57,12 @@ export default {
 				'Plan ma {count} oczekującą ocenę. Pozostanie w kolejkach oceniających. | Plan ma {count} oczekujących ocen. Pozostaną w kolejkach oceniających.',
 			removeFromQueues: 'Usuń je z kolejek',
 		},
+		delete: {
+			popupDescription:
+				'Czy na pewno chcesz usunąć plan? Tej akcji nie można cofnąć.',
+			withEvaluationsHint:
+				'Planu z ocenami nie można usunąć. Zamiast tego go wyłącz.',
+		},
 	},
 	startPage: {
 		interactions: {

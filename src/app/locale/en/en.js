@@ -56,6 +56,12 @@ export default {
 				"The plan has {count} pending evaluation. It will stay in evaluators' queues. | The plan has {count} pending evaluations. They will stay in evaluators' queues.",
 			removeFromQueues: 'Remove them from queues',
 		},
+		delete: {
+			popupDescription:
+				'Are you sure you want to delete the plan? This action cannot be undone.',
+			withEvaluationsHint:
+				"Plan with evaluations can't be deleted. Turn it off instead.",
+		},
 	},
 	startPage: {
 		interactions: {

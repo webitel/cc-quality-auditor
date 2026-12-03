@@ -57,6 +57,12 @@ export default {
 				'Kế hoạch có {count} đánh giá đang chờ. Đánh giá này sẽ vẫn nằm trong hàng đợi của người đánh giá. | Kế hoạch có {count} đánh giá đang chờ. Chúng sẽ vẫn nằm trong hàng đợi của người đánh giá.',
 			removeFromQueues: 'Xóa chúng khỏi hàng đợi',
 		},
+		delete: {
+			popupDescription:
+				'Bạn có chắc chắn muốn xóa kế hoạch? Hành động này không thể hoàn tác.',
+			withEvaluationsHint:
+				'Không thể xóa kế hoạch có đánh giá. Hãy tắt nó thay vào đó.',
+		},
 	},
 	startPage: {
 		interactions: {

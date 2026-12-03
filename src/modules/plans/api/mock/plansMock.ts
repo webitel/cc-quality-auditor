@@ -69,6 +69,7 @@ export const plansMock = Array.from(
 		open: (index * 7) % 13,
 		overdue: index % 4 === 0 ? (index % 5) + 1 : 0,
 		enabled: index % 5 !== 1,
+		has_completed: index % 4 === 2,
 		priority: index % 4,
 		created_at: String(now - (index + 10) * day),
 		created_by: author,

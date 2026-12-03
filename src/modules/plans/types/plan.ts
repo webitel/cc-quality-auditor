@@ -16,6 +16,7 @@ export type PlanListItem = {
 	overdue: number;
 	enabled: boolean;
 	removePending?: boolean;
+	hasCompleted?: boolean;
 	priority: number;
 	createdAt?: string;
 	createdBy?: EngineLookup;
