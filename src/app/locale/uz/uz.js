@@ -50,11 +50,13 @@ export default {
 		noPlans: "Hozircha rejalar yo'q",
 		evaluators: 'Baholovchilar',
 		overdue: "Muddati o'tgan",
-		disablePlan: "Rejani o'chirish",
-		pendingEvaluationsStay:
-			'Rejada {count} ta kutilayotgan baholash bor. Ular baholovchilar navbatlarida qoladi.',
-		removeFromQueues: 'Ularni navbatlardan olib tashlash',
-		disable: "O'chirish",
+		disable: {
+			action: "O'chirish",
+			title: "Rejani o'chirish",
+			popupDescription:
+				'Rejada {count} ta kutilayotgan baholash bor. Ular baholovchilar navbatlarida qoladi.',
+			removeFromQueues: 'Ularni navbatlardan olib tashlash',
+		},
 	},
 	startPage: {
 		interactions: {

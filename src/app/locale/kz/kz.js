@@ -49,11 +49,13 @@ export default {
 		noPlans: 'Әзірге жоспарлар жоқ',
 		evaluators: 'Бағалаушылар',
 		overdue: 'Мерзімі өткен',
-		disablePlan: 'Жоспарды өшіру',
-		pendingEvaluationsStay:
-			'Жоспарда {count} күтудегі бағалау бар. Олар бағалаушылардың кезектерінде қалады.',
-		removeFromQueues: 'Оларды кезектерден алып тастау',
-		disable: 'Өшіру',
+		disable: {
+			action: 'Өшіру',
+			title: 'Жоспарды өшіру',
+			popupDescription:
+				'Жоспарда {count} күтудегі бағалау бар. Олар бағалаушылардың кезектерінде қалады.',
+			removeFromQueues: 'Оларды кезектерден алып тастау',
+		},
 	},
 	startPage: {
 		interactions: {

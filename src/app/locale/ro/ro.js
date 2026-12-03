@@ -49,11 +49,13 @@ export default {
 		noPlans: 'Încă nu există planuri',
 		evaluators: 'Evaluatori',
 		overdue: 'Restante',
-		disablePlan: 'Dezactivează planul',
-		pendingEvaluationsStay:
-			'Planul are {count} evaluări în așteptare. Acestea vor rămâne în cozile evaluatorilor.',
-		removeFromQueues: 'Elimină-le din cozi',
-		disable: 'Dezactivează',
+		disable: {
+			action: 'Dezactivează',
+			title: 'Dezactivează planul',
+			popupDescription:
+				'Planul are {count} evaluări în așteptare. Acestea vor rămâne în cozile evaluatorilor.',
+			removeFromQueues: 'Elimină-le din cozi',
+		},
 	},
 	startPage: {
 		interactions: {
