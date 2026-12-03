@@ -46,8 +46,13 @@ export const plansHandlers = [
 			});
 		const changes = (await request.json()) as {
 			enabled?: boolean;
+			remove_pending?: boolean;
 		};
 		if (changes.enabled !== undefined) item.enabled = changes.enabled;
+		if (changes.remove_pending) {
+			item.open = 0;
+			item.overdue = 0;
+		}
 		return HttpResponse.json(item);
 	}),
 ];
