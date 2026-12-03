@@ -50,6 +50,11 @@ export default {
 		noPlans: 'Brak planów',
 		evaluators: 'Oceniający',
 		overdue: 'Zaległe',
+		disablePlan: 'Wyłącz plan',
+		pendingEvaluationsStay:
+			'Plan ma {count} oczekujących ocen. Pozostaną w kolejkach oceniających.',
+		removeFromQueues: 'Usuń je z kolejek',
+		disable: 'Wyłącz',
 	},
 	startPage: {
 		interactions: {
