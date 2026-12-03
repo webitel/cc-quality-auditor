@@ -8,6 +8,7 @@ import {
 	createWebHistory,
 	type RouteRecordRaw,
 } from 'vue-router';
+import { PlanTabName } from './_internals/PlanTabName.enum';
 import RouteNames from './_internals/RouteNames.enum';
 import RoutePaths from './_internals/RoutePaths.enum';
 import ScorerecordTabName from './_internals/ScorerecordTabNames.enum';
@@ -26,6 +27,8 @@ const TheInteractions = () =>
 const ThePlans = () => import('../../modules/plans/components/the-plans.vue');
 const OpenedPlan = () =>
 	import('../../modules/plans/components/opened-plan.vue');
+const OpenedPlanGeneral = () =>
+	import('../../modules/plans/components/opened-plan-general.vue');
 const OpenedEvaluation = () =>
 	import('../../modules/evaluation-card/components/opened-evaluation.vue');
 const AccessDenied = () =>
@@ -115,6 +118,16 @@ const routes: RouteRecordRaw[] = [
 				path: `${RoutePaths.Plans}/:id`,
 				name: `${AuditorSections.Plans}-card`,
 				component: OpenedPlan,
+				redirect: {
+					name: PlanTabName.General,
+				},
+				children: [
+					{
+						path: 'general',
+						name: PlanTabName.General,
+						component: OpenedPlanGeneral,
+					},
+				],
 			},
 			{
 				path: '/:pathMatch(.*)*',
