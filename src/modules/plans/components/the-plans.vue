@@ -113,6 +113,19 @@
             <template #modifiedBy="{ item }">
               {{ item.updatedBy?.name }}
             </template>
+            <template #actions="{ item }">
+              <div
+                v-tooltip="
+                  item.hasCompleted && t('plans.delete.withEvaluationsHint')
+                "
+              >
+                <wt-icon-action
+                  :disabled="item.hasCompleted"
+                  action="delete"
+                  @click="deletingPlan = item"
+                />
+              </div>
+            </template>
             <template #column-filter="scope">
               <plans-column-filter v-bind="scope" />
             </template>
@@ -140,6 +153,11 @@
         :plan="disablingPlan"
         @close="disablingPlan = null"
         @confirm="disablePlan"
+      />
+      <plans-delete-popup
+        v-if="deletingPlan"
+        :callback="() => deleteEls([deletingPlan])"
+        @close="deletingPlan = null"
       />
     </template>
   </wt-page-wrapper>
@@ -171,6 +189,7 @@ import { getInteractionsLink } from '../scripts/getInteractionsLink';
 import { usePlansDatalistStore } from '../stores';
 import type { PlanListItem } from '../types/plan';
 import PlansColumnFilter from './plans-column-filter.vue';
+import PlansDeletePopup from './plans-delete-popup.vue';
 import PlansDisablePopup from './plans-disable-popup.vue';
 
 defineOptions({
@@ -180,6 +199,7 @@ defineOptions({
 		WtDisplayChipItems,
 		WtTimeTooltip,
 		PlansColumnFilter,
+		PlansDeletePopup,
 		PlansDisablePopup,
 	},
 });
@@ -215,6 +235,7 @@ const {
 	updateShownHeaders,
 	columnResize,
 	columnReorder,
+	deleteEls,
 } = tableStore;
 
 initialize();
@@ -247,6 +268,7 @@ const getInteractionTypeItems = (item: PlanListItem) =>
 	}));
 
 const disablingPlan = ref<PlanListItem | null>(null);
+const deletingPlan = ref<PlanListItem | null>(null);
 
 const patchPlan = async (
 	plan: PlanListItem,
