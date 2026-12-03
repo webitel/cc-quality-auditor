@@ -5,7 +5,7 @@
   >
     <template #header>
       <wt-page-header
-        :primary-action="save"
+        :primary-action="saveAction"
         :primary-text="saveText"
         :primary-disabled="disabledSave"
         :secondary-action="close"
@@ -19,7 +19,7 @@
       <form
         v-else
         class="opened-card-tabs"
-        @submit.prevent="save"
+        @submit.prevent="saveAction"
       >
         <wt-tabs
           :current="currentTab"
@@ -38,6 +38,12 @@
           hidden
         >
       </form>
+      <plans-disable-popup
+        v-if="isDisablePopupOpened"
+        :plan="originalItemInstance"
+        @close="isDisablePopupOpened = false"
+        @confirm="disableAndSave"
+      />
     </template>
   </wt-page-wrapper>
 </template>
@@ -46,7 +52,7 @@
 import { useCardComponent, useCardTabs } from '@webitel/ui-datalist/card';
 import { useClose } from '@webitel/ui-sdk/composables';
 import { AuditorSections, WtApplication } from '@webitel/ui-sdk/enums';
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { PlanTabName } from '../../../app/router/_internals/PlanTabName.enum';
@@ -54,6 +60,13 @@ import RoutePaths from '../../../app/router/_internals/RoutePaths.enum';
 import { useErrorRedirectHandler } from '../../error-pages/composable/useErrorRedirectHandler';
 import { usePlansCardStore } from '../stores';
 import type { Plan } from '../types/plan';
+import PlansDisablePopup from './plans-disable-popup.vue';
+
+defineOptions({
+	components: {
+		PlansDisablePopup,
+	},
+});
 
 const { t } = useI18n();
 const { handleError } = useErrorRedirectHandler();
@@ -98,4 +111,18 @@ const path = computed(() => [
 		name: isNew.value ? t('reusable.new') : originalItemInstance.value?.name,
 	},
 ]);
+
+const isDisablePopupOpened = ref(false);
+
+const saveAction = () => {
+	const { enabled, open } = originalItemInstance.value;
+	if (!enabled || modelValue.value.enabled || !open) return save();
+	isDisablePopupOpened.value = true;
+};
+
+const disableAndSave = async (removePending: boolean) => {
+	modelValue.value.removePending = removePending;
+	await save();
+	isDisablePopupOpened.value = false;
+};
 </script>
