@@ -58,7 +58,9 @@ const patch = async ({
 	]);
 	try {
 		const { data } = await instance.patch(`${PlansUrl}/${id}`, body);
-		return data;
+		return applyTransform(data, [
+			snakeToCamel(),
+		]);
 	} catch (err) {
 		throw applyTransform(err, [
 			notify,

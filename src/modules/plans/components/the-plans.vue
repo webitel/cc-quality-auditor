@@ -94,16 +94,11 @@
                 {{ item.overdue }}
               </wt-item-link>
             </template>
-            <template #state="{ item, index }">
+            <template #state="{ item }">
               <wt-switcher
                 :model-value="item.enabled"
-                @update:model-value="
-                  patchItemProperty({
-                    index,
-                    path: 'enabled',
-                    value: $event,
-                  })
-                "
+                controlled
+                @update:model-value="changeState(item, $event)"
               />
             </template>
             <template #createdAt="{ item }">
@@ -140,6 +135,12 @@
           />
         </div>
       </section>
+      <plans-disable-popup
+        v-if="disablingPlan"
+        :plan="disablingPlan"
+        @close="disablingPlan = null"
+        @confirm="disablePlan"
+      />
     </template>
   </wt-page-wrapper>
 </template>
@@ -159,16 +160,18 @@ import {
 import { useTableEmpty } from '@webitel/ui-sdk/src/modules/TableComponentModule/composables/useTableEmpty';
 import { formatDate } from '@webitel/ui-sdk/utils';
 import { storeToRefs } from 'pinia';
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import RoutePaths from '../../../app/router/_internals/RoutePaths.enum';
 import { useUserinfoStore } from '../../userinfo/userInfoStore';
+import PlansAPIRepository from '../api/PlansAPIRepository';
 import { filtersOptions } from '../configs/filtersOptions';
 import { getInteractionsLink } from '../scripts/getInteractionsLink';
 import { usePlansDatalistStore } from '../stores';
 import type { PlanListItem } from '../types/plan';
 import PlansColumnFilter from './plans-column-filter.vue';
+import PlansDisablePopup from './plans-disable-popup.vue';
 
 defineOptions({
 	components: {
@@ -177,6 +180,7 @@ defineOptions({
 		WtDisplayChipItems,
 		WtTimeTooltip,
 		PlansColumnFilter,
+		PlansDisablePopup,
 	},
 });
 
@@ -211,7 +215,6 @@ const {
 	updateShownHeaders,
 	columnResize,
 	columnReorder,
-	patchItemProperty,
 } = tableStore;
 
 initialize();
@@ -242,6 +245,37 @@ const getInteractionTypeItems = (item: PlanListItem) =>
 		id: type,
 		name: t(`objects.interactionType.${type}`),
 	}));
+
+const disablingPlan = ref<PlanListItem | null>(null);
+
+const patchPlan = async (
+	plan: PlanListItem,
+	changes: Partial<PlanListItem>,
+) => {
+	const updatedPlan = await PlansAPIRepository.patch({
+		id: plan.id,
+		changes,
+	});
+	Object.assign(plan, updatedPlan);
+};
+
+const changeState = (item: PlanListItem, value: boolean) => {
+	if (value || !item.open) {
+		patchPlan(item, {
+			enabled: value,
+		});
+		return;
+	}
+	disablingPlan.value = item;
+};
+
+const disablePlan = async (removePending: boolean) => {
+	await patchPlan(disablingPlan.value, {
+		enabled: false,
+		removePending,
+	});
+	disablingPlan.value = null;
+};
 
 const prettifyDateTime = (timestamp?: string) =>
 	formatDate(timestamp, FormatDateMode.DATETIME);
