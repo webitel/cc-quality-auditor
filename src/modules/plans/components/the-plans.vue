@@ -156,7 +156,7 @@
       />
       <plans-delete-popup
         v-if="deletingPlan"
-        :callback="() => deleteEls([deletingPlan])"
+        :callback="deletePlan"
         @close="deletingPlan = null"
       />
     </template>
@@ -298,6 +298,11 @@ const disablePlan = async (removePending: boolean) => {
 	});
 	disablingPlan.value = null;
 };
+
+const deletePlan = () =>
+	deleteEls([
+		deletingPlan.value,
+	]);
 
 const prettifyDateTime = (timestamp?: string) =>
 	formatDate(timestamp, FormatDateMode.DATETIME);
