@@ -54,7 +54,7 @@ export default {
 			action: 'Tắt',
 			title: 'Tắt kế hoạch',
 			popupDescription:
-				'Kế hoạch có {count} đánh giá đang chờ. Chúng sẽ vẫn nằm trong hàng đợi của người đánh giá.',
+				'Kế hoạch có {count} đánh giá đang chờ. Đánh giá này sẽ vẫn nằm trong hàng đợi của người đánh giá. | Kế hoạch có {count} đánh giá đang chờ. Chúng sẽ vẫn nằm trong hàng đợi của người đánh giá.',
 			removeFromQueues: 'Xóa chúng khỏi hàng đợi',
 		},
 	},

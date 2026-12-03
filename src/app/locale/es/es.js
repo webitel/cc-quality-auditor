@@ -53,7 +53,7 @@ export default {
 			action: 'Desactivar',
 			title: 'Desactivar plan',
 			popupDescription:
-				'El plan tiene {count} evaluaciones pendientes. Permanecerán en las colas de los evaluadores.',
+				'El plan tiene {count} evaluación pendiente. Permanecerá en las colas de los evaluadores. | El plan tiene {count} evaluaciones pendientes. Permanecerán en las colas de los evaluadores.',
 			removeFromQueues: 'Quitarlas de las colas',
 		},
 	},

@@ -53,7 +53,7 @@ export default {
 			action: 'Dezactivează',
 			title: 'Dezactivează planul',
 			popupDescription:
-				'Planul are {count} evaluări în așteptare. Acestea vor rămâne în cozile evaluatorilor.',
+				'Planul are {count} evaluare în așteptare. Aceasta va rămâne în cozile evaluatorilor. | Planul are {count} evaluări în așteptare. Acestea vor rămâne în cozile evaluatorilor.',
 			removeFromQueues: 'Elimină-le din cozi',
 		},
 	},

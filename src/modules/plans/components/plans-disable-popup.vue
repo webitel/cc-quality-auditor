@@ -13,7 +13,7 @@
           icon="attention"
           color="error"
         />
-        <p>{{ t('plans.disable.popupDescription', { count: plan.open }) }}</p>
+        <p>{{ t('plans.disable.popupDescription', plan.open) }}</p>
         <wt-checkbox
           v-model:selected="isRemovePending"
           :label="t('plans.disable.removeFromQueues')"
