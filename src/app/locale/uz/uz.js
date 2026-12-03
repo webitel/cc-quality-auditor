@@ -57,6 +57,12 @@ export default {
 				'Rejada {count} ta kutilayotgan baholash bor. U baholovchilar navbatlarida qoladi. | Rejada {count} ta kutilayotgan baholash bor. Ular baholovchilar navbatlarida qoladi.',
 			removeFromQueues: 'Ularni navbatlardan olib tashlash',
 		},
+		delete: {
+			popupDescription:
+				"Rejani o'chirishni xohlaysizmi? Bu amalni qaytarib bo'lmaydi.",
+			withEvaluationsHint:
+				"Baholashlari bor rejani o'chirib bo'lmaydi. Uning o'rniga uni o'chirib qo'ying.",
+		},
 	},
 	startPage: {
 		interactions: {
