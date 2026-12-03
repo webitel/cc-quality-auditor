@@ -50,6 +50,8 @@ export default {
 		noPlans: 'Brak planów',
 		evaluators: 'Oceniający',
 		overdue: 'Zaległe',
+		priorityHint:
+			'Jeśli interakcja pasuje do kilku planów, ocenę tworzy plan o wyższym priorytecie',
 		disable: {
 			action: 'Wyłącz',
 			title: 'Wyłącz plan',
