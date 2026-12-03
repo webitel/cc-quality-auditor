@@ -50,6 +50,8 @@ export default {
 		noPlans: "Hozircha rejalar yo'q",
 		evaluators: 'Baholovchilar',
 		overdue: "Muddati o'tgan",
+		priorityHint:
+			"Agar o'zaro aloqa bir nechta rejaga mos kelsa, baholashni ustuvorligi yuqoriroq reja yaratadi",
 		disable: {
 			action: "O'chirish",
 			title: "Rejani o'chirish",

@@ -49,6 +49,8 @@ export default {
 		noPlans: 'No plans yet',
 		evaluators: 'Evaluators',
 		overdue: 'Overdue',
+		priorityHint:
+			'If an interaction matches several plans, the plan with the higher priority creates the evaluation',
 		disable: {
 			action: 'Disable',
 			title: 'Disable plan',

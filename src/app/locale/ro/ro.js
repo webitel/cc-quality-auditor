@@ -49,6 +49,8 @@ export default {
 		noPlans: 'Încă nu există planuri',
 		evaluators: 'Evaluatori',
 		overdue: 'Restante',
+		priorityHint:
+			'Dacă o interacțiune corespunde mai multor planuri, evaluarea este creată de planul cu prioritatea mai mare',
 		disable: {
 			action: 'Dezactivează',
 			title: 'Dezactivează planul',

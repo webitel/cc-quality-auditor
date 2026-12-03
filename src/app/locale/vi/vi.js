@@ -50,6 +50,8 @@ export default {
 		noPlans: 'Chưa có kế hoạch nào',
 		evaluators: 'Người đánh giá',
 		overdue: 'Quá hạn',
+		priorityHint:
+			'Nếu một tương tác phù hợp với nhiều kế hoạch, kế hoạch có mức ưu tiên cao hơn sẽ tạo đánh giá',
 		disable: {
 			action: 'Tắt',
 			title: 'Tắt kế hoạch',

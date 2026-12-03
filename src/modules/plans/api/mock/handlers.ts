@@ -55,6 +55,51 @@ export const plansHandlers = [
 		}
 		return HttpResponse.json(item);
 	}),
+	http.get(`${PlansEndpoint}/:id`, ({ params }) => {
+		const item = plansMock.find(({ id }) => id === params.id);
+		if (!item)
+			return new HttpResponse(null, {
+				status: 404,
+			});
+		return HttpResponse.json(item);
+	}),
+	http.post(PlansEndpoint, async ({ request }) => {
+		const body = (await request.json()) as Partial<(typeof plansMock)[number]>;
+		const [template] = plansMock;
+		const item = {
+			...template,
+			description: undefined,
+			...body,
+			id: String(Math.max(...plansMock.map(({ id }) => Number(id))) + 1),
+			evaluators: [],
+			open: 0,
+			overdue: 0,
+			has_completed: false,
+			created_at: String(Date.now()),
+			updated_at: String(Date.now()),
+		};
+		plansMock.unshift(item);
+		return HttpResponse.json(item);
+	}),
+	http.put(`${PlansEndpoint}/:id`, async ({ params, request }) => {
+		const item = plansMock.find(({ id }) => id === params.id);
+		if (!item)
+			return new HttpResponse(null, {
+				status: 404,
+			});
+		const { remove_pending: removePending, ...changes } =
+			(await request.json()) as Partial<(typeof plansMock)[number]> & {
+				remove_pending?: boolean;
+			};
+		Object.assign(item, changes, {
+			updated_at: String(Date.now()),
+		});
+		if (removePending) {
+			item.open = 0;
+			item.overdue = 0;
+		}
+		return HttpResponse.json(item);
+	}),
 	http.delete(`${PlansEndpoint}/:id`, ({ params }) => {
 		const index = plansMock.findIndex(({ id }) => id === params.id);
 		if (index === -1)

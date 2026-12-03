@@ -49,6 +49,8 @@ export default {
 		noPlans: 'Aún no hay planes',
 		evaluators: 'Evaluadores',
 		overdue: 'Vencidas',
+		priorityHint:
+			'Si una interacción coincide con varios planes, la evaluación la crea el plan con mayor prioridad',
 		disable: {
 			action: 'Desactivar',
 			title: 'Desactivar plan',
