@@ -4,7 +4,7 @@
     class="plans table-page"
   >
     <template #header>
-      <wt-page-header primary-disabled>
+      <wt-page-header :primary-action="() => open()">
         <wt-breadcrumb :path="path" />
       </wt-page-header>
     </template>
@@ -67,7 +67,14 @@
             @column-reorder="columnReorder"
           >
             <template #name="{ item }">
-              {{ item.name }}
+              <wt-item-link
+                :link="{
+                  name: `${AuditorSections.Plans}-card`,
+                  params: { id: item.id },
+                }"
+              >
+                {{ item.name }}
+              </wt-item-link>
             </template>
             <template #interactionType="{ item }">
               <wt-display-chip-items :items="getInteractionTypeItems(item)" />
@@ -114,6 +121,10 @@
               {{ item.updatedBy?.name }}
             </template>
             <template #actions="{ item }">
+              <wt-icon-action
+                action="edit"
+                @click="open(item.id)"
+              />
               <div
                 v-tooltip="
                   item.hasCompleted && t('plans.delete.withEvaluationsHint')
@@ -180,6 +191,7 @@ import { formatDate } from '@webitel/ui-sdk/utils';
 import { storeToRefs } from 'pinia';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { useRouter } from 'vue-router';
 
 import RoutePaths from '../../../app/router/_internals/RoutePaths.enum';
 import { useUserinfoStore } from '../../userinfo/userInfoStore';
@@ -298,6 +310,16 @@ const disablePlan = async (removePending: boolean) => {
 	});
 	disablingPlan.value = null;
 };
+
+const router = useRouter();
+
+const open = (id = 'new') =>
+	router.push({
+		name: `${AuditorSections.Plans}-card`,
+		params: {
+			id,
+		},
+	});
 
 const deletePlan = () =>
 	deleteEls([
