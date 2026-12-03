@@ -49,6 +49,13 @@ export default {
 		noPlans: 'Планов пока нет',
 		evaluators: 'Оценщики',
 		overdue: 'Просроченные',
+		disable: {
+			action: 'Выключить',
+			title: 'Выключить план',
+			popupDescription:
+				'В плане {count} ожидающая оценка. Она останется в очередях оценщиков. | В плане {count} ожидающих оценок. Они останутся в очередях оценщиков.',
+			removeFromQueues: 'Убрать их из очередей',
+		},
 	},
 	startPage: {
 		interactions: {

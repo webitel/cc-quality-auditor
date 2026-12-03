@@ -48,6 +48,13 @@ export default {
 		noPlans: 'Планів ще немає',
 		evaluators: 'Оцінювачі',
 		overdue: 'Прострочені',
+		disable: {
+			action: 'Вимкнути',
+			title: 'Вимкнути план',
+			popupDescription:
+				'У плані {count} оцінка в очікуванні. Вона лишиться в чергах оцінювачів. | У плані {count} оцінок в очікуванні. Вони лишаться в чергах оцінювачів.',
+			removeFromQueues: 'Прибрати їх з черг',
+		},
 	},
 	startPage: {
 		interactions: {

@@ -49,6 +49,13 @@ export default {
 		noPlans: 'Aún no hay planes',
 		evaluators: 'Evaluadores',
 		overdue: 'Vencidas',
+		disable: {
+			action: 'Desactivar',
+			title: 'Desactivar plan',
+			popupDescription:
+				'El plan tiene {count} evaluación pendiente. Permanecerá en las colas de los evaluadores. | El plan tiene {count} evaluaciones pendientes. Permanecerán en las colas de los evaluadores.',
+			removeFromQueues: 'Quitarlas de las colas',
+		},
 	},
 	startPage: {
 		interactions: {

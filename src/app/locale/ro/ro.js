@@ -49,6 +49,13 @@ export default {
 		noPlans: 'Încă nu există planuri',
 		evaluators: 'Evaluatori',
 		overdue: 'Restante',
+		disable: {
+			action: 'Dezactivează',
+			title: 'Dezactivează planul',
+			popupDescription:
+				'Planul are {count} evaluare în așteptare. Aceasta va rămâne în cozile evaluatorilor. | Planul are {count} evaluări în așteptare. Acestea vor rămâne în cozile evaluatorilor.',
+			removeFromQueues: 'Elimină-le din cozi',
+		},
 	},
 	startPage: {
 		interactions: {

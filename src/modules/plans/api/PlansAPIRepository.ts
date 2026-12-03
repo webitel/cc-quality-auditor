@@ -4,6 +4,7 @@ import {
 } from '@webitel/api-services/api/defaults';
 import {
 	applyTransform,
+	camelToSnake,
 	merge,
 	notify,
 	snakeToCamel,
@@ -52,9 +53,14 @@ const patch = async ({
 	id: string;
 	changes: Partial<PlanListItem>;
 }) => {
+	const body = applyTransform(changes, [
+		camelToSnake(),
+	]);
 	try {
-		const { data } = await instance.patch(`${PlansUrl}/${id}`, changes);
-		return data;
+		const { data } = await instance.patch(`${PlansUrl}/${id}`, body);
+		return applyTransform(data, [
+			snakeToCamel(),
+		]);
 	} catch (err) {
 		throw applyTransform(err, [
 			notify,

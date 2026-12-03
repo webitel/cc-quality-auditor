@@ -49,6 +49,13 @@ export default {
 		noPlans: 'No plans yet',
 		evaluators: 'Evaluators',
 		overdue: 'Overdue',
+		disable: {
+			action: 'Disable',
+			title: 'Disable plan',
+			popupDescription:
+				"The plan has {count} pending evaluation. It will stay in evaluators' queues. | The plan has {count} pending evaluations. They will stay in evaluators' queues.",
+			removeFromQueues: 'Remove them from queues',
+		},
 	},
 	startPage: {
 		interactions: {
