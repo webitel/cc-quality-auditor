@@ -68,9 +68,21 @@ const patch = async ({
 	}
 };
 
+const deletePlan = async ({ id }: { id: string }) => {
+	try {
+		const response = await instance.delete(`${PlansUrl}/${id}`);
+		return response.data;
+	} catch (err) {
+		throw applyTransform(err, [
+			notify,
+		]);
+	}
+};
+
 const PlansAPIRepository = {
 	getList,
 	patch,
+	delete: deletePlan,
 };
 
 export default PlansAPIRepository;
