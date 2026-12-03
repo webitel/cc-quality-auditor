@@ -68,6 +68,7 @@ export const plansHandlers = [
 		const [template] = plansMock;
 		const item = {
 			...template,
+			description: undefined,
 			...body,
 			id: String(Math.max(...plansMock.map(({ id }) => Number(id))) + 1),
 			evaluators: [],
