@@ -24,6 +24,17 @@ export type PlanListItem = {
 	updatedBy?: EngineLookup;
 };
 
+export type Plan = {
+	id?: string;
+	name: string;
+	description?: string;
+	interactionTypes: ChannelType[];
+	priority: number;
+	enabled: boolean;
+	open?: number;
+	removePending?: boolean;
+};
+
 export type GetPlansParams = {
 	page?: number;
 	size?: number;

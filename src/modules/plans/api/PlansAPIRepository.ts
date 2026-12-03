@@ -10,7 +10,7 @@ import {
 	snakeToCamel,
 } from '@webitel/api-services/api/transformers';
 
-import type { GetPlansParams, PlanListItem } from '../types/plan';
+import type { GetPlansParams, Plan, PlanListItem } from '../types/plan';
 
 export const PlansUrl = '/v1/audit/plans';
 
@@ -79,8 +79,62 @@ const deletePlan = async ({ id }: { id: string }) => {
 	}
 };
 
+const getPlan = async ({ itemId: id }: { itemId: string }) => {
+	try {
+		const { data } = await instance.get(`${PlansUrl}/${id}`);
+		return applyTransform(data, [
+			snakeToCamel(),
+		]);
+	} catch (err) {
+		throw applyTransform(err, [
+			notify,
+		]);
+	}
+};
+
+const addPlan = async ({ itemInstance }: { itemInstance: Plan }) => {
+	const body = applyTransform(itemInstance, [
+		camelToSnake(),
+	]);
+	try {
+		const { data } = await instance.post(PlansUrl, body);
+		return applyTransform(data, [
+			snakeToCamel(),
+		]);
+	} catch (err) {
+		throw applyTransform(err, [
+			notify,
+		]);
+	}
+};
+
+const updatePlan = async ({
+	itemInstance,
+	itemId: id,
+}: {
+	itemInstance: Plan;
+	itemId: string;
+}) => {
+	const body = applyTransform(itemInstance, [
+		camelToSnake(),
+	]);
+	try {
+		const { data } = await instance.put(`${PlansUrl}/${id}`, body);
+		return applyTransform(data, [
+			snakeToCamel(),
+		]);
+	} catch (err) {
+		throw applyTransform(err, [
+			notify,
+		]);
+	}
+};
+
 const PlansAPIRepository = {
 	getList,
+	get: getPlan,
+	add: addPlan,
+	update: updatePlan,
 	patch,
 	delete: deletePlan,
 };
