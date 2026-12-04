@@ -1,6 +1,9 @@
 import { ChannelType } from '@webitel/api-services/enums';
 import { z } from 'zod';
 
+import { PlanDueInUnit } from '../enums/PlanDueInUnit.enum';
+import { PlanVolume } from '../enums/PlanVolume.enum';
+
 export const planSchema = z.object({
 	name: z.string().min(1),
 	description: z.string().optional(),
@@ -25,5 +28,22 @@ export const planSchema = z.object({
 		)
 		.min(1)
 		.default([]),
+	evaluators: z
+		.array(
+			z.object({
+				id: z.string(),
+				name: z.string(),
+				type: z.enum([
+					'user',
+					'team',
+				]),
+			}),
+		)
+		.min(1)
+		.default([]),
+	volume: z.enum(PlanVolume).default(PlanVolume.All),
+	percent: z.number().int().min(1).max(99).default(10),
+	dueIn: z.number().int().min(1).nullable().default(2),
+	dueInUnit: z.enum(PlanDueInUnit).default(PlanDueInUnit.Days),
 	removePending: z.boolean().optional(),
 });

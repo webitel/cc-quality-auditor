@@ -2,6 +2,9 @@ import type { ChannelType } from '@webitel/api-services/enums';
 import type { EngineLookup } from '@webitel/api-services/gen/models';
 import type { FilterOption } from '@webitel/ui-datalist/filters';
 
+import type { PlanDueInUnit } from '../enums/PlanDueInUnit.enum';
+import type { PlanVolume } from '../enums/PlanVolume.enum';
+
 export type PlanEvaluator = EngineLookup & {
 	type: 'user' | 'team';
 };
@@ -40,6 +43,11 @@ export type Plan = {
 	priority: number;
 	enabled: boolean;
 	conditions?: PlanCondition[];
+	evaluators: PlanEvaluator[];
+	volume?: PlanVolume;
+	percent?: number;
+	dueIn?: number | null;
+	dueInUnit?: PlanDueInUnit;
 	open?: number;
 	removePending?: boolean;
 };

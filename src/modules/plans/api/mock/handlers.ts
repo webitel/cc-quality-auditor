@@ -71,7 +71,6 @@ export const plansHandlers = [
 			description: undefined,
 			...body,
 			id: String(Math.max(...plansMock.map(({ id }) => Number(id))) + 1),
-			evaluators: [],
 			open: 0,
 			overdue: 0,
 			has_completed: false,
