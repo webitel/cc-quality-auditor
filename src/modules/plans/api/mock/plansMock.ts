@@ -1,6 +1,9 @@
 import { ChannelType } from '@webitel/api-services/enums';
 import { FilterOption } from '@webitel/ui-datalist/filters';
 
+import { PlanDueInUnit } from '../../enums/PlanDueInUnit.enum';
+import { PlanVolume } from '../../enums/PlanVolume.enum';
+
 const day = 24 * 60 * 60 * 1000;
 const now = Date.now();
 
@@ -95,6 +98,10 @@ export const plansMock = Array.from(
 		has_completed: index % 4 === 2,
 		priority: index % 4,
 		conditions: conditions.slice(0, (index % conditions.length) + 1),
+		volume: index % 3 === 0 ? PlanVolume.Percent : PlanVolume.All,
+		percent: index % 3 === 0 ? 25 : 10,
+		due_in: index % 4 === 3 ? null : (index % 2) + 1,
+		due_in_unit: index % 2 === 0 ? PlanDueInUnit.Days : PlanDueInUnit.Hours,
 		created_at: String(now - (index + 10) * day),
 		created_by: author,
 		updated_at: String(now - index * day),

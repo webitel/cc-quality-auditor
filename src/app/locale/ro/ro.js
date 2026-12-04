@@ -58,6 +58,21 @@ export default {
 			editCondition: 'Editați condiția',
 			variableFormat: 'Utilizați formatul key=value',
 		},
+		assignment: {
+			title: 'Atribuire',
+			dueIn: 'Termen',
+			volume: 'Volum',
+			percent: 'Procent, %',
+			volumes: {
+				all: 'Toate',
+				percent: 'Procent',
+			},
+			units: {
+				hours: 'ore',
+				days: 'zile',
+			},
+			team: 'echipă',
+		},
 		disable: {
 			action: 'Dezactivează',
 			title: 'Dezactivează planul',

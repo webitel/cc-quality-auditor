@@ -99,6 +99,11 @@ const tabs = computed(() => [
 		value: 'conditions',
 		pathName: PlanTabName.Conditions,
 	},
+	{
+		text: t('plans.assignment.title'),
+		value: 'assignment',
+		pathName: PlanTabName.Assignment,
+	},
 ]);
 
 const { currentTab, changeTab } = useCardTabs(tabs);

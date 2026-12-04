@@ -58,6 +58,21 @@ export default {
 			editCondition: 'Редактировать условие',
 			variableFormat: 'Используйте формат key=value',
 		},
+		assignment: {
+			title: 'Назначение',
+			dueIn: 'Срок',
+			volume: 'Объём',
+			percent: 'Процент, %',
+			volumes: {
+				all: 'Все',
+				percent: 'Процент',
+			},
+			units: {
+				hours: 'часов',
+				days: 'дней',
+			},
+			team: 'команда',
+		},
 		disable: {
 			action: 'Выключить',
 			title: 'Выключить план',

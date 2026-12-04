@@ -59,6 +59,21 @@ export default {
 			editCondition: 'Shartni tahrirlash',
 			variableFormat: 'key=value formatidan foydalaning',
 		},
+		assignment: {
+			title: 'Tayinlash',
+			dueIn: 'Muddat',
+			volume: 'Hajm',
+			percent: 'Foiz, %',
+			volumes: {
+				all: 'Hammasi',
+				percent: 'Foiz',
+			},
+			units: {
+				hours: 'soat',
+				days: 'kun',
+			},
+			team: 'jamoa',
+		},
 		disable: {
 			action: "O'chirish",
 			title: "Rejani o'chirish",

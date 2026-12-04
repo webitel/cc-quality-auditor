@@ -59,6 +59,21 @@ export default {
 			editCondition: 'Edytuj warunek',
 			variableFormat: 'Użyj formatu key=value',
 		},
+		assignment: {
+			title: 'Przydział',
+			dueIn: 'Termin',
+			volume: 'Wolumen',
+			percent: 'Procent, %',
+			volumes: {
+				all: 'Wszystkie',
+				percent: 'Procent',
+			},
+			units: {
+				hours: 'godzin',
+				days: 'dni',
+			},
+			team: 'zespół',
+		},
 		disable: {
 			action: 'Wyłącz',
 			title: 'Wyłącz plan',

@@ -59,6 +59,21 @@ export default {
 			editCondition: 'Chỉnh sửa điều kiện',
 			variableFormat: 'Sử dụng định dạng key=value',
 		},
+		assignment: {
+			title: 'Phân công',
+			dueIn: 'Thời hạn',
+			volume: 'Khối lượng',
+			percent: 'Phần trăm, %',
+			volumes: {
+				all: 'Tất cả',
+				percent: 'Phần trăm',
+			},
+			units: {
+				hours: 'giờ',
+				days: 'ngày',
+			},
+			team: 'nhóm',
+		},
 		disable: {
 			action: 'Tắt',
 			title: 'Tắt kế hoạch',
