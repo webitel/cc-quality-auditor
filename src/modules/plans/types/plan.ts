@@ -30,6 +30,8 @@ export type PlanCondition = {
 	value: unknown;
 };
 
+export type TalkDurationValue = Record<'from' | 'to', number>;
+
 export type Plan = {
 	id?: string;
 	name: string;
