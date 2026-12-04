@@ -58,6 +58,21 @@ export default {
 			editCondition: 'Edit condition',
 			variableFormat: 'Use the format key=value',
 		},
+		assignment: {
+			title: 'Assignment',
+			dueIn: 'Due in',
+			volume: 'Volume',
+			percent: 'Percent, %',
+			volumes: {
+				all: 'All',
+				percent: 'Percent',
+			},
+			units: {
+				hours: 'hours',
+				days: 'days',
+			},
+			team: 'team',
+		},
 		disable: {
 			action: 'Disable',
 			title: 'Disable plan',

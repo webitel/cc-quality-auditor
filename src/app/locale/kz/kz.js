@@ -58,6 +58,21 @@ export default {
 			editCondition: 'Шартты өңдеу',
 			variableFormat: 'key=value пішімін пайдаланыңыз',
 		},
+		assignment: {
+			title: 'Тағайындау',
+			dueIn: 'Мерзімі',
+			volume: 'Көлемі',
+			percent: 'Пайыз, %',
+			volumes: {
+				all: 'Барлығы',
+				percent: 'Пайыз',
+			},
+			units: {
+				hours: 'сағат',
+				days: 'күн',
+			},
+			team: 'команда',
+		},
 		disable: {
 			action: 'Өшіру',
 			title: 'Жоспарды өшіру',

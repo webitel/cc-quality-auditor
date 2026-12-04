@@ -57,6 +57,21 @@ export default {
 			editCondition: 'Редагувати умову',
 			variableFormat: 'Використовуйте формат key=value',
 		},
+		assignment: {
+			title: 'Призначення',
+			dueIn: 'Термін',
+			volume: 'Обсяг',
+			percent: 'Відсоток, %',
+			volumes: {
+				all: 'Усі',
+				percent: 'Відсоток',
+			},
+			units: {
+				hours: 'годин',
+				days: 'днів',
+			},
+			team: 'команда',
+		},
 		disable: {
 			action: 'Вимкнути',
 			title: 'Вимкнути план',
