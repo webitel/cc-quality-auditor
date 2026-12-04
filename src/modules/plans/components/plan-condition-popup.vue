@@ -14,9 +14,8 @@
           :model-value="draft.field"
           :label="t('vocabulary.column', 1)"
           :options="fieldOptions"
-          :clearable="false"
+          :show-clear="false"
           option-value="id"
-          required
           @update:model-value="changeField"
         />
         <plan-condition-value-field
@@ -49,6 +48,7 @@ import { FilterOption } from '@webitel/ui-datalist/filters';
 import { computed, ref, toRaw } from 'vue';
 import { useI18n } from 'vue-i18n';
 
+import { getConditionFieldLocale } from '../scripts/getConditionFieldLocale';
 import type { PlanCondition } from '../types/plan';
 import PlanConditionValueField from './plan-condition-value-field.vue';
 
@@ -85,7 +85,7 @@ const fieldOptions = computed(() =>
 		)
 		.map((id) => ({
 			id,
-			label: t(`webitelUI.filters.${id}`),
+			label: t(getConditionFieldLocale(id)),
 		})),
 );
 

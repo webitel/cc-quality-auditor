@@ -1,6 +1,7 @@
 <template>
-  <section class="table-section">
-    <header class="table-title">
+  <section class="opened-plan-conditions table-section">
+    <header class="opened-plan-conditions__header">
+      <slot name="tabs" />
       <div class="table-title__actions-wrap">
         <wt-action-bar
           :include="[IconAction.ADD, IconAction.REFRESH, IconAction.DELETE]"
@@ -93,3 +94,15 @@ const refresh = () => {
 	cardStore.initialize();
 };
 </script>
+
+<style lang="scss" scoped>
+.opened-plan-conditions {
+  gap: var(--spacing-sm);
+}
+
+.opened-plan-conditions__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+</style>

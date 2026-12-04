@@ -6,7 +6,7 @@
       :headers="headers"
     >
       <template #field="{ item }">
-        {{ t(`webitelUI.filters.${item.field}`) }}
+        {{ t(getConditionFieldLocale(item.field)) }}
       </template>
       <template #value="{ item }">
         <wt-display-chip-items
@@ -49,6 +49,7 @@ import { useI18n } from 'vue-i18n';
 
 import { usePlanConditionLookups } from '../composables/usePlanConditionLookups';
 import { usePlanConditionsPagination } from '../composables/usePlanConditionsPagination';
+import { getConditionFieldLocale } from '../scripts/getConditionFieldLocale';
 import type { PlanCondition, TalkDurationValue } from '../types/plan';
 
 defineOptions({

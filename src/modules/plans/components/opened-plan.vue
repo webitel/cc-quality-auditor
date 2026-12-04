@@ -21,17 +21,20 @@
         class="opened-card-tabs"
         @submit.prevent="saveAction"
       >
-        <wt-tabs
-          :current="currentTab"
-          :tabs="tabs"
-          @change="changeTab"
-        />
         <router-view v-slot="{ Component }">
           <component
             :is="Component"
             v-model="modelValue"
             :validation-fields="validationFields"
-          />
+          >
+            <template #tabs>
+              <wt-tabs
+                :current="currentTab"
+                :tabs="tabs"
+                @change="changeTab"
+              />
+            </template>
+          </component>
         </router-view>
         <input
           type="submit"
