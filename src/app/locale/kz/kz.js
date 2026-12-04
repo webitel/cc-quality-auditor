@@ -51,6 +51,13 @@ export default {
 		overdue: 'Мерзімі өткен',
 		priorityHint:
 			'Егер өзара әрекет бірнеше жоспарға сәйкес келсе, бағалауды басымдығы жоғарырақ жоспар жасайды',
+		conditions: {
+			title: 'Шарттар',
+			noConditions: 'Әзірге шарттар жоқ',
+			addCondition: 'Шарт қосу',
+			editCondition: 'Шартты өңдеу',
+			variableFormat: 'key=value пішімін пайдаланыңыз',
+		},
 		disable: {
 			action: 'Өшіру',
 			title: 'Жоспарды өшіру',

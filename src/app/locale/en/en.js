@@ -51,6 +51,13 @@ export default {
 		overdue: 'Overdue',
 		priorityHint:
 			'If an interaction matches several plans, the plan with the higher priority creates the evaluation',
+		conditions: {
+			title: 'Conditions',
+			noConditions: 'No conditions yet',
+			addCondition: 'Add condition',
+			editCondition: 'Edit condition',
+			variableFormat: 'Use the format key=value',
+		},
 		disable: {
 			action: 'Disable',
 			title: 'Disable plan',

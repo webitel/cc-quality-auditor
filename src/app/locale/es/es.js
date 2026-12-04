@@ -51,6 +51,13 @@ export default {
 		overdue: 'Vencidas',
 		priorityHint:
 			'Si una interacción coincide con varios planes, la evaluación la crea el plan con mayor prioridad',
+		conditions: {
+			title: 'Condiciones',
+			noConditions: 'Aún no hay condiciones',
+			addCondition: 'Añadir condición',
+			editCondition: 'Editar condición',
+			variableFormat: 'Use el formato key=value',
+		},
 		disable: {
 			action: 'Desactivar',
 			title: 'Desactivar plan',

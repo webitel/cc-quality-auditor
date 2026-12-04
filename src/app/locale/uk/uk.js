@@ -50,6 +50,13 @@ export default {
 		overdue: 'Прострочені',
 		priorityHint:
 			'Якщо взаємодія підходить кільком планам, оцінку створює план з вищим пріоритетом',
+		conditions: {
+			title: 'Умови',
+			noConditions: 'Умов ще немає',
+			addCondition: 'Додати умову',
+			editCondition: 'Редагувати умову',
+			variableFormat: 'Використовуйте формат key=value',
+		},
 		disable: {
 			action: 'Вимкнути',
 			title: 'Вимкнути план',
