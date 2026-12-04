@@ -18,7 +18,10 @@
         </template>
       </template>
       <template #actions="{ item }">
-        <wt-icon-action action="edit" />
+        <wt-icon-action
+          action="edit"
+          @click="emit('edit', item)"
+        />
         <wt-icon-action
           action="delete"
           @click="emit('delete', [item])"
@@ -65,6 +68,9 @@ const selected = defineModel<PlanCondition[]>('selected', {
 const emit = defineEmits<{
 	delete: [
 		PlanCondition[],
+	];
+	edit: [
+		PlanCondition,
 	];
 }>();
 

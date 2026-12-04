@@ -5,6 +5,7 @@
         <wt-action-bar
           :include="[IconAction.ADD, IconAction.REFRESH, IconAction.DELETE]"
           :disabled:delete="!selected.length"
+          @click:add="openPopup()"
           @click:refresh="refresh"
           @click:delete="deleteConditions(selected)"
         />
@@ -22,8 +23,16 @@
         v-model:selected="selected"
         :conditions="conditions"
         @delete="deleteConditions"
+        @edit="openPopup"
       />
     </div>
+    <plan-condition-popup
+      v-if="isPopupOpened"
+      :condition="editedCondition"
+      :used-fields="usedFields"
+      @close="isPopupOpened = false"
+      @save="saveCondition"
+    />
   </section>
 </template>
 
@@ -35,6 +44,7 @@ import { useI18n } from 'vue-i18n';
 
 import { usePlansCardStore } from '../stores';
 import type { Plan, PlanCondition } from '../types/plan';
+import PlanConditionPopup from './plan-condition-popup.vue';
 import PlanConditionsTable from './plan-conditions-table.vue';
 
 const modelValue = defineModel<Plan>({
@@ -51,6 +61,25 @@ const { image: imageEmpty } = useTableEmpty({
 });
 
 const selected = ref<PlanCondition[]>([]);
+
+const usedFields = computed(() => conditions.value.map(({ field }) => field));
+
+const isPopupOpened = ref(false);
+const editedCondition = ref<PlanCondition>();
+
+const openPopup = (condition?: PlanCondition) => {
+	editedCondition.value = condition;
+	isPopupOpened.value = true;
+};
+
+const saveCondition = (condition: PlanCondition) => {
+	modelValue.value.conditions = editedCondition.value
+		? conditions.value.map((item) =>
+				item === editedCondition.value ? condition : item,
+			)
+		: conditions.value.concat(condition);
+	isPopupOpened.value = false;
+};
 
 const deleteConditions = (itemsToDelete: PlanCondition[]) => {
 	modelValue.value.conditions = conditions.value.filter(
