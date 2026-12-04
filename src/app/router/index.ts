@@ -31,6 +31,8 @@ const OpenedPlanGeneral = () =>
 	import('../../modules/plans/components/opened-plan-general.vue');
 const OpenedPlanConditions = () =>
 	import('../../modules/plans/components/opened-plan-conditions.vue');
+const OpenedPlanAssignment = () =>
+	import('../../modules/plans/components/opened-plan-assignment.vue');
 const OpenedEvaluation = () =>
 	import('../../modules/evaluation-card/components/opened-evaluation.vue');
 const AccessDenied = () =>
@@ -133,6 +135,11 @@ const routes: RouteRecordRaw[] = [
 						path: 'conditions',
 						name: PlanTabName.Conditions,
 						component: OpenedPlanConditions,
+					},
+					{
+						path: 'assignment',
+						name: PlanTabName.Assignment,
+						component: OpenedPlanAssignment,
 					},
 				],
 			},
