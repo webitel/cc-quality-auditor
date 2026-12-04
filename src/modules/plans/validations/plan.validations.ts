@@ -16,5 +16,14 @@ export const planSchema = z.object({
 		.default([]),
 	priority: z.number().int().min(0).default(0),
 	enabled: z.boolean().default(false),
+	conditions: z
+		.array(
+			z.object({
+				field: z.string(),
+				value: z.unknown(),
+			}),
+		)
+		.min(1)
+		.default([]),
 	removePending: z.boolean().optional(),
 });
