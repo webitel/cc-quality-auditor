@@ -52,6 +52,13 @@ export default {
 		overdue: "Muddati o'tgan",
 		priorityHint:
 			"Agar o'zaro aloqa bir nechta rejaga mos kelsa, baholashni ustuvorligi yuqoriroq reja yaratadi",
+		conditions: {
+			title: 'Shartlar',
+			noConditions: "Hali shartlar yo'q",
+			addCondition: "Shart qo'shish",
+			editCondition: 'Shartni tahrirlash',
+			variableFormat: 'key=value formatidan foydalaning',
+		},
 		disable: {
 			action: "O'chirish",
 			title: "Rejani o'chirish",

@@ -1,4 +1,5 @@
 import { ChannelType } from '@webitel/api-services/enums';
+import { FilterOption } from '@webitel/ui-datalist/filters';
 
 const day = 24 * 60 * 60 * 1000;
 const now = Date.now();
@@ -47,6 +48,28 @@ const evaluators = [
 	},
 ] as const;
 
+const conditions = [
+	{
+		field: FilterOption.CallDirection,
+		value: 'inbound',
+	},
+	{
+		field: FilterOption.TalkDuration,
+		value: {
+			from: 120,
+			to: 900,
+		},
+	},
+	{
+		field: FilterOption.Variable,
+		value: 'low_csat_score=1',
+	},
+	{
+		field: FilterOption.Variable,
+		value: 'vip=true',
+	},
+];
+
 const author = {
 	id: '1',
 	name: 'Admin',
@@ -71,6 +94,7 @@ export const plansMock = Array.from(
 		enabled: index % 5 !== 1,
 		has_completed: index % 4 === 2,
 		priority: index % 4,
+		conditions: conditions.slice(0, (index % conditions.length) + 1),
 		created_at: String(now - (index + 10) * day),
 		created_by: author,
 		updated_at: String(now - index * day),

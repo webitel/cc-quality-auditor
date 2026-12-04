@@ -52,6 +52,13 @@ export default {
 		overdue: 'Zaległe',
 		priorityHint:
 			'Jeśli interakcja pasuje do kilku planów, ocenę tworzy plan o wyższym priorytecie',
+		conditions: {
+			title: 'Warunki',
+			noConditions: 'Brak warunków',
+			addCondition: 'Dodaj warunek',
+			editCondition: 'Edytuj warunek',
+			variableFormat: 'Użyj formatu key=value',
+		},
 		disable: {
 			action: 'Wyłącz',
 			title: 'Wyłącz plan',

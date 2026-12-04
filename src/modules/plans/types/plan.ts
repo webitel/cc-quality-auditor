@@ -1,5 +1,6 @@
 import type { ChannelType } from '@webitel/api-services/enums';
 import type { EngineLookup } from '@webitel/api-services/gen/models';
+import type { FilterOption } from '@webitel/ui-datalist/filters';
 
 export type PlanEvaluator = EngineLookup & {
 	type: 'user' | 'team';
@@ -24,6 +25,13 @@ export type PlanListItem = {
 	updatedBy?: EngineLookup;
 };
 
+export type PlanCondition = {
+	field: FilterOption;
+	value: unknown;
+};
+
+export type TalkDurationValue = Record<'from' | 'to', number>;
+
 export type Plan = {
 	id?: string;
 	name: string;
@@ -31,6 +39,7 @@ export type Plan = {
 	interactionTypes: ChannelType[];
 	priority: number;
 	enabled: boolean;
+	conditions?: PlanCondition[];
 	open?: number;
 	removePending?: boolean;
 };

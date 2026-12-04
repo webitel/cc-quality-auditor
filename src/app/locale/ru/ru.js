@@ -51,6 +51,13 @@ export default {
 		overdue: 'Просроченные',
 		priorityHint:
 			'Если взаимодействие подходит нескольким планам, оценку создаёт план с более высоким приоритетом',
+		conditions: {
+			title: 'Условия',
+			noConditions: 'Условий пока нет',
+			addCondition: 'Добавить условие',
+			editCondition: 'Редактировать условие',
+			variableFormat: 'Используйте формат key=value',
+		},
 		disable: {
 			action: 'Выключить',
 			title: 'Выключить план',

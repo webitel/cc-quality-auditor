@@ -51,6 +51,13 @@ export default {
 		overdue: 'Restante',
 		priorityHint:
 			'Dacă o interacțiune corespunde mai multor planuri, evaluarea este creată de planul cu prioritatea mai mare',
+		conditions: {
+			title: 'Condiții',
+			noConditions: 'Încă nu există condiții',
+			addCondition: 'Adăugați condiție',
+			editCondition: 'Editați condiția',
+			variableFormat: 'Utilizați formatul key=value',
+		},
 		disable: {
 			action: 'Dezactivează',
 			title: 'Dezactivează planul',

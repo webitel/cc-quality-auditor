@@ -52,6 +52,13 @@ export default {
 		overdue: 'Quá hạn',
 		priorityHint:
 			'Nếu một tương tác phù hợp với nhiều kế hoạch, kế hoạch có mức ưu tiên cao hơn sẽ tạo đánh giá',
+		conditions: {
+			title: 'Điều kiện',
+			noConditions: 'Chưa có điều kiện nào',
+			addCondition: 'Thêm điều kiện',
+			editCondition: 'Chỉnh sửa điều kiện',
+			variableFormat: 'Sử dụng định dạng key=value',
+		},
 		disable: {
 			action: 'Tắt',
 			title: 'Tắt kế hoạch',
