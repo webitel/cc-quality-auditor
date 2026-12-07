@@ -4,12 +4,14 @@
     <section class="opened-card-input-grid">
       <div class="opened-plan-general__column">
         <wt-input-text
+          :disabled="disableUserInput"
           v-model:model-value="modelValue.name"
           :label="t('reusable.name')"
           :regle-validation="validationFields?.name"
           required
         />
         <wt-multi-select
+          :disabled="disableUserInput"
           v-model:model-value="modelValue.interactionTypes"
           :label="t('objects.interactionType.interactionType')"
           :options="interactionTypeOptions"
@@ -20,6 +22,7 @@
         />
         <div>
           <wt-input-number
+            :disabled="disableUserInput"
             v-model:model-value="modelValue.priority"
             :label="t('vocabulary.priority')"
             :regle-validation="validationFields?.priority"
@@ -30,11 +33,13 @@
           </p>
         </div>
         <wt-switcher
+          :disabled="disableUserInput"
           v-model:model-value="modelValue.enabled"
           :label="t('reusable.state')"
         />
       </div>
       <wt-textarea
+        :disabled="disableUserInput"
         v-model:model-value="modelValue.description"
         :label="t('vocabulary.description')"
       />
@@ -48,6 +53,7 @@ import { ChannelType } from '@webitel/api-services/enums';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
+import { useUserAccessControl } from '../../../app/composables/useUserAccessControl';
 import type { Plan } from '../types/plan';
 
 const modelValue = defineModel<Plan>({
@@ -59,6 +65,8 @@ defineProps<{
 		[K in keyof Plan]?: RegleSchemaFieldStatus<Plan[K]>;
 	};
 }>();
+
+const { disableUserInput } = useUserAccessControl();
 
 const { t } = useI18n();
 

@@ -19,10 +19,12 @@
       </template>
       <template #actions="{ item }">
         <wt-icon-action
+          :disabled="disableUserInput"
           action="edit"
           @click="emit('edit', item)"
         />
         <wt-icon-action
+          :disabled="disableUserInput"
           action="delete"
           @click="emit('delete', [item])"
         />
@@ -47,6 +49,7 @@ import { convertDuration } from '@webitel/ui-sdk/scripts';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
+import { useUserAccessControl } from '../../../app/composables/useUserAccessControl';
 import { usePlanConditionLookups } from '../composables/usePlanConditionLookups';
 import { usePlanConditionsPagination } from '../composables/usePlanConditionsPagination';
 import { getConditionFieldLocale } from '../scripts/getConditionFieldLocale';
@@ -61,6 +64,8 @@ defineOptions({
 const { conditions } = defineProps<{
 	conditions: PlanCondition[];
 }>();
+
+const { disableUserInput } = useUserAccessControl();
 
 const selected = defineModel<PlanCondition[]>('selected', {
 	required: true,

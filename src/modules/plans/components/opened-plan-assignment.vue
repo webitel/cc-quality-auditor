@@ -4,6 +4,7 @@
     <section class="opened-card-input-grid">
       <div class="opened-plan-assignment__column">
         <wt-multi-select
+          :disabled="disableUserInput"
           :model-value="evaluatorOptions"
           :label="t('plans.evaluators')"
           :search-method="searchEvaluators"
@@ -13,6 +14,7 @@
           @update:model-value="updateEvaluators"
         />
         <wt-single-select
+          :disabled="disableUserInput"
           v-model:model-value="modelValue.volume"
           :label="t('plans.assignment.volume')"
           :options="volumeOptions"
@@ -22,18 +24,21 @@
       </div>
       <div class="opened-plan-assignment__timing">
         <wt-input-number
+          :disabled="disableUserInput"
           v-model:model-value="modelValue.dueIn"
           :label="t('plans.assignment.dueIn')"
           :regle-validation="validationFields?.dueIn"
           :min="1"
         />
         <wt-single-select
+          :disabled="disableUserInput"
           v-model:model-value="modelValue.dueInUnit"
           :options="dueInUnitOptions"
           :show-clear="false"
           option-value="id"
         />
         <wt-input-number
+          :disabled="disableUserInput"
           v-if="modelValue.volume === PlanVolume.Percent"
           v-model:model-value="modelValue.percent"
           :label="t('plans.assignment.percent')"
@@ -51,6 +56,7 @@ import type { RegleSchemaFieldStatus } from '@regle/schemas';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
+import { useUserAccessControl } from '../../../app/composables/useUserAccessControl';
 import { usePlanEvaluators } from '../composables/usePlanEvaluators';
 import { PlanDueInUnit } from '../enums/PlanDueInUnit.enum';
 import { PlanVolume } from '../enums/PlanVolume.enum';
@@ -65,6 +71,8 @@ defineProps<{
 		[K in keyof Plan]?: RegleSchemaFieldStatus<Plan[K]>;
 	};
 }>();
+
+const { disableUserInput } = useUserAccessControl();
 
 const { t } = useI18n();
 

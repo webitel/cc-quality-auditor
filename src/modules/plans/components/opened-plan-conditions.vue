@@ -5,7 +5,8 @@
       <div class="table-title__actions-wrap">
         <wt-action-bar
           :include="[IconAction.ADD, IconAction.REFRESH, IconAction.DELETE]"
-          :disabled:delete="!selected.length"
+          :disabled:add="disableUserInput"
+          :disabled:delete="disableUserInput || !selected.length"
           @click:add="openPopup()"
           @click:refresh="refresh"
           @click:delete="deleteConditions(selected)"
@@ -43,6 +44,7 @@ import { useTableEmpty } from '@webitel/ui-sdk/src/modules/TableComponentModule/
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
+import { useUserAccessControl } from '../../../app/composables/useUserAccessControl';
 import { usePlansCardStore } from '../stores';
 import type { Plan, PlanCondition } from '../types/plan';
 import PlanConditionPopup from './plan-condition-popup.vue';
@@ -51,6 +53,8 @@ import PlanConditionsTable from './plan-conditions-table.vue';
 const modelValue = defineModel<Plan>({
 	required: true,
 });
+
+const { disableUserInput } = useUserAccessControl();
 
 const { t } = useI18n();
 const cardStore = usePlansCardStore();
