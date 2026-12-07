@@ -21,7 +21,18 @@
             :current="currentTab"
             :tabs="tabs"
             @change="changeTab"
-          />
+          >
+            <template #my-queue="{ tab }">
+              <span class="evaluations__tab">
+                {{ tab.text }}
+                <wt-badge-new
+                  v-if="queueCount"
+                  :value="queueCount"
+                  severity="info"
+                />
+              </span>
+            </template>
+          </wt-tabs>
         </header>
         <router-view />
       </section>
@@ -33,11 +44,12 @@
 import { useCardTabs } from '@webitel/ui-datalist/card';
 import { AuditorSections, WtApplication } from '@webitel/ui-sdk/enums';
 import ExportAction from '@webitel/ui-sdk/src/modules/CSVExport/components/export-action.vue';
-import { computed } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { EvaluationsTabName } from '../../../app/router/_internals/EvaluationsTabName.enum';
 import RoutePaths from '../../../app/router/_internals/RoutePaths.enum';
+import EvaluationsAPIRepository from '../api/EvaluationsAPIRepository';
 
 defineOptions({
 	components: {
@@ -62,6 +74,8 @@ const tabs = computed(() => [
 
 const { currentTab, changeTab } = useCardTabs(tabs);
 
+const queueCount = ref(0);
+
 const isMyQueue = computed(
 	() => currentTab.value?.pathName === EvaluationsTabName.MyQueue,
 );
@@ -78,10 +92,20 @@ const path = computed(() => [
 		route: RoutePaths.Evaluations,
 	},
 ]);
+
+onMounted(async () => {
+	queueCount.value = await EvaluationsAPIRepository.getQueueCount();
+});
 </script>
 
 <style lang="scss" scoped>
 .evaluations {
   width: 100%;
+
+  &__tab {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2xs);
+  }
 }
 </style>
