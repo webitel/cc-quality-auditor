@@ -76,6 +76,9 @@ export default {
 		evaluation: {
 			title: 'Оценивание',
 			allowChangeScorecard: 'Разрешить оценщику выбрать другую анкету',
+			transcribeCalls: 'Транскрибировать звонки при создании оценки',
+			transcriptionCallsOnly:
+				'Транскрипция доступна только для звонков. Добавьте Звонок в Тип взаимодействия на вкладке Общее.',
 		},
 		disable: {
 			action: 'Выключить',

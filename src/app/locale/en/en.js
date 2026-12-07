@@ -76,6 +76,9 @@ export default {
 		evaluation: {
 			title: 'Evaluation',
 			allowChangeScorecard: 'Allow evaluator to choose another scorecard',
+			transcribeCalls: 'Transcribe calls when an evaluation is created',
+			transcriptionCallsOnly:
+				'Transcription is available for calls only. Add Call to Interaction type on the General tab.',
 		},
 		disable: {
 			action: 'Disable',

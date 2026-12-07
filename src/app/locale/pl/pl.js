@@ -77,6 +77,9 @@ export default {
 		evaluation: {
 			title: 'Ocena',
 			allowChangeScorecard: 'Zezwól oceniającemu na wybór innego arkusza ocen',
+			transcribeCalls: 'Transkrybuj połączenia przy tworzeniu oceny',
+			transcriptionCallsOnly:
+				'Transkrypcja jest dostępna tylko dla połączeń. Dodaj Połączenie do Typu interakcji na karcie Ogólne.',
 		},
 		disable: {
 			action: 'Wyłącz',
