@@ -53,5 +53,6 @@ export const planSchema = z.object({
 		name: z.string(),
 	}),
 	allowChangeScorecard: z.boolean().default(false),
+	transcribeCalls: z.boolean().default(false),
 	removePending: z.boolean().optional(),
 });

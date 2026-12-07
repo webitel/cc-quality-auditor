@@ -50,6 +50,7 @@ export type Plan = {
 	dueInUnit?: PlanDueInUnit;
 	scorecard?: EngineLookup;
 	allowChangeScorecard?: boolean;
+	transcribeCalls?: boolean;
 	open?: number;
 	removePending?: boolean;
 };
