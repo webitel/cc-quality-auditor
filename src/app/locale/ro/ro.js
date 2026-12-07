@@ -73,6 +73,11 @@ export default {
 			},
 			team: 'echipă',
 		},
+		evaluation: {
+			title: 'Evaluare',
+			allowChangeScorecard:
+				'Permiteți evaluatorului să aleagă altă fișă de evaluare',
+		},
 		disable: {
 			action: 'Dezactivează',
 			title: 'Dezactivează planul',

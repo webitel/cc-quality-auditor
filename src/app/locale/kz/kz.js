@@ -73,6 +73,11 @@ export default {
 			},
 			team: 'команда',
 		},
+		evaluation: {
+			title: 'Бағалау',
+			allowChangeScorecard:
+				'Бағалаушыға басқа сауалнаманы таңдауға рұқсат беру',
+		},
 		disable: {
 			action: 'Өшіру',
 			title: 'Жоспарды өшіру',

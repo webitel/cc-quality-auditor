@@ -74,6 +74,11 @@ export default {
 			},
 			team: 'jamoa',
 		},
+		evaluation: {
+			title: 'Baholash',
+			allowChangeScorecard:
+				'Baholovchiga boshqa baholash varaqasini tanlashga ruxsat berish',
+		},
 		disable: {
 			action: "O'chirish",
 			title: "Rejani o'chirish",

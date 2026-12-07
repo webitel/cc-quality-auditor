@@ -74,6 +74,10 @@ export default {
 			},
 			team: 'zespół',
 		},
+		evaluation: {
+			title: 'Ocena',
+			allowChangeScorecard: 'Zezwól oceniającemu na wybór innego arkusza ocen',
+		},
 		disable: {
 			action: 'Wyłącz',
 			title: 'Wyłącz plan',

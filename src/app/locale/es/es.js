@@ -73,6 +73,11 @@ export default {
 			},
 			team: 'equipo',
 		},
+		evaluation: {
+			title: 'Evaluación',
+			allowChangeScorecard:
+				'Permitir al evaluador elegir otra hoja de puntuación',
+		},
 		disable: {
 			action: 'Desactivar',
 			title: 'Desactivar plan',

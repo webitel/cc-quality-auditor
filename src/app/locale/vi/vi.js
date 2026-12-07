@@ -74,6 +74,10 @@ export default {
 			},
 			team: 'nhóm',
 		},
+		evaluation: {
+			title: 'Đánh giá',
+			allowChangeScorecard: 'Cho phép người đánh giá chọn phiếu chấm điểm khác',
+		},
 		disable: {
 			action: 'Tắt',
 			title: 'Tắt kế hoạch',

@@ -73,6 +73,10 @@ export default {
 			},
 			team: 'команда',
 		},
+		evaluation: {
+			title: 'Оценивание',
+			allowChangeScorecard: 'Разрешить оценщику выбрать другую анкету',
+		},
 		disable: {
 			action: 'Выключить',
 			title: 'Выключить план',

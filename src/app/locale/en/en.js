@@ -73,6 +73,10 @@ export default {
 			},
 			team: 'team',
 		},
+		evaluation: {
+			title: 'Evaluation',
+			allowChangeScorecard: 'Allow evaluator to choose another scorecard',
+		},
 		disable: {
 			action: 'Disable',
 			title: 'Disable plan',
