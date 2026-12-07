@@ -4,7 +4,10 @@
     class="plans table-page"
   >
     <template #header>
-      <wt-page-header :primary-action="() => open()">
+      <wt-page-header
+        :primary-action="() => open()"
+        :primary-disabled="!hasCreateAccess"
+      >
         <wt-breadcrumb :path="path" />
       </wt-page-header>
     </template>
@@ -104,6 +107,7 @@
             <template #state="{ item }">
               <wt-switcher
                 :model-value="item.enabled"
+                :disabled="!hasUpdateAccess"
                 controlled
                 @update:model-value="changeState(item, $event)"
               />
@@ -122,6 +126,7 @@
             </template>
             <template #actions="{ item }">
               <wt-icon-action
+                :disabled="!hasUpdateAccess"
                 action="edit"
                 @click="open(item.id)"
               />
@@ -131,7 +136,7 @@
                 "
               >
                 <wt-icon-action
-                  :disabled="item.hasCompleted"
+                  :disabled="!hasDeleteAccess || item.hasCompleted"
                   action="delete"
                   @click="deletingPlan = item"
                 />
@@ -185,6 +190,7 @@ import {
 	FormatDateMode,
 	IconAction,
 	WtApplication,
+	WtObject,
 } from '@webitel/ui-sdk/enums';
 import { useTableEmpty } from '@webitel/ui-sdk/src/modules/TableComponentModule/composables/useTableEmpty';
 import { formatDate } from '@webitel/ui-sdk/utils';
@@ -193,6 +199,7 @@ import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 
+import { useUserAccessControl } from '../../../app/composables/useUserAccessControl';
 import RoutePaths from '../../../app/router/_internals/RoutePaths.enum';
 import { useUserinfoStore } from '../../userinfo/userInfoStore';
 import PlansAPIRepository from '../api/PlansAPIRepository';
@@ -219,6 +226,9 @@ defineOptions({
 const { t } = useI18n();
 
 const { hasReadAccess } = useUserinfoStore();
+
+const { hasCreateAccess, hasUpdateAccess, hasDeleteAccess } =
+	useUserAccessControl(WtObject.AuditPlan);
 
 const tableStore = usePlansDatalistStore();
 

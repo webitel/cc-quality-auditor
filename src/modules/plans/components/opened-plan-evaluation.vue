@@ -4,6 +4,7 @@
     <section class="opened-card-input-grid">
       <div class="opened-plan-evaluation__column">
         <wt-single-select
+          :disabled="disableUserInput"
           v-model:model-value="modelValue.scorecard"
           :label="$t('scorecards.scorecards', 1)"
           :search-method="searchScorecards"
@@ -12,6 +13,7 @@
           required
         />
         <wt-checkbox
+          :disabled="disableUserInput"
           v-model:selected="modelValue.allowChangeScorecard"
           :label="$t('plans.evaluation.allowChangeScorecard')"
         />
@@ -25,7 +27,7 @@
         <wt-switcher
           v-model:model-value="modelValue.transcribeCalls"
           :label="$t('plans.evaluation.transcribeCalls')"
-          :disabled="!isCallSelected"
+          :disabled="disableUserInput || !isCallSelected"
         />
       </div>
     </section>
@@ -39,6 +41,7 @@ import type { SearchAuditFormParams } from '@webitel/api-services/gen/models';
 import type { CardValidationFields } from '@webitel/ui-datalist/card';
 import { computed } from 'vue';
 
+import { useUserAccessControl } from '../../../app/composables/useUserAccessControl';
 import type { Plan } from '../types/plan';
 
 const modelValue = defineModel<Plan>({
@@ -48,6 +51,8 @@ const modelValue = defineModel<Plan>({
 defineProps<{
 	validationFields?: CardValidationFields<Plan>;
 }>();
+
+const { disableUserInput } = useUserAccessControl();
 
 const searchScorecards = (params: SearchAuditFormParams) =>
 	AuditFormsAPI.getLookup({

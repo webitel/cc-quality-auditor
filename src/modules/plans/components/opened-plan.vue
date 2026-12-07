@@ -8,6 +8,7 @@
         :primary-action="saveAction"
         :primary-text="saveText"
         :primary-disabled="disabledSave"
+        :hide-primary="disableUserInput"
         :secondary-action="close"
       >
         <wt-breadcrumb :path="path" />
@@ -59,6 +60,7 @@ import { AuditorSections, WtApplication } from '@webitel/ui-sdk/enums';
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
+import { useUserAccessControl } from '../../../app/composables/useUserAccessControl';
 import { PlanTabName } from '../../../app/router/_internals/PlanTabName.enum';
 import RoutePaths from '../../../app/router/_internals/RoutePaths.enum';
 import { useErrorRedirectHandler } from '../../error-pages/composable/useErrorRedirectHandler';
@@ -74,6 +76,7 @@ defineOptions({
 
 const { t } = useI18n();
 const { handleError } = useErrorRedirectHandler();
+const { disableUserInput } = useUserAccessControl();
 
 const {
 	modelValue,

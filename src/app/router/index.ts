@@ -119,11 +119,19 @@ const routes: RouteRecordRaw[] = [
 				path: RoutePaths.Plans,
 				name: AuditorSections.Plans,
 				component: ThePlans,
+				meta: {
+					WtObject: WtObject.AuditPlan,
+					UiSection: AuditorSections.Plans,
+				},
 			},
 			{
 				path: `${RoutePaths.Plans}/:id`,
 				name: `${AuditorSections.Plans}-card`,
 				component: OpenedPlan,
+				meta: {
+					WtObject: WtObject.AuditPlan,
+					UiSection: AuditorSections.Plans,
+				},
 				redirect: {
 					name: PlanTabName.General,
 				},
