@@ -16,14 +16,28 @@
           :label="$t('plans.evaluation.allowChangeScorecard')"
         />
       </div>
+      <div
+        v-tooltip="
+          !isCallSelected && $t('plans.evaluation.transcriptionCallsOnly')
+        "
+        class="opened-plan-evaluation__transcribe"
+      >
+        <wt-switcher
+          v-model:model-value="modelValue.transcribeCalls"
+          :label="$t('plans.evaluation.transcribeCalls')"
+          :disabled="!isCallSelected"
+        />
+      </div>
     </section>
   </div>
 </template>
 
 <script setup lang="ts">
 import { AuditFormsAPI } from '@webitel/api-services/api';
+import { ChannelType } from '@webitel/api-services/enums';
 import type { SearchAuditFormParams } from '@webitel/api-services/gen/models';
 import type { CardValidationFields } from '@webitel/ui-datalist/card';
+import { computed } from 'vue';
 
 import type { Plan } from '../types/plan';
 
@@ -40,6 +54,10 @@ const searchScorecards = (params: SearchAuditFormParams) =>
 		...params,
 		enabled: true,
 	});
+
+const isCallSelected = computed(() =>
+	modelValue.value.interactionTypes?.includes(ChannelType.Call),
+);
 </script>
 
 <style lang="scss" scoped>
@@ -53,5 +71,10 @@ const searchScorecards = (params: SearchAuditFormParams) =>
   display: flex;
   flex-direction: column;
   gap: var(--spacing-sm);
+}
+
+.opened-plan-evaluation__transcribe {
+  align-self: start;
+  padding-top: var(--spacing-lg);
 }
 </style>
