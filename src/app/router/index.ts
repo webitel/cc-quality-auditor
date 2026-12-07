@@ -24,6 +24,8 @@ const Scorecards = () =>
 	import('../../modules/scorecards/components/the-scorecards.vue');
 const TheInteractions = () =>
 	import('../../modules/interactions/components/the-interactions.vue');
+const TheEvaluations = () =>
+	import('../../modules/evaluations/components/the-evaluations.vue');
 const OpenedEvaluation = () =>
 	import('../../modules/evaluation-card/components/opened-evaluation.vue');
 const AccessDenied = () =>
@@ -52,6 +54,11 @@ const routes: RouteRecordRaw[] = [
 				path: RoutePaths.StartPage,
 				name: RouteNames.StartPage,
 				component: TheStartPage,
+			},
+			{
+				path: RoutePaths.Evaluations,
+				name: AuditorSections.Evaluations,
+				component: TheEvaluations,
 			},
 			{
 				path: RoutePaths.Scorecards,
