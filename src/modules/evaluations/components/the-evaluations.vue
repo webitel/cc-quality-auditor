@@ -5,17 +5,46 @@
         <wt-breadcrumb :path="path" />
       </wt-page-header>
     </template>
+    <template #main>
+      <section class="table-section">
+        <header class="table-title">
+          <wt-tabs
+            :current="currentTab"
+            :tabs="tabs"
+            @change="changeTab"
+          />
+        </header>
+        <router-view />
+      </section>
+    </template>
   </wt-page-wrapper>
 </template>
 
 <script setup lang="ts">
+import { useCardTabs } from '@webitel/ui-datalist/card';
 import { AuditorSections, WtApplication } from '@webitel/ui-sdk/enums';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
+import { EvaluationsTabName } from '../../../app/router/_internals/EvaluationsTabName.enum';
 import RoutePaths from '../../../app/router/_internals/RoutePaths.enum';
 
 const { t } = useI18n();
+
+const tabs = computed(() => [
+	{
+		text: t('evaluations.myQueue'),
+		value: 'my-queue',
+		pathName: EvaluationsTabName.MyQueue,
+	},
+	{
+		text: t('evaluations.ratedByMe'),
+		value: 'rated-by-me',
+		pathName: EvaluationsTabName.RatedByMe,
+	},
+]);
+
+const { currentTab, changeTab } = useCardTabs(tabs);
 
 const path = computed(() => [
 	{
