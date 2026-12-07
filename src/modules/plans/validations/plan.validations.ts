@@ -46,7 +46,10 @@ export const planSchema = z.object({
 	dueIn: z.number().int().min(1).nullable().default(2),
 	dueInUnit: z.enum(PlanDueInUnit).default(PlanDueInUnit.Days),
 	scorecard: z.object({
-		id: z.string(),
+		id: z.union([
+			z.string(),
+			z.number(),
+		]),
 		name: z.string(),
 	}),
 	allowChangeScorecard: z.boolean().default(false),
