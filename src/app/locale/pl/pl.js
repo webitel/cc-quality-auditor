@@ -51,6 +51,9 @@ export default {
 		evaluate: 'Oceń',
 	},
 	startPage: {
+		evaluations: {
+			text: 'Miejsce pracy oceniającego: kolejka połączeń, czatów i e-maili.',
+		},
 		interactions: {
 			text: 'Wyszukuj połączenia, czaty i e-maile, przydzielaj je lub oceniaj.',
 		},

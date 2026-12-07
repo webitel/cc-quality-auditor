@@ -51,6 +51,9 @@ export default {
 		evaluate: 'Đánh giá',
 	},
 	startPage: {
+		evaluations: {
+			text: 'Không gian làm việc của người đánh giá: hàng đợi cuộc gọi, trò chuyện và email.',
+		},
 		interactions: {
 			text: 'Tìm kiếm cuộc gọi, cuộc trò chuyện và email, phân công hoặc đánh giá chúng.',
 		},

@@ -50,6 +50,9 @@ export default {
 		evaluate: 'Evaluate',
 	},
 	startPage: {
+		evaluations: {
+			text: 'Evaluator workspace for queued calls, chats, and emails.',
+		},
 		interactions: {
 			text: 'Search calls, chats, and emails, assign or evaluate them.',
 		},

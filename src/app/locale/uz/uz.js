@@ -51,6 +51,9 @@ export default {
 		evaluate: 'Baholash',
 	},
 	startPage: {
+		evaluations: {
+			text: "Baholovchining ish joyi: qo'ng'iroqlar, chatlar va xatlar navbati.",
+		},
 		interactions: {
 			text: "Qo'ng'iroqlar, chatlar va xatlarni qidiring, ularni tayinlang yoki baholang.",
 		},
