@@ -1,5 +1,8 @@
 <template>
-  <wt-page-wrapper class="evaluations table-page">
+  <wt-page-wrapper
+    :actions-panel="false"
+    class="evaluations table-page"
+  >
     <template #header>
       <wt-page-header hide-primary>
         <wt-breadcrumb :path="path" />
