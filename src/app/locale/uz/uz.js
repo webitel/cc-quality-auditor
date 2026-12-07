@@ -45,6 +45,11 @@ export default {
 			[SearchMode.Description]: 'Agent izohi',
 		},
 	},
+	evaluations: {
+		myQueue: 'Mening navbatim',
+		ratedByMe: 'Men baholaganlar',
+		evaluate: 'Baholash',
+	},
 	startPage: {
 		interactions: {
 			text: "Qo'ng'iroqlar, chatlar va xatlarni qidiring, ularni tayinlang yoki baholang.",

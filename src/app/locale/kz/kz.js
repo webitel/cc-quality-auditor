@@ -44,6 +44,11 @@ export default {
 			[SearchMode.Description]: 'Оператордың түсініктемесі',
 		},
 	},
+	evaluations: {
+		myQueue: 'Менің кезегім',
+		ratedByMe: 'Мен бағалағандар',
+		evaluate: 'Бағалау',
+	},
 	startPage: {
 		interactions: {
 			text: 'Қоңыраулар, чаттар мен хаттарды іздеу, тағайындау және бағалау.',

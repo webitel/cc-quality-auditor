@@ -45,6 +45,11 @@ export default {
 			[SearchMode.Description]: 'Komentarz agenta',
 		},
 	},
+	evaluations: {
+		myQueue: 'Moja kolejka',
+		ratedByMe: 'Ocenione przeze mnie',
+		evaluate: 'Oceń',
+	},
 	startPage: {
 		interactions: {
 			text: 'Wyszukuj połączenia, czaty i e-maile, przydzielaj je lub oceniaj.',

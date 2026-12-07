@@ -45,6 +45,11 @@ export default {
 			[SearchMode.Description]: 'Bình luận của tác vụ',
 		},
 	},
+	evaluations: {
+		myQueue: 'Hàng đợi của tôi',
+		ratedByMe: 'Đã đánh giá bởi tôi',
+		evaluate: 'Đánh giá',
+	},
 	startPage: {
 		interactions: {
 			text: 'Tìm kiếm cuộc gọi, cuộc trò chuyện và email, phân công hoặc đánh giá chúng.',

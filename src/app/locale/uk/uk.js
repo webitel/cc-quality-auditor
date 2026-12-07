@@ -43,6 +43,11 @@ export default {
 			[SearchMode.Description]: 'Коментар оператора',
 		},
 	},
+	evaluations: {
+		myQueue: 'Моя черга',
+		ratedByMe: 'Оцінені мною',
+		evaluate: 'Оцінити',
+	},
 	startPage: {
 		interactions: {
 			text: 'Пошук дзвінків, чатів і листів, призначення та оцінювання.',

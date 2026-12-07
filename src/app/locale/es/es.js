@@ -44,6 +44,11 @@ export default {
 			[SearchMode.Description]: 'Comentario del agente',
 		},
 	},
+	evaluations: {
+		myQueue: 'Mi cola',
+		ratedByMe: 'Evaluadas por mí',
+		evaluate: 'Evaluar',
+	},
 	startPage: {
 		interactions: {
 			text: 'Busque llamadas, chats y correos electrónicos, asígnelos o evalúelos.',

@@ -44,6 +44,11 @@ export default {
 			[SearchMode.Description]: 'Комментарий оператора',
 		},
 	},
+	evaluations: {
+		myQueue: 'Моя очередь',
+		ratedByMe: 'Оценённые мной',
+		evaluate: 'Оценить',
+	},
 	startPage: {
 		interactions: {
 			text: 'Поиск звонков, чатов и писем, назначение и оценивание.',

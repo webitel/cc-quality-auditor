@@ -44,6 +44,11 @@ export default {
 			[SearchMode.Description]: 'Comentariul agentului',
 		},
 	},
+	evaluations: {
+		myQueue: 'Coada mea',
+		ratedByMe: 'Evaluate de mine',
+		evaluate: 'Evaluează',
+	},
 	startPage: {
 		interactions: {
 			text: 'Căutați apeluri, chaturi și e-mailuri, atribuiți-le sau evaluați-le.',
