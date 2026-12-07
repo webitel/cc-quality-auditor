@@ -74,6 +74,13 @@ export default {
 			},
 			team: 'nhóm',
 		},
+		evaluation: {
+			title: 'Đánh giá',
+			allowChangeScorecard: 'Cho phép người đánh giá chọn phiếu chấm điểm khác',
+			transcribeCalls: 'Chuyển đổi bản ghi cuộc gọi khi tạo đánh giá',
+			transcriptionCallsOnly:
+				'Chuyển đổi bản ghi chỉ khả dụng cho cuộc gọi. Thêm Cuộc gọi vào Loại tương tác trên tab Chung.',
+		},
 		disable: {
 			action: 'Tắt',
 			title: 'Tắt kế hoạch',

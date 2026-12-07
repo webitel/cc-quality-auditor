@@ -45,5 +45,14 @@ export const planSchema = z.object({
 	percent: z.number().int().min(1).max(99).default(10),
 	dueIn: z.number().int().min(1).nullable().default(2),
 	dueInUnit: z.enum(PlanDueInUnit).default(PlanDueInUnit.Days),
+	scorecard: z.object({
+		id: z.union([
+			z.string(),
+			z.number(),
+		]),
+		name: z.string(),
+	}),
+	allowChangeScorecard: z.boolean().default(false),
+	transcribeCalls: z.boolean().default(false),
 	removePending: z.boolean().optional(),
 });

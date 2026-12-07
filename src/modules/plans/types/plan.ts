@@ -48,6 +48,9 @@ export type Plan = {
 	percent?: number;
 	dueIn?: number | null;
 	dueInUnit?: PlanDueInUnit;
+	scorecard?: EngineLookup;
+	allowChangeScorecard?: boolean;
+	transcribeCalls?: boolean;
 	open?: number;
 	removePending?: boolean;
 };

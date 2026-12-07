@@ -73,6 +73,14 @@ export default {
 			},
 			team: 'echipă',
 		},
+		evaluation: {
+			title: 'Evaluare',
+			allowChangeScorecard:
+				'Permiteți evaluatorului să aleagă altă fișă de evaluare',
+			transcribeCalls: 'Transcrie apelurile la crearea unei evaluări',
+			transcriptionCallsOnly:
+				'Transcrierea este disponibilă doar pentru apeluri. Adăugați Apel la Tip de interacțiune în fila General.',
+		},
 		disable: {
 			action: 'Dezactivează',
 			title: 'Dezactivează planul',

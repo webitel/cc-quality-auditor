@@ -74,6 +74,15 @@ export default {
 			},
 			team: 'jamoa',
 		},
+		evaluation: {
+			title: 'Baholash',
+			allowChangeScorecard:
+				'Baholovchiga boshqa baholash varaqasini tanlashga ruxsat berish',
+			transcribeCalls:
+				"Baholash yaratilganda qo'ng'iroqlarni transkriptsiya qilish",
+			transcriptionCallsOnly:
+				"Transkriptsiya faqat qo'ng'iroqlar uchun mavjud. Umumiy yorlig'ida Muloqot turiga Qo'ng'iroqni qo'shing.",
+		},
 		disable: {
 			action: "O'chirish",
 			title: "Rejani o'chirish",

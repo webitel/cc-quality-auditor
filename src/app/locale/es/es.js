@@ -73,6 +73,14 @@ export default {
 			},
 			team: 'equipo',
 		},
+		evaluation: {
+			title: 'Evaluación',
+			allowChangeScorecard:
+				'Permitir al evaluador elegir otra hoja de puntuación',
+			transcribeCalls: 'Transcribir las llamadas al crear una evaluación',
+			transcriptionCallsOnly:
+				'La transcripción solo está disponible para llamadas. Añada Llamada a Tipo de interacción en la pestaña General.',
+		},
 		disable: {
 			action: 'Desactivar',
 			title: 'Desactivar plan',

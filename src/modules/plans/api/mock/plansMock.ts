@@ -91,6 +91,8 @@ export const plansMock = Array.from(
 				: `Description ${index + 1}`,
 		interaction_types: channelTypes.slice(0, (index % 3) + 1),
 		scorecard: scorecards[index % scorecards.length],
+		allow_change_scorecard: index % 2 === 0,
+		transcribe_calls: index % 3 === 0,
 		evaluators: evaluators.slice(0, (index % evaluators.length) + 1),
 		open: (index * 7) % 13,
 		overdue: index % 4 === 0 ? (index % 5) + 1 : 0,

@@ -52,10 +52,11 @@
 </template>
 
 <script setup lang="ts">
+import { ChannelType } from '@webitel/api-services/enums';
 import { useCardComponent, useCardTabs } from '@webitel/ui-datalist/card';
 import { useClose } from '@webitel/ui-sdk/composables';
 import { AuditorSections, WtApplication } from '@webitel/ui-sdk/enums';
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { PlanTabName } from '../../../app/router/_internals/PlanTabName.enum';
@@ -104,6 +105,11 @@ const tabs = computed(() => [
 		value: 'assignment',
 		pathName: PlanTabName.Assignment,
 	},
+	{
+		text: t('plans.evaluation.title'),
+		value: 'evaluation',
+		pathName: PlanTabName.Evaluation,
+	},
 ]);
 
 const { currentTab, changeTab } = useCardTabs(tabs);
@@ -124,6 +130,15 @@ const path = computed(() => [
 		name: isNew.value ? t('reusable.new') : originalItemInstance.value?.name,
 	},
 ]);
+
+watch(
+	() => modelValue.value.interactionTypes,
+	(interactionTypes) => {
+		if (!interactionTypes?.includes(ChannelType.Call)) {
+			modelValue.value.transcribeCalls = false;
+		}
+	},
+);
 
 const isDisablePopupOpened = ref(false);
 
