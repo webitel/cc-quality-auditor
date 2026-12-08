@@ -48,6 +48,7 @@ export default {
 		myQueue: 'Mi cola',
 		ratedByMe: 'Evaluadas por mí',
 		evaluate: 'Evaluar',
+		queueEmpty: 'Tu cola está vacía',
 	},
 	startPage: {
 		evaluations: {

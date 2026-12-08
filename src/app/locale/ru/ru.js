@@ -48,6 +48,7 @@ export default {
 		myQueue: 'Моя очередь',
 		ratedByMe: 'Оценённые мной',
 		evaluate: 'Оценить',
+		queueEmpty: 'Ваша очередь пуста',
 	},
 	startPage: {
 		evaluations: {

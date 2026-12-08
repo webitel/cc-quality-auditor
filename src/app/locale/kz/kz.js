@@ -48,6 +48,7 @@ export default {
 		myQueue: 'Менің кезегім',
 		ratedByMe: 'Мен бағалағандар',
 		evaluate: 'Бағалау',
+		queueEmpty: 'Сіздің кезегіңіз бос',
 	},
 	startPage: {
 		evaluations: {

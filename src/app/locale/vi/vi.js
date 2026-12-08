@@ -49,6 +49,7 @@ export default {
 		myQueue: 'Hàng đợi của tôi',
 		ratedByMe: 'Đã đánh giá bởi tôi',
 		evaluate: 'Đánh giá',
+		queueEmpty: 'Hàng đợi của bạn trống',
 	},
 	startPage: {
 		evaluations: {

@@ -48,6 +48,7 @@ export default {
 		myQueue: 'Coada mea',
 		ratedByMe: 'Evaluate de mine',
 		evaluate: 'Evaluează',
+		queueEmpty: 'Coada ta este goală',
 	},
 	startPage: {
 		evaluations: {
