@@ -50,6 +50,7 @@ export default {
 		ratedByMe: 'Men baholaganlar',
 		evaluate: 'Baholash',
 		queueEmpty: 'Navbatingiz bo‘sh',
+		noEvaluationsYet: 'Hozircha baholar yo‘q',
 	},
 	startPage: {
 		evaluations: {

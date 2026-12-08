@@ -50,6 +50,7 @@ export default {
 		ratedByMe: 'Đã đánh giá bởi tôi',
 		evaluate: 'Đánh giá',
 		queueEmpty: 'Hàng đợi của bạn trống',
+		noEvaluationsYet: 'Chưa có đánh giá nào',
 	},
 	startPage: {
 		evaluations: {

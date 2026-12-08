@@ -49,6 +49,7 @@ export default {
 		ratedByMe: 'Rated by me',
 		evaluate: 'Evaluate',
 		queueEmpty: 'Your queue is empty',
+		noEvaluationsYet: 'No evaluations yet',
 	},
 	startPage: {
 		evaluations: {

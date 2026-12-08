@@ -48,6 +48,7 @@ export default {
 		ratedByMe: 'Оцінені мною',
 		evaluate: 'Оцінити',
 		queueEmpty: 'Ваша черга порожня',
+		noEvaluationsYet: 'Оцінок ще немає',
 	},
 	startPage: {
 		evaluations: {

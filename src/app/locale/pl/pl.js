@@ -50,6 +50,7 @@ export default {
 		ratedByMe: 'Ocenione przeze mnie',
 		evaluate: 'Oceń',
 		queueEmpty: 'Twoja kolejka jest pusta',
+		noEvaluationsYet: 'Brak ocen',
 	},
 	startPage: {
 		evaluations: {
