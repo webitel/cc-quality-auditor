@@ -14,7 +14,8 @@
           />
           <wt-button
             v-if="isMyQueue"
-            disabled
+            :disabled="!myQueueStore.dataList.length"
+            @click="evaluate"
           >
             {{ t('evaluations.evaluate') }}
           </wt-button>
@@ -53,9 +54,11 @@ import ExportAction from '@webitel/ui-sdk/src/modules/CSVExport/components/expor
 import { useServerExportFile } from '@webitel/ui-sdk/src/modules/CSVExport/composables/useServerExportFile';
 import { computed, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { useRouter } from 'vue-router';
 
 import { EvaluationsTabName } from '../../../app/router/_internals/EvaluationsTabName.enum';
 import RoutePaths from '../../../app/router/_internals/RoutePaths.enum';
+import { InteractionChannel } from '../../interactions/enums/InteractionChannel.enum';
 import EvaluationsAPIRepository from '../api/EvaluationsAPIRepository';
 import { useMyQueueDatalistStore, useRatedByMeDatalistStore } from '../stores';
 
@@ -66,6 +69,8 @@ defineOptions({
 });
 
 const { t } = useI18n();
+
+const router = useRouter();
 
 const tabs = computed(() => [
 	{
@@ -107,6 +112,27 @@ const { isExporting, exportFile } = useServerExportFile({
 		fields: tableStore.value.fields,
 	}),
 });
+
+const evaluate = async () => {
+	const { items } = await EvaluationsAPIRepository.getMyQueue({
+		...myQueueStore.filtersManager.getAllValues(),
+		sort: myQueueStore.sort,
+		page: 1,
+		size: 1,
+	});
+	const [first] = items;
+	if (!first) return;
+	router.push({
+		name: `${AuditorSections.Evaluations}-card`,
+		params: {
+			type: InteractionChannel[first.type],
+			id: first.id,
+		},
+		state: {
+			returnTo: EvaluationsTabName.MyQueue,
+		},
+	});
+};
 
 const path = computed(() => [
 	{
