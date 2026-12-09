@@ -34,11 +34,14 @@ const getQueueCount = async () => {
 	}
 };
 
-const getMyQueue = async (params: GetInteractionsParams) => {
+const getListByStatus = async (
+	params: GetInteractionsParams,
+	status: InteractionStatus,
+) => {
 	const { filter, ...body } = getSearchBody({
 		...params,
 		interactionStatus: [
-			InteractionStatus.Pending,
+			status,
 		],
 	});
 	try {
@@ -64,9 +67,16 @@ const getMyQueue = async (params: GetInteractionsParams) => {
 	}
 };
 
+const getMyQueue = (params: GetInteractionsParams) =>
+	getListByStatus(params, InteractionStatus.Pending);
+
+const getRatedByMe = (params: GetInteractionsParams) =>
+	getListByStatus(params, InteractionStatus.Completed);
+
 const EvaluationsAPIRepository = {
 	getQueueCount,
 	getMyQueue,
+	getRatedByMe,
 };
 
 export default EvaluationsAPIRepository;

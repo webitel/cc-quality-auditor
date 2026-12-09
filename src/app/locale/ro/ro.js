@@ -59,6 +59,7 @@ export default {
 		ratedByMe: 'Evaluate de mine',
 		evaluate: 'Evaluează',
 		queueEmpty: 'Coada ta este goală',
+		noEvaluationsYet: 'Nu există încă evaluări',
 	},
 	startPage: {
 		evaluations: {

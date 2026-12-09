@@ -59,6 +59,7 @@ export default {
 		ratedByMe: 'Evaluadas por mí',
 		evaluate: 'Evaluar',
 		queueEmpty: 'Tu cola está vacía',
+		noEvaluationsYet: 'Aún no hay evaluaciones',
 	},
 	startPage: {
 		evaluations: {

@@ -59,6 +59,7 @@ export default {
 		ratedByMe: 'Оценённые мной',
 		evaluate: 'Оценить',
 		queueEmpty: 'Ваша очередь пуста',
+		noEvaluationsYet: 'Оценок пока нет',
 	},
 	startPage: {
 		evaluations: {

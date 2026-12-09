@@ -59,6 +59,7 @@ export default {
 		ratedByMe: 'Мен бағалағандар',
 		evaluate: 'Бағалау',
 		queueEmpty: 'Сіздің кезегіңіз бос',
+		noEvaluationsYet: 'Әзірге бағалаулар жоқ',
 	},
 	startPage: {
 		evaluations: {
