@@ -6,6 +6,8 @@ import { useRouter } from 'vue-router';
 
 import RoutePaths from '../../../app/router/_internals/RoutePaths.enum';
 import { useUserinfoStore } from '../../userinfo/userInfoStore';
+import EvaluationsSecDark from '../assets/evaluations-section-dark.svg';
+import EvaluationsSecLight from '../assets/evaluations-section-light.svg';
 import InteractionsSecDark from '../assets/interactions-section-dark.svg';
 import InteractionsSecLight from '../assets/interactions-section-light.svg';
 import ScorecardsSecDark from '../assets/scorecards-section-dark.svg';
@@ -34,6 +36,13 @@ export const useNavStore = defineStore('nav', () => {
 	const { routeAccessGuard } = useUserinfoStore();
 
 	const nav = computed(() => {
+		const evaluations = {
+			value: AuditorSections.Evaluations,
+			name: t(
+				`WtApplication.${WtApplication.Audit}.sections.${AuditorSections.Evaluations}`,
+			),
+			route: RoutePaths.Evaluations,
+		};
 		const interactions = {
 			value: AuditorSections.Interactions,
 			name: t(
@@ -49,6 +58,7 @@ export const useNavStore = defineStore('nav', () => {
 			route: RoutePaths.Scorecards,
 		};
 		const navItems = [
+			evaluations,
 			interactions,
 			scorecards,
 		];
@@ -70,6 +80,10 @@ export const useNavStore = defineStore('nav', () => {
 
 	const navCards = computed((): NavCard[] => {
 		const cardSectionPic = {
+			[AuditorSections.Evaluations]: {
+				dark: EvaluationsSecDark,
+				light: EvaluationsSecLight,
+			},
 			[AuditorSections.Interactions]: {
 				dark: InteractionsSecDark,
 				light: InteractionsSecLight,

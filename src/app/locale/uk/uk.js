@@ -53,7 +53,15 @@ export default {
 		evaluation: 'Оцінка',
 		skip: 'Пропустити',
 	},
+	evaluations: {
+		myQueue: 'Моя черга',
+		ratedByMe: 'Оцінені мною',
+		evaluate: 'Оцінити',
+	},
 	startPage: {
+		evaluations: {
+			text: 'Робоче місце оцінювача: черга дзвінків, чатів і листів.',
+		},
 		interactions: {
 			text: 'Пошук дзвінків, чатів і листів, призначення та оцінювання.',
 		},

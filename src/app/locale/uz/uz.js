@@ -55,7 +55,15 @@ export default {
 		evaluation: 'Baholash',
 		skip: "O'tkazib yuborish",
 	},
+	evaluations: {
+		myQueue: 'Mening navbatim',
+		ratedByMe: 'Men baholaganlar',
+		evaluate: 'Baholash',
+	},
 	startPage: {
+		evaluations: {
+			text: "Baholovchining ish joyi: qo'ng'iroqlar, chatlar va xatlar navbati.",
+		},
 		interactions: {
 			text: "Qo'ng'iroqlar, chatlar va xatlarni qidiring, ularni tayinlang yoki baholang.",
 		},

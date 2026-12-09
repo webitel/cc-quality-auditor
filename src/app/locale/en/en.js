@@ -54,7 +54,15 @@ export default {
 		evaluation: 'Evaluation',
 		skip: 'Skip',
 	},
+	evaluations: {
+		myQueue: 'My queue',
+		ratedByMe: 'Rated by me',
+		evaluate: 'Evaluate',
+	},
 	startPage: {
+		evaluations: {
+			text: 'Evaluator workspace for queued calls, chats, and emails.',
+		},
 		interactions: {
 			text: 'Search calls, chats, and emails, assign or evaluate them.',
 		},

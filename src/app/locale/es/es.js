@@ -54,7 +54,15 @@ export default {
 		evaluation: 'Evaluación',
 		skip: 'Omitir',
 	},
+	evaluations: {
+		myQueue: 'Mi cola',
+		ratedByMe: 'Evaluadas por mí',
+		evaluate: 'Evaluar',
+	},
 	startPage: {
+		evaluations: {
+			text: 'Espacio de trabajo del evaluador para llamadas, chats y correos en cola.',
+		},
 		interactions: {
 			text: 'Busque llamadas, chats y correos electrónicos, asígnelos o evalúelos.',
 		},

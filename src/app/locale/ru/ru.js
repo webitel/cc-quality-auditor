@@ -54,7 +54,15 @@ export default {
 		evaluation: 'Оценка',
 		skip: 'Пропустить',
 	},
+	evaluations: {
+		myQueue: 'Моя очередь',
+		ratedByMe: 'Оценённые мной',
+		evaluate: 'Оценить',
+	},
 	startPage: {
+		evaluations: {
+			text: 'Рабочее место оценщика: очередь звонков, чатов и писем.',
+		},
 		interactions: {
 			text: 'Поиск звонков, чатов и писем, назначение и оценивание.',
 		},

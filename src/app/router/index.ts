@@ -9,6 +9,7 @@ import {
 	type RouteRecordRaw,
 } from 'vue-router';
 
+import { EvaluationsTabName } from './_internals/EvaluationsTabName.enum';
 import RouteNames from './_internals/RouteNames.enum';
 import RoutePaths from './_internals/RoutePaths.enum';
 import ScorerecordTabName from './_internals/ScorerecordTabNames.enum';
@@ -24,6 +25,12 @@ const Scorecards = () =>
 	import('../../modules/scorecards/components/the-scorecards.vue');
 const TheInteractions = () =>
 	import('../../modules/interactions/components/the-interactions.vue');
+const TheEvaluations = () =>
+	import('../../modules/evaluations/components/the-evaluations.vue');
+const EvaluationsMyQueue = () =>
+	import('../../modules/evaluations/components/evaluations-my-queue.vue');
+const EvaluationsRatedByMe = () =>
+	import('../../modules/evaluations/components/evaluations-rated-by-me.vue');
 const OpenedEvaluation = () =>
 	import('../../modules/evaluation-card/components/opened-evaluation.vue');
 const AccessDenied = () =>
@@ -52,6 +59,26 @@ const routes: RouteRecordRaw[] = [
 				path: RoutePaths.StartPage,
 				name: RouteNames.StartPage,
 				component: TheStartPage,
+			},
+			{
+				path: RoutePaths.Evaluations,
+				name: AuditorSections.Evaluations,
+				component: TheEvaluations,
+				redirect: {
+					name: EvaluationsTabName.MyQueue,
+				},
+				children: [
+					{
+						path: 'my-queue',
+						name: EvaluationsTabName.MyQueue,
+						component: EvaluationsMyQueue,
+					},
+					{
+						path: 'rated-by-me',
+						name: EvaluationsTabName.RatedByMe,
+						component: EvaluationsRatedByMe,
+					},
+				],
 			},
 			{
 				path: RoutePaths.Scorecards,

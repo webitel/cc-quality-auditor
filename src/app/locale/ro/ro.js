@@ -54,7 +54,15 @@ export default {
 		evaluation: 'Evaluare',
 		skip: 'Omite',
 	},
+	evaluations: {
+		myQueue: 'Coada mea',
+		ratedByMe: 'Evaluate de mine',
+		evaluate: 'Evaluează',
+	},
 	startPage: {
+		evaluations: {
+			text: 'Spațiul de lucru al evaluatorului: coada de apeluri, chaturi și e-mailuri.',
+		},
 		interactions: {
 			text: 'Căutați apeluri, chaturi și e-mailuri, atribuiți-le sau evaluați-le.',
 		},

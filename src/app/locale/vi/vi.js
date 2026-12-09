@@ -55,7 +55,15 @@ export default {
 		evaluation: 'Đánh giá',
 		skip: 'Bỏ qua',
 	},
+	evaluations: {
+		myQueue: 'Hàng đợi của tôi',
+		ratedByMe: 'Đã đánh giá bởi tôi',
+		evaluate: 'Đánh giá',
+	},
 	startPage: {
+		evaluations: {
+			text: 'Không gian làm việc của người đánh giá: hàng đợi cuộc gọi, trò chuyện và email.',
+		},
 		interactions: {
 			text: 'Tìm kiếm cuộc gọi, cuộc trò chuyện và email, phân công hoặc đánh giá chúng.',
 		},

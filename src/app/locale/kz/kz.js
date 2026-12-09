@@ -54,7 +54,15 @@ export default {
 		evaluation: 'Бағалау',
 		skip: 'Өткізіп жіберу',
 	},
+	evaluations: {
+		myQueue: 'Менің кезегім',
+		ratedByMe: 'Мен бағалағандар',
+		evaluate: 'Бағалау',
+	},
 	startPage: {
+		evaluations: {
+			text: 'Бағалаушының жұмыс орны: қоңыраулар, чаттар және хаттар кезегі.',
+		},
 		interactions: {
 			text: 'Қоңыраулар, чаттар мен хаттарды іздеу, тағайындау және бағалау.',
 		},
