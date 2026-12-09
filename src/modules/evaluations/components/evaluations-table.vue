@@ -79,6 +79,10 @@
             @play="play"
             @stop="closePlayer"
           />
+          <wt-icon-btn
+            icon="arrow-right"
+            @click="openCard(item)"
+          />
         </template>
         <template #empty>
           <wt-empty
@@ -132,14 +136,21 @@ import {
 	WtVidstackPlayer,
 } from '@webitel/ui-sdk/components';
 import { usePlayMedia } from '@webitel/ui-sdk/composables';
-import { ComponentSize, IconAction } from '@webitel/ui-sdk/enums';
+import {
+	AuditorSections,
+	ComponentSize,
+	IconAction,
+} from '@webitel/ui-sdk/enums';
 import { SpecialGlobalAction } from '@webitel/ui-sdk/modules/Userinfo';
 import { useTableEmpty } from '@webitel/ui-sdk/src/modules/TableComponentModule/composables/useTableEmpty';
 import { storeToRefs } from 'pinia';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { useRoute, useRouter } from 'vue-router';
 
+import { InteractionChannel } from '../../interactions/enums/InteractionChannel.enum';
 import { SearchMode } from '../../interactions/enums/SearchMode.enum';
+import type { InteractionKey } from '../../interactions/types/interaction';
 import { useUserinfoStore } from '../../userinfo/userInfoStore';
 import { filtersOptions } from '../configs/filtersOptions';
 
@@ -163,6 +174,9 @@ const emit = defineEmits<{
 }>();
 
 const { t } = useI18n();
+
+const route = useRoute();
+const router = useRouter();
 
 const userinfoStore = useUserinfoStore();
 
@@ -231,6 +245,18 @@ const {
 	play,
 	closePlayer,
 } = usePlayMedia();
+
+const openCard = ({ type, id }: InteractionKey) =>
+	router.push({
+		name: `${AuditorSections.Evaluations}-card`,
+		params: {
+			type: InteractionChannel[type],
+			id,
+		},
+		state: {
+			returnTo: route.name as string,
+		},
+	});
 
 const { image: imageEmpty, text: textEmpty } = useTableEmpty(
 	{
