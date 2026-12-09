@@ -81,6 +81,15 @@ const routes: RouteRecordRaw[] = [
 				],
 			},
 			{
+				path: `${RoutePaths.Evaluations}/:type/:id`,
+				name: `${AuditorSections.Evaluations}-card`,
+				component: OpenedEvaluation,
+				meta: {
+					WtObject: WtObject.AuditRating,
+					UiSection: AuditorSections.Evaluations,
+				},
+			},
+			{
 				path: RoutePaths.Scorecards,
 				name: AuditorSections.Scorecards,
 				component: Scorecards,

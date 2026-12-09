@@ -43,7 +43,7 @@ import { useClose } from '@webitel/ui-sdk/composables';
 import { WtApplication } from '@webitel/ui-sdk/enums';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useRoute } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 
 import RoutePaths from '../../../app/router/_internals/RoutePaths.enum';
 import InteractionsAPIRepository from '../../interactions/api/InteractionsAPIRepository';
@@ -54,9 +54,17 @@ import EvaluationCardScorecard from './evaluation-card-scorecard.vue';
 
 const { t } = useI18n();
 const route = useRoute();
+const router = useRouter();
 
 const section = route.meta.UiSection as string;
-const { close } = useClose(section);
+const { close: closeToSection } = useClose(section);
+
+const close = () =>
+	history.state.returnTo
+		? router.push({
+				name: history.state.returnTo,
+			})
+		: closeToSection();
 
 const interaction = ref<InteractionResponseItem | null>(null);
 const isLoading = ref(false);
