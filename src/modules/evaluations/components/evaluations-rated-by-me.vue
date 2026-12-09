@@ -2,6 +2,7 @@
   <evaluations-table
     :table-store="tableStore"
     :empty-text="$t('evaluations.noEvaluationsYet')"
+    @refresh="emit('refresh')"
   >
     <template #column-filter="scope">
       <rated-by-me-column-filter v-bind="scope" />
@@ -20,6 +21,10 @@ defineOptions({
 		RatedByMeColumnFilter,
 	},
 });
+
+const emit = defineEmits<{
+	refresh: [];
+}>();
 
 const tableStore = useRatedByMeDatalistStore();
 

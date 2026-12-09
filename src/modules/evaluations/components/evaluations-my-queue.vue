@@ -2,6 +2,7 @@
   <evaluations-table
     :table-store="tableStore"
     :empty-text="$t('evaluations.queueEmpty')"
+    @refresh="emit('refresh')"
   >
     <template #column-filter="scope">
       <my-queue-column-filter v-bind="scope" />
@@ -20,6 +21,10 @@ defineOptions({
 		MyQueueColumnFilter,
 	},
 });
+
+const emit = defineEmits<{
+	refresh: [];
+}>();
 
 const tableStore = useMyQueueDatalistStore();
 
