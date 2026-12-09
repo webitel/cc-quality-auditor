@@ -35,7 +35,7 @@
             </span>
           </template>
         </wt-tabs>
-        <router-view />
+        <router-view @refresh="loadQueueCount" />
       </div>
     </template>
   </wt-page-wrapper>
@@ -94,9 +94,11 @@ const path = computed(() => [
 	},
 ]);
 
-onMounted(async () => {
+const loadQueueCount = async () => {
 	queueCount.value = await EvaluationsAPIRepository.getQueueCount();
-});
+};
+
+onMounted(loadQueueCount);
 </script>
 
 <style lang="scss" scoped>
