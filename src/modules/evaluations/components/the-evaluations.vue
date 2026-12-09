@@ -7,7 +7,11 @@
       <wt-page-header hide-primary>
         <wt-breadcrumb :path="path" />
         <template #actions>
-          <export-action disabled />
+          <export-action
+            :disabled="!tableStore.dataList.length"
+            :loading="isExporting"
+            @export="exportFile"
+          />
           <wt-button
             v-if="isMyQueue"
             disabled
@@ -42,15 +46,18 @@
 </template>
 
 <script setup lang="ts">
+import { InteractionStatus } from '@webitel/api-services/enums';
 import { useCardTabs } from '@webitel/ui-datalist/card';
 import { AuditorSections, WtApplication } from '@webitel/ui-sdk/enums';
 import ExportAction from '@webitel/ui-sdk/src/modules/CSVExport/components/export-action.vue';
+import { useServerExportFile } from '@webitel/ui-sdk/src/modules/CSVExport/composables/useServerExportFile';
 import { computed, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { EvaluationsTabName } from '../../../app/router/_internals/EvaluationsTabName.enum';
 import RoutePaths from '../../../app/router/_internals/RoutePaths.enum';
 import EvaluationsAPIRepository from '../api/EvaluationsAPIRepository';
+import { useMyQueueDatalistStore, useRatedByMeDatalistStore } from '../stores';
 
 defineOptions({
 	components: {
@@ -80,6 +87,26 @@ const queueCount = ref(0);
 const isMyQueue = computed(
 	() => currentTab.value?.pathName === EvaluationsTabName.MyQueue,
 );
+
+const myQueueStore = useMyQueueDatalistStore();
+const ratedByMeStore = useRatedByMeDatalistStore();
+
+const tableStore = computed(() =>
+	isMyQueue.value ? myQueueStore : ratedByMeStore,
+);
+
+const { isExporting, exportFile } = useServerExportFile({
+	exportMethod: EvaluationsAPIRepository.exportData,
+	filename: 'evaluations',
+	params: () => ({
+		...tableStore.value.filtersManager.getAllValues(),
+		interactionStatus: [
+			isMyQueue.value ? InteractionStatus.Pending : InteractionStatus.Completed,
+		],
+		sort: tableStore.value.sort,
+		fields: tableStore.value.fields,
+	}),
+});
 
 const path = computed(() => [
 	{

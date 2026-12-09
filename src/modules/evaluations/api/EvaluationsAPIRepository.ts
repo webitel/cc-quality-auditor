@@ -14,9 +14,13 @@ import {
 	EvaluationsUrl,
 	InteractionsUrl,
 } from '../../interactions/api/InteractionsAPIRepository';
-import { getSearchBody } from '../../interactions/scripts/getRequestBody';
+import {
+	getExportBody,
+	getSearchBody,
+} from '../../interactions/scripts/getRequestBody';
 import { toInteractionsListItem } from '../../interactions/scripts/toInteractionsListItem';
 import type {
+	ExportInteractionsParams,
 	GetInteractionsParams,
 	InteractionResponseItem,
 } from '../../interactions/types/interaction';
@@ -67,6 +71,26 @@ const getListByStatus = async (
 	}
 };
 
+const exportData = async (params: ExportInteractionsParams) => {
+	const { filter, ...body } = getExportBody(params);
+	const response = await instance.post(
+		`${InteractionsUrl}/export`,
+		{
+			...body,
+			filter: {
+				...filter,
+				created_at: params.createdAt && filter.created_at,
+			},
+		},
+		{
+			responseType: 'blob',
+		},
+	);
+	return {
+		response,
+	};
+};
+
 const getMyQueue = (params: GetInteractionsParams) =>
 	getListByStatus(params, InteractionStatus.Pending);
 
@@ -77,6 +101,7 @@ const EvaluationsAPIRepository = {
 	getQueueCount,
 	getMyQueue,
 	getRatedByMe,
+	exportData,
 };
 
 export default EvaluationsAPIRepository;
