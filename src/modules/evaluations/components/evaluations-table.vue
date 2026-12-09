@@ -103,25 +103,25 @@
         @prev="updatePage(page - 1)"
       />
     </div>
-
-    <wt-player
-      v-if="audioData"
-      :src="audioData.src"
-      :id="audioData.id"
-      position="fixed"
-      @close="closePlayer"
-      @play="isMediaPlayingNow = true"
-    />
-
-    <wt-vidstack-player
-      v-if="videoData"
-      closable
-      :src="videoData.src"
-      :title="videoData.text"
-      :size="ComponentSize.MD"
-      @close="closePlayer"
-    />
   </section>
+
+  <wt-player
+    v-if="audioData"
+    :src="audioData.src"
+    :id="audioData.id"
+    position="fixed"
+    @close="closePlayer"
+    @play="isMediaPlayingNow = true"
+  />
+
+  <wt-vidstack-player
+    v-if="videoData"
+    closable
+    :src="videoData.src"
+    :title="videoData.text"
+    :size="ComponentSize.MD"
+    @close="closePlayer"
+  />
 </template>
 
 <script setup lang="ts">
@@ -278,5 +278,11 @@ const { image: imageEmpty, text: textEmpty } = useTableEmpty(
   &__due-date--overdue {
     color: var(--error-color);
   }
+}
+
+.wt-player {
+  right: var(--spacing-xs);
+  left: var(--spacing-xs);
+  bottom: var(--spacing-xs);
 }
 </style>
