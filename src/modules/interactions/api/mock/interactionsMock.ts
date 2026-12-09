@@ -84,7 +84,7 @@ const getEvaluation = (
 	createdAt: number,
 ) => {
 	if (status === InteractionStatus.NotEvaluated) return undefined;
-	const isInPlan = index % 4 !== 0;
+	const isInPlan = index % 3 !== 0;
 	const isCompleted = status === InteractionStatus.Completed;
 	const isSkipped = status === InteractionStatus.Skipped;
 	return {

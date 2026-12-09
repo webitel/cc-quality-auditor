@@ -26,6 +26,8 @@ export const sortItems = <T extends MockItem>(
 		const aValue = getSortValue(getByPath(a, key)) ?? '';
 		const bValue = getSortValue(getByPath(b, key)) ?? '';
 		if (aValue === bValue) return 0;
+		if (aValue === '') return 1;
+		if (bValue === '') return -1;
 		return aValue > bValue ? direction : -direction;
 	});
 };

@@ -59,6 +59,7 @@ export default {
 		myQueue: 'Moja kolejka',
 		ratedByMe: 'Ocenione przeze mnie',
 		evaluate: 'Oceń',
+		queueEmpty: 'Twoja kolejka jest pusta',
 	},
 	startPage: {
 		evaluations: {

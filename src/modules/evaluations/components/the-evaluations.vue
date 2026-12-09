@@ -18,27 +18,25 @@
       </wt-page-header>
     </template>
     <template #main>
-      <section class="table-section">
-        <header class="table-title">
-          <wt-tabs
-            :current="currentTab"
-            :tabs="tabs"
-            @change="changeTab"
-          >
-            <template #my-queue="{ tab }">
-              <span class="evaluations__tab">
-                {{ tab.text }}
-                <wt-badge-new
-                  v-if="queueCount"
-                  :value="queueCount"
-                  severity="info"
-                />
-              </span>
-            </template>
-          </wt-tabs>
-        </header>
+      <div class="evaluations__tabs-group-wrapper">
+        <wt-tabs
+          :current="currentTab"
+          :tabs="tabs"
+          @change="changeTab"
+        >
+          <template #my-queue="{ tab }">
+            <span class="evaluations__tab">
+              {{ tab.text }}
+              <wt-badge-new
+                v-if="queueCount"
+                :value="queueCount"
+                severity="info"
+              />
+            </span>
+          </template>
+        </wt-tabs>
         <router-view />
-      </section>
+      </div>
     </template>
   </wt-page-wrapper>
 </template>
@@ -104,6 +102,12 @@ onMounted(async () => {
 <style lang="scss" scoped>
 .evaluations {
   width: 100%;
+
+  &__tabs-group-wrapper {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
 
   &__tab {
     display: flex;

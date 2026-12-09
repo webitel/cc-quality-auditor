@@ -58,6 +58,7 @@ export default {
 		myQueue: 'My queue',
 		ratedByMe: 'Rated by me',
 		evaluate: 'Evaluate',
+		queueEmpty: 'Your queue is empty',
 	},
 	startPage: {
 		evaluations: {

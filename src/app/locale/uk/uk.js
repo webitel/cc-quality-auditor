@@ -57,6 +57,7 @@ export default {
 		myQueue: 'Моя черга',
 		ratedByMe: 'Оцінені мною',
 		evaluate: 'Оцінити',
+		queueEmpty: 'Ваша черга порожня',
 	},
 	startPage: {
 		evaluations: {

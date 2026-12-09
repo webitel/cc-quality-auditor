@@ -59,6 +59,7 @@ export default {
 		myQueue: 'Mening navbatim',
 		ratedByMe: 'Men baholaganlar',
 		evaluate: 'Baholash',
+		queueEmpty: 'Navbatingiz bo‘sh',
 	},
 	startPage: {
 		evaluations: {
