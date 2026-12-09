@@ -8,13 +8,13 @@
         <wt-breadcrumb :path="path" />
         <template #actions>
           <export-action
-            :disabled="!tableStore.dataList.length"
+            :disabled="!tableStore.dataList.length || !hasExportDataGridAccess"
             :loading="isExporting"
             @export="exportFile"
           />
           <wt-button
             v-if="isMyQueue"
-            :disabled="!myQueueStore.dataList.length"
+            :disabled="!myQueueStore.dataList.length || !hasReadAccess"
             @click="evaluate"
           >
             {{ t('evaluations.evaluate') }}
@@ -49,16 +49,23 @@
 <script setup lang="ts">
 import { InteractionStatus } from '@webitel/api-services/enums';
 import { useCardTabs } from '@webitel/ui-datalist/card';
-import { AuditorSections, WtApplication } from '@webitel/ui-sdk/enums';
+import {
+	AuditorSections,
+	WtApplication,
+	WtObject,
+} from '@webitel/ui-sdk/enums';
+import { SpecialGlobalAction } from '@webitel/ui-sdk/modules/Userinfo';
 import ExportAction from '@webitel/ui-sdk/src/modules/CSVExport/components/export-action.vue';
 import { useServerExportFile } from '@webitel/ui-sdk/src/modules/CSVExport/composables/useServerExportFile';
 import { computed, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 
+import { useUserAccessControl } from '../../../app/composables/useUserAccessControl';
 import { EvaluationsTabName } from '../../../app/router/_internals/EvaluationsTabName.enum';
 import RoutePaths from '../../../app/router/_internals/RoutePaths.enum';
 import { InteractionChannel } from '../../interactions/enums/InteractionChannel.enum';
+import { useUserinfoStore } from '../../userinfo/userInfoStore';
 import EvaluationsAPIRepository from '../api/EvaluationsAPIRepository';
 import { useMyQueueDatalistStore, useRatedByMeDatalistStore } from '../stores';
 
@@ -71,6 +78,16 @@ defineOptions({
 const { t } = useI18n();
 
 const router = useRouter();
+
+const userinfoStore = useUserinfoStore();
+
+const { hasReadAccess } = useUserAccessControl(WtObject.AuditRating);
+
+const hasExportDataGridAccess = computed(() =>
+	userinfoStore.hasSpecialGlobalActionAccess(
+		SpecialGlobalAction.ExportDataGrid,
+	),
+);
 
 const tabs = computed(() => [
 	{

@@ -64,6 +64,10 @@ const routes: RouteRecordRaw[] = [
 				path: RoutePaths.Evaluations,
 				name: AuditorSections.Evaluations,
 				component: TheEvaluations,
+				meta: {
+					WtObject: WtObject.AuditRating,
+					UiSection: AuditorSections.Evaluations,
+				},
 				redirect: {
 					name: EvaluationsTabName.MyQueue,
 				},

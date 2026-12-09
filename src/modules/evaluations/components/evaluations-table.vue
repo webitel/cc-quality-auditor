@@ -80,6 +80,7 @@
             @stop="closePlayer"
           />
           <wt-icon-btn
+            :disabled="!hasReadAccess"
             icon="arrow-right"
             @click="openCard(item)"
           />
@@ -140,6 +141,7 @@ import {
 	AuditorSections,
 	ComponentSize,
 	IconAction,
+	WtObject,
 } from '@webitel/ui-sdk/enums';
 import { SpecialGlobalAction } from '@webitel/ui-sdk/modules/Userinfo';
 import { useTableEmpty } from '@webitel/ui-sdk/src/modules/TableComponentModule/composables/useTableEmpty';
@@ -148,6 +150,7 @@ import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 
+import { useUserAccessControl } from '../../../app/composables/useUserAccessControl';
 import { InteractionChannel } from '../../interactions/enums/InteractionChannel.enum';
 import { SearchMode } from '../../interactions/enums/SearchMode.enum';
 import type { InteractionKey } from '../../interactions/types/interaction';
@@ -189,6 +192,8 @@ const playbackActions = [
 ];
 
 const hasPlaybackAccess = computed(() => hasAnySpecialAccess(playbackActions));
+
+const { hasReadAccess } = useUserAccessControl(WtObject.AuditRating);
 
 const {
 	dataList,
