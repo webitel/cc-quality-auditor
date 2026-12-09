@@ -46,7 +46,7 @@
         :data="dataList"
         :headers="shownHeaders"
         :selectable="false"
-        :grid-actions="false"
+        fixed-actions
         sortable
         resizable-columns
         reorderable-columns
@@ -71,6 +71,15 @@
             v-bind="scope"
           />
         </template>
+        <template #actions="{ item }">
+          <wt-call-media-action
+            v-if="hasPlaybackAccess"
+            :playing-file-id="currentlyMediaPlaying"
+            :files="item.files"
+            @play="play"
+            @stop="closePlayer"
+          />
+        </template>
         <template #empty>
           <wt-empty
             :image="imageEmpty"
@@ -90,6 +99,24 @@
         @prev="updatePage(page - 1)"
       />
     </div>
+
+    <wt-player
+      v-if="audioData"
+      :src="audioData.src"
+      :id="audioData.id"
+      position="fixed"
+      @close="closePlayer"
+      @play="isMediaPlayingNow = true"
+    />
+
+    <wt-vidstack-player
+      v-if="videoData"
+      closable
+      :src="videoData.src"
+      :title="videoData.text"
+      :size="ComponentSize.MD"
+      @close="closePlayer"
+    />
   </section>
 </template>
 
@@ -99,19 +126,30 @@ import {
 	DynamicFilterSearchComponent as DynamicFilterSearch,
 	FiltersActionsMenuComponent as FiltersActionsMenu,
 } from '@webitel/ui-datalist/filters';
-import { IconAction } from '@webitel/ui-sdk/enums';
+import {
+	WtCallMediaAction,
+	WtPlayer,
+	WtVidstackPlayer,
+} from '@webitel/ui-sdk/components';
+import { usePlayMedia } from '@webitel/ui-sdk/composables';
+import { ComponentSize, IconAction } from '@webitel/ui-sdk/enums';
+import { SpecialGlobalAction } from '@webitel/ui-sdk/modules/Userinfo';
 import { useTableEmpty } from '@webitel/ui-sdk/src/modules/TableComponentModule/composables/useTableEmpty';
 import { storeToRefs } from 'pinia';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { SearchMode } from '../../interactions/enums/SearchMode.enum';
+import { useUserinfoStore } from '../../userinfo/userInfoStore';
 import { filtersOptions } from '../configs/filtersOptions';
 
 defineOptions({
 	components: {
 		DynamicFilterSearch,
 		FiltersActionsMenu,
+		WtCallMediaAction,
+		WtPlayer,
+		WtVidstackPlayer,
 	},
 });
 
@@ -125,6 +163,18 @@ const emit = defineEmits<{
 }>();
 
 const { t } = useI18n();
+
+const userinfoStore = useUserinfoStore();
+
+const hasAnySpecialAccess = (actions: SpecialGlobalAction[]) =>
+	actions.some((action) => userinfoStore.hasSpecialGlobalActionAccess(action));
+
+const playbackActions = [
+	SpecialGlobalAction.PlaybackRecordFile,
+	SpecialGlobalAction.TimeLimitedRecordFile,
+];
+
+const hasPlaybackAccess = computed(() => hasAnySpecialAccess(playbackActions));
 
 const {
 	dataList,
@@ -171,6 +221,16 @@ const refresh = () => {
 	loadDataList();
 	emit('refresh');
 };
+
+const {
+	audioData,
+	videoData,
+	currentlyMediaPlaying,
+	isMediaPlayingNow,
+
+	play,
+	closePlayer,
+} = usePlayMedia();
 
 const { image: imageEmpty, text: textEmpty } = useTableEmpty(
 	{
