@@ -97,7 +97,7 @@
                 <wt-display-chip-items :items="interactionTypeItems(item)" />
               </template>
               <template #createdAt="{ item }">
-                {{ prettifyDateTime(item.createdAt) }}
+                <wt-time-tooltip :text="prettifyDateTime(item.createdAt)" />
               </template>
               <template #createdBy="{ item }">
                 <div v-if="item.createdBy">
@@ -105,7 +105,7 @@
                 </div>
               </template>
               <template #modifiedAt="{ item }">
-                {{ prettifyDateTime(item.updatedAt) }}
+                <wt-time-tooltip :text="prettifyDateTime(item.updatedAt)" />
               </template>
               <template #modifiedBy="{ item }">
                 <div v-if="item.updatedBy">
@@ -183,7 +183,7 @@ import {
 	DynamicFilterSearchComponent as DynamicFilterSearch,
 	FiltersActionsMenuComponent as FiltersActionsMenu,
 } from '@webitel/ui-datalist/filters';
-import { WtDisplayChipItems } from '@webitel/ui-sdk/components';
+import { WtDisplayChipItems, WtTimeTooltip } from '@webitel/ui-sdk/components';
 import {
 	AuditorSections,
 	FormatDateMode,
@@ -213,6 +213,7 @@ defineOptions({
 		FiltersActionsMenu,
 		ScorecardsColumnFilter,
 		WtDisplayChipItems,
+		WtTimeTooltip,
 	},
 });
 

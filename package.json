@@ -1,6 +1,6 @@
 {
 	"name": "@webitel/quality-auditor",
-	"version": "26.8.0",
+	"version": "26.12.0",
 	"private": true,
 	"scripts": {
 		"check:libs-train": "node scripts/check-webitel-train.mjs",
@@ -22,27 +22,25 @@
 	},
 	"type": "module",
 	"dependencies": {
-		"@floating-ui/vue": "^1.1.6",
-		"@morev/vue-transitions": "^3.0.5",
 		"@regle/schemas": "^1.x",
 		"@vue/compat": "^3.5.x",
 		"@vuelidate/core": "^2.0.3",
 		"@vuelidate/validators": "^2.0.4",
 		"@vueuse/core": "^14.0",
-		"@webitel/api-services": "~26.8",
-		"@webitel/styleguide": "~26.8",
-		"@webitel/ui-datalist": "~26.8",
-		"@webitel/ui-sdk": "~26.8",
+		"@webitel/api-services": "~26.12",
+		"@webitel/styleguide": "~26.12",
+		"@webitel/ui-datalist": "~26.12",
+		"@webitel/ui-sdk": "~26.12",
 		"axios": "^1.18.1",
 		"clipboard-copy": "^4.0.1",
 		"deep-equal": "^2.x",
 		"deepmerge": "^4.x",
+		"jszip": "^3.10.2",
 		"lodash-es": "^4.x",
 		"pinia": "^3.x",
 		"vue": "^3.5.x",
 		"vue-i18n": "^11.x",
 		"vue-router": "^4.x",
-		"vuex": "^4.1.0",
 		"webitel-sdk": "^26.4.25",
 		"zod": "^4.x"
 	},
@@ -51,12 +49,10 @@
 		"@vitejs/plugin-vue": "^6.x",
 		"@vitest/coverage-v8": "^4.x",
 		"@vue/test-utils": "^2.x",
-		"globals": "^17.x",
-		"happy-dom": "^20.11.1",
+		"happy-dom": "^21.0.4",
 		"husky": "^9.1.7",
 		"lint-staged": "^16.x",
 		"sass": "^1.102.0",
-		"tslib": "^2.8.1",
 		"typescript": "5.9.x",
 		"vite": "^8.x",
 		"vite-plugin-node-polyfills": "^0.x",
@@ -64,8 +60,7 @@
 		"vitest": "^4.x",
 		"vue-tsc": "^3.3.8"
 	},
-	"optionalDependencies": {
-		"@esbuild/darwin-arm64": "^0.28.1",
-		"@rollup/rollup-linux-x64-gnu": "^4"
+	"overrides": {
+		"decode-uri-component": "^0.5.1"
 	}
 }
