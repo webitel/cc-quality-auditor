@@ -10,9 +10,17 @@ export default {
 		scorecards: 'Arkusz ocen | Arkusze ocen',
 		emptyWorkspace: 'Brak jeszcze arkuszy ocen',
 		usedScorecardCantEdit:
-			'Ten arkusz ocen ma oceny i nie można go edytować. Otwórz go i użyj ZAPISZ JAKO, aby utworzyć kopię.',
+			'Ten arkusz ocen ma oceny i nie można go edytować. Otwórz go i użyj ZAPISZ KOPIĘ, aby utworzyć kopię.',
 		usedScorecardCantDelete:
 			'Ten arkusz ocen jest używany i nie można go usunąć.',
+		interactionType: 'Typ interakcji',
+		interactionTypes: {
+			[ChannelType.Call]: 'Połączenie',
+			[ChannelType.Chat]: 'Czat',
+			[ChannelType.Email]: 'Email',
+		},
+		noPositiveRequiredCriterion:
+			'Dodaj co najmniej jedno wymagane kryterium z maksymalnym wynikiem powyżej 0.',
 	},
 	interactions: {
 		allInteractions: 'Wszystkie interakcje',

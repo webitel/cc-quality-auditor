@@ -10,8 +10,16 @@ export default {
 		scorecards: 'Сауалнама | Сауалнамалар',
 		emptyWorkspace: 'Сауалнамалар әлі жасалмады',
 		usedScorecardCantEdit:
-			'Сауалнамада бағалар бар, оны өңдеуге болмайды. Оны ашып, көшірме жасау үшін БАСҚАША САҚТАУ пайдаланыңыз.',
+			'Сауалнамада бағалар бар, оны өңдеуге болмайды. Оны ашып, көшірме жасау үшін КӨШІРМЕНІ САҚТАУ пайдаланыңыз.',
 		usedScorecardCantDelete: 'Сауалнама пайдаланылуда, оны жоюға болмайды.',
+		interactionType: 'Өзара әрекеттесу түрі',
+		interactionTypes: {
+			[ChannelType.Call]: 'Қоңырау',
+			[ChannelType.Chat]: 'Чат',
+			[ChannelType.Email]: 'Email',
+		},
+		noPositiveRequiredCriterion:
+			'Ең жоғары бағасы 0-ден асатын кемінде бір міндетті критерий қосыңыз.',
 	},
 	interactions: {
 		allInteractions: 'Барлық өзара әрекеттер',
