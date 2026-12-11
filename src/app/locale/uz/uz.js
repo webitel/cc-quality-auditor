@@ -10,9 +10,17 @@ export default {
 		scorecards: 'Baholash varaqasi | Baholash varaqalari',
 		emptyWorkspace: 'Hozircha baholash varaqalari mavjud emas',
 		usedScorecardCantEdit:
-			'Bu baholash varaqasida baholar mavjud, uni tahrirlab bo‘lmaydi. Uni oching va nusxa yaratish uchun BOSHQA NOM BILAN SAQLASH dan foydalaning.',
+			'Bu baholash varaqasida baholar mavjud, uni tahrirlab bo‘lmaydi. Uni oching va nusxa yaratish uchun NUSXASINI SAQLASH dan foydalaning.',
 		usedScorecardCantDelete:
 			'Bu baholash varaqasi foydalanilmoqda, uni o‘chirib bo‘lmaydi.',
+		interactionType: 'Muloqot turi',
+		interactionTypes: {
+			[ChannelType.Call]: "Qo'ng'iroq",
+			[ChannelType.Chat]: 'Chat',
+			[ChannelType.Email]: 'Email',
+		},
+		noPositiveRequiredCriterion:
+			'Maksimal bali 0 dan yuqori bo‘lgan kamida bitta majburiy mezon qo‘shing.',
 	},
 	interactions: {
 		allInteractions: "Barcha o'zaro aloqalar",
