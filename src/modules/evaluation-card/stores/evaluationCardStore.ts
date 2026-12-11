@@ -1,6 +1,6 @@
 import type { EngineQuestionAnswer } from '@webitel/api-services/gen/models';
 import { defineStore } from 'pinia';
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 
 import InteractionsAPIRepository from '../../interactions/api/InteractionsAPIRepository';
 import type {
@@ -16,6 +16,16 @@ export const useEvaluationCardStore = defineStore(
 		const isLoading = ref(false);
 		const scorecard = ref<EvaluationCardScorecard | null>(null);
 		const answers = ref<EngineQuestionAnswer[]>([]);
+		const comment = ref('');
+
+		const hasAnswers = computed(() =>
+			answers.value.some((answer) => answer?.score != null),
+		);
+
+		const clearAnswers = () => {
+			answers.value = [];
+			comment.value = '';
+		};
 
 		const refreshInteraction = async (key: InteractionKey) => {
 			interaction.value = await InteractionsAPIRepository.getInteraction(key);
@@ -24,7 +34,7 @@ export const useEvaluationCardStore = defineStore(
 		const loadInteraction = async (key: InteractionKey) => {
 			isLoading.value = true;
 			scorecard.value = null;
-			answers.value = [];
+			clearAnswers();
 			try {
 				await refreshInteraction(key);
 			} finally {
@@ -32,13 +42,32 @@ export const useEvaluationCardStore = defineStore(
 			}
 		};
 
+		const saveEvaluation = async () => {
+			const { type, id } = interaction.value;
+			await InteractionsAPIRepository.saveEvaluation({
+				interaction: {
+					type,
+					id,
+				},
+				scorecardId: scorecard.value.id,
+				answers: answers.value,
+				comment: comment.value,
+			});
+			clearAnswers();
+			await refreshInteraction(interaction.value);
+		};
+
 		return {
 			interaction,
 			isLoading,
 			scorecard,
 			answers,
+			comment,
+			hasAnswers,
+			clearAnswers,
 			loadInteraction,
 			refreshInteraction,
+			saveEvaluation,
 		};
 	},
 );

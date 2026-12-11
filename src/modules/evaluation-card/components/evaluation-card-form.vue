@@ -13,11 +13,7 @@
       :image="darkMode ? EvaluationUnavailableDark : EvaluationUnavailableLight"
       :text="t('evaluationCard.selectScorecard')"
     />
-    <evaluation-card-criteria
-      v-else
-      :questions="scorecard.questions"
-      :groups="scorecard.criteriaGroups"
-    />
+    <evaluation-card-answers v-else />
     <evaluation-card-change-scorecard-popup
       v-if="nextScorecard"
       @change="setScorecard(nextScorecard)"
@@ -37,14 +33,13 @@ import EvaluationUnavailableDark from '../assets/evaluation-unavailable-dark.svg
 import EvaluationUnavailableLight from '../assets/evaluation-unavailable-light.svg';
 import { useEvaluationCardStore } from '../stores/evaluationCardStore';
 import type { EvaluationCardScorecard } from '../types/evaluationCardScorecard';
+import EvaluationCardAnswers from './evaluation-card-answers.vue';
 import EvaluationCardChangeScorecardPopup from './evaluation-card-change-scorecard-popup.vue';
-import EvaluationCardCriteria from './evaluation-card-criteria.vue';
 
 const { t } = useI18n();
 
-const { interaction, scorecard, answers } = storeToRefs(
-	useEvaluationCardStore(),
-);
+const evaluationCardStore = useEvaluationCardStore();
+const { interaction, scorecard, hasAnswers } = storeToRefs(evaluationCardStore);
 const { darkMode } = storeToRefs(useAppearanceStore());
 
 const isScorecardLocked = computed(
@@ -88,12 +83,12 @@ const nextScorecard = ref<EvaluationCardScorecard | null>(null);
 
 const setScorecard = (value: EvaluationCardScorecard) => {
 	scorecard.value = value;
-	answers.value = [];
+	evaluationCardStore.clearAnswers();
 	nextScorecard.value = null;
 };
 
 const changeScorecard = (value: EvaluationCardScorecard) => {
-	if (answers.value.some((answer) => answer?.score != null)) {
+	if (hasAnswers.value) {
 		nextScorecard.value = value;
 	} else {
 		setScorecard(value);
@@ -109,5 +104,6 @@ onMounted(selectInitialScorecard);
   flex: 1;
   flex-direction: column;
   gap: var(--spacing-sm);
+  min-height: 0;
 }
 </style>

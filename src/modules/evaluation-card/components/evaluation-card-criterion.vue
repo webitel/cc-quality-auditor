@@ -64,6 +64,7 @@ import AuditFormQuestionYes from '@webitel/ui-sdk/src/modules/AuditForm/componen
 import { storeToRefs } from 'pinia';
 import { computed, ref } from 'vue';
 
+import { requiresComment } from '../scripts/requiresComment';
 import { useEvaluationCardStore } from '../stores/evaluationCardStore';
 import type { EvaluationCardCriterion } from '../types/evaluationCardCriterion';
 import EvaluationCardCriterionDescriptionPopup from './evaluation-card-criterion-description-popup.vue';
@@ -94,22 +95,9 @@ const isRequired = computed(
 
 const isAnswered = computed(() => answer.value?.score != null);
 
-const isCommentRequired = computed(() => {
-	const score = answer.value?.score;
-	switch (question.type) {
-		case EngineAuditQuestionType.QuestionScore:
-			return (
-				question.requireComment &&
-				score != null &&
-				score <= question.commentThreshold
-			);
-		case EngineAuditQuestionType.QuestionOption:
-			return !!question.options.find((option) => option.score === score)
-				?.requireComment;
-		default:
-			return question.requireComment && score === 1;
-	}
-});
+const isCommentRequired = computed(() =>
+	requiresComment(question, answer.value?.score),
+);
 
 const isCommentShown = computed(
 	() =>

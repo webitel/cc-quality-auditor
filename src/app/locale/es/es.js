@@ -90,6 +90,12 @@ export default {
 			popupDescription:
 				'¿Desea cambiar la hoja de puntuación? Las respuestas de la hoja actual se borrarán. Esta acción no se puede deshacer.',
 		},
+		save: {
+			answerAllRequired: 'Responda a todos los criterios obligatorios',
+			title: 'La evaluación ya existe',
+			popupDescription:
+				'Esta interacción ya ha sido evaluada. Otro usuario guardó una evaluación de esta interacción mientras usted trabajaba en ella. Sus cambios no se guardaron.',
+		},
 	},
 	startPage: {
 		interactions: {
