@@ -1,47 +1,48 @@
 <template>
   <div
-    :class="{ 'evaluation-card-criterion--answered': isAnswered }"
+    :class="{ 'evaluation-card-criterion--answered': answer }"
     class="evaluation-card-criterion"
   >
     <div class="evaluation-card-criterion__header">
       <wt-icon
-        v-if="question.criticalViolation"
+        v-if="criterion.yes?.critical"
         icon="violation--filled"
         size="md"
       />
       <p
-        :class="{ 'evaluation-card-criterion__name--required': isRequired }"
+        :class="{ 'evaluation-card-criterion__name--required': criterion.required }"
         class="evaluation-card-criterion__name"
       >
-        {{ question.question }}
+        {{ criterion.text }}
       </p>
       <wt-icon-btn
         v-tooltip="$t('evaluationCard.addComment')"
-        :disabled="!isAnswered"
+        :disabled="!answer"
         icon="add-comment"
         @click="isCommentOpened = true"
       />
       <wt-icon-btn
         v-tooltip="$t('evaluationCard.clearSection')"
-        :disabled="!isAnswered"
+        :disabled="!answer"
         icon="clear"
         @click="clearAnswer"
       />
       <wt-icon-btn
-        v-if="question.description"
+        v-if="criterion.description"
         icon="rounded-info"
         @click="isDescriptionOpened = true"
       />
     </div>
     <component
-      :is="AnswerComponents[question.type]"
-      v-model:answer="answers[index]"
-      :question="question"
+      :is="answerComponent"
+      :answer="auditFormAnswer"
+      :question="auditFormQuestion"
       mode="read"
+      @update:answer="updateAnswer"
     />
     <wt-textarea
       v-if="isCommentShown"
-      v-model:model-value="answer.comment"
+      v-model:model-value="answers[criterion.id].comment"
       class="evaluation-card-criterion__comment"
       :label="isCommentRequired && $t('reusable.comment')"
       :placeholder="$t('evaluationCard.writeComment')"
@@ -50,64 +51,118 @@
     />
     <evaluation-card-criterion-description-popup
       v-if="isDescriptionOpened"
-      :description="question.description"
+      :description="criterion.description"
       @close="isDescriptionOpened = false"
     />
   </div>
 </template>
 
 <script setup lang="ts">
-import { EngineAuditQuestionType } from '@webitel/api-services/gen/models';
 import AuditFormQuestionOptions from '@webitel/ui-sdk/src/modules/AuditForm/components/form-questions/options/audit-form-question-options.vue';
 import AuditFormQuestionScore from '@webitel/ui-sdk/src/modules/AuditForm/components/form-questions/score/audit-form-question-score.vue';
 import AuditFormQuestionYes from '@webitel/ui-sdk/src/modules/AuditForm/components/form-questions/yes/audit-form-question-yes.vue';
 import { storeToRefs } from 'pinia';
 import { computed, ref } from 'vue';
 
+import { CriterionType } from '../enums/CriterionType.enum';
 import { useEvaluationCardStore } from '../stores/evaluationCardStore';
 import type { EvaluationCardCriterion } from '../types/evaluationCardCriterion';
 import EvaluationCardCriterionDescriptionPopup from './evaluation-card-criterion-description-popup.vue';
 
-const { question } = defineProps<{
-	question: EvaluationCardCriterion;
+const { criterion } = defineProps<{
+	criterion: EvaluationCardCriterion;
 }>();
 
-const { scorecard, answers } = storeToRefs(useEvaluationCardStore());
+const evaluationCardStore = useEvaluationCardStore();
+const { answers } = storeToRefs(evaluationCardStore);
 
-const index = scorecard.value.questions.indexOf(question);
-
-const answer = computed(() => answers.value[index]);
+const answer = computed(() => answers.value[criterion.id]);
 
 const isCommentOpened = ref(false);
 const isDescriptionOpened = ref(false);
 
 const AnswerComponents = {
-	[EngineAuditQuestionType.QuestionScore]: AuditFormQuestionScore,
-	[EngineAuditQuestionType.QuestionOption]: AuditFormQuestionOptions,
-	[EngineAuditQuestionType.QuestionYes]: AuditFormQuestionYes,
+	[CriterionType.Score]: AuditFormQuestionScore,
+	[CriterionType.Choice]: AuditFormQuestionOptions,
+	[CriterionType.Yes]: AuditFormQuestionYes,
 };
 
-const isRequired = computed(
-	() =>
-		question.required && question.type !== EngineAuditQuestionType.QuestionYes,
+const criterionType = computed(() =>
+	Object.values(CriterionType).find((type) => criterion[type]),
 );
 
-const isAnswered = computed(() => answer.value?.score != null);
+const answerComponent = computed(() => AnswerComponents[criterionType.value]);
+
+const auditFormQuestion = computed(() => ({
+	min: criterion.score?.scale?.first,
+	max: criterion.score?.scale?.last,
+	options: criterion.choice?.options,
+	allowNa: criterion.allowNa,
+	criticalViolation: criterion.yes?.critical,
+}));
+
+const toFormScore = () => {
+	const { na, yes, optionId, score } = answer.value;
+	if (na) return 'na';
+	switch (criterionType.value) {
+		case CriterionType.Score:
+			return score;
+		case CriterionType.Choice:
+			return optionId;
+		case CriterionType.Yes:
+			return yes ? 1 : 0;
+	}
+};
+
+const toAnswer = (score: number | string) => {
+	if (score === 'na')
+		return {
+			na: true,
+		};
+	switch (criterionType.value) {
+		case CriterionType.Score:
+			return {
+				score: Number(score),
+			};
+		case CriterionType.Choice:
+			return {
+				optionId: String(score),
+			};
+		case CriterionType.Yes:
+			return {
+				yes: score === 1,
+			};
+	}
+};
+
+const auditFormAnswer = computed(
+	() =>
+		answer.value && {
+			score: toFormScore(),
+		},
+);
+
+const updateAnswer = ({ score }) => {
+	answers.value[criterion.id] = {
+		...toAnswer(score),
+		comment: answer.value?.comment,
+	};
+};
 
 const isCommentRequired = computed(() => {
-	const score = answer.value?.score;
-	switch (question.type) {
-		case EngineAuditQuestionType.QuestionScore:
+	const { score, optionId, yes } = answer.value ?? {};
+	switch (criterionType.value) {
+		case CriterionType.Score:
 			return (
-				question.requireComment &&
+				criterion.score.commentThreshold != null &&
 				score != null &&
-				score <= question.commentThreshold
+				score <= criterion.score.commentThreshold
 			);
-		case EngineAuditQuestionType.QuestionOption:
-			return !!question.options.find((option) => option.score === score)
-				?.requireComment;
-		default:
-			return question.requireComment && score === 1;
+		case CriterionType.Choice:
+			return !!criterion.choice.options?.find(({ id }) => id === optionId)
+				?.commentRequired;
+		case CriterionType.Yes:
+			return !!criterion.yes.commentRequired && yes === true;
 	}
 });
 
@@ -117,7 +172,7 @@ const isCommentShown = computed(
 );
 
 const clearAnswer = () => {
-	answers.value[index] = {};
+	delete answers.value[criterion.id];
 	isCommentOpened.value = false;
 };
 </script>
