@@ -79,6 +79,16 @@ export default {
 			postprocessing: 'Өңдеуден кейін',
 			empty: 'Әзірге ақпарат жоқ',
 		},
+		addComment: 'Түсініктеме қосу',
+		clearSection: 'Жауапты тазалау',
+		writeComment: 'Түсініктемеңізді жазыңыз',
+		criterionDescription: 'Критерий сипаттамасы',
+		changeScorecard: {
+			action: 'Өзгерту',
+			title: 'Сауалнаманы өзгерту',
+			popupDescription:
+				'Сауалнаманы өзгерту керек пе? Ағымдағы сауалнамадағы жауаптар тазаланады. Бұл әрекетті болдырмау мүмкін емес.',
+		},
 	},
 	startPage: {
 		interactions: {
