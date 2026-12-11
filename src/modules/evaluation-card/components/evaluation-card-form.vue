@@ -15,8 +15,7 @@
     />
     <evaluation-card-criteria
       v-else
-      :questions="scorecard.questions"
-      :groups="scorecard.criteriaGroups"
+      :items="scorecard.items"
     />
     <evaluation-card-change-scorecard-popup
       v-if="nextScorecard"
@@ -42,9 +41,8 @@ import EvaluationCardCriteria from './evaluation-card-criteria.vue';
 
 const { t } = useI18n();
 
-const { interaction, scorecard, answers } = storeToRefs(
-	useEvaluationCardStore(),
-);
+const evaluationCardStore = useEvaluationCardStore();
+const { interaction, scorecard, answers } = storeToRefs(evaluationCardStore);
 const { darkMode } = storeToRefs(useAppearanceStore());
 
 const isScorecardLocked = computed(
@@ -59,8 +57,7 @@ const loadScorecards = (
 		fields: [
 			'id',
 			'name',
-			'questions',
-			'criteria_groups',
+			'items',
 		],
 		enabled: true,
 		types: [
@@ -71,7 +68,7 @@ const loadScorecards = (
 
 const selectInitialScorecard = async () => {
 	if (interaction.value?.evaluation?.scorecard) {
-		scorecard.value = await AuditFormsAPI.get({
+		scorecard.value = await ScorecardsAPI.get({
 			itemId: interaction.value.evaluation.scorecard.id,
 		});
 	} else {
@@ -88,12 +85,12 @@ const nextScorecard = ref<EvaluationCardScorecard | null>(null);
 
 const setScorecard = (value: EvaluationCardScorecard) => {
 	scorecard.value = value;
-	answers.value = [];
+	answers.value = {};
 	nextScorecard.value = null;
 };
 
 const changeScorecard = (value: EvaluationCardScorecard) => {
-	if (answers.value.some((answer) => answer?.score != null)) {
+	if (Object.keys(answers.value).length) {
 		nextScorecard.value = value;
 	} else {
 		setScorecard(value);
