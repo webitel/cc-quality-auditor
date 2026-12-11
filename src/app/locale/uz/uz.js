@@ -66,6 +66,8 @@ export default {
 			unknown: "Noma'lum",
 			postprocessing: 'Keyingi ishlov',
 			empty: "Hozircha ma'lumot yo'q",
+			csatComment: 'CSAT izohi',
+			answeredAt: 'Javob berilgan sana',
 		},
 	},
 	startPage: {
