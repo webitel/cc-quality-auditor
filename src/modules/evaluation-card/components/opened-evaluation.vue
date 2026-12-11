@@ -40,7 +40,7 @@
         v-if="isSkipPopupOpened"
         :evaluation-id="interaction.evaluation.id"
         @close="isSkipPopupOpened = false"
-        @skipped="close"
+        @skipped="handleSkipped"
       />
     </template>
   </wt-page-wrapper>
@@ -52,7 +52,7 @@ import { InteractionStatus } from '@webitel/api-services/enums';
 import { useClose } from '@webitel/ui-sdk/composables';
 import { WtApplication, WtObject } from '@webitel/ui-sdk/enums';
 import { storeToRefs } from 'pinia';
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
 
@@ -60,6 +60,7 @@ import { useUserAccessControl } from '../../../app/composables/useUserAccessCont
 import RoutePaths from '../../../app/router/_internals/RoutePaths.enum';
 import { InteractionType } from '../../interactions/enums/InteractionType.enum';
 import { useUserinfoStore } from '../../userinfo/userInfoStore';
+import { useEvaluationQueueNavigation } from '../composables/useEvaluationQueueNavigation';
 import { useEvaluationCardStore } from '../stores/evaluationCardStore';
 import EvaluationCardScorecard from './evaluation-card-scorecard.vue';
 import EvaluationCardSkipPopup from './evaluation-card-skip-popup.vue';
@@ -78,7 +79,15 @@ const { hasReadAccess, hasCreateAccess } = useUserAccessControl(
 	WtObject.AuditRating,
 );
 
+const { openQueueInteraction } = useEvaluationQueueNavigation();
+
 const isSkipPopupOpened = ref(false);
+
+const handleSkipped = () => {
+	isSkipPopupOpened.value = false;
+	const next = interaction.value.queue?.next;
+	return next ? openQueueInteraction(next) : close();
+};
 
 const isSkipAvailable = computed(
 	() =>
@@ -110,12 +119,17 @@ const path = computed(() => [
 ]);
 
 const loadRouteInteraction = () =>
-	evaluationCardStore.loadInteraction({
-		type: InteractionType[route.params.type as string],
-		id: route.params.id as string,
-	});
+	evaluationCardStore.loadInteraction(
+		{
+			type: InteractionType[route.params.type as string],
+			id: route.params.id,
+		},
+		route.query.queue,
+	);
 
-loadRouteInteraction();
+watch(() => route.params.id, loadRouteInteraction, {
+	immediate: true,
+});
 </script>
 
 <style scoped>
