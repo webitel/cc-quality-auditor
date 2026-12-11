@@ -60,6 +60,7 @@ export default {
 			[EvaluationCardTab.ScreenRecording]: 'Înregistrarea ecranului',
 		},
 		evaluation: 'Evaluare',
+		selectScorecard: 'Selectați o fișă de evaluare pentru a începe evaluarea',
 		skip: {
 			action: 'Omite',
 			title: 'Omite interacțiunea',
