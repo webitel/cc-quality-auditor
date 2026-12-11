@@ -8,8 +8,9 @@
     <evaluation-card-evaluation-answers class="evaluation-card-evaluation__answers" />
     <div class="evaluation-card-evaluation__actions">
       <wt-button
+        :disabled="!hasUpdateAccess"
         color="secondary"
-        disabled
+        @click="evaluationCardStore.startEditingEvaluation"
       >
         {{ t('reusable.edit') }}
       </wt-button>
@@ -56,7 +57,9 @@ const { close } = useClose(route.meta.UiSection as string);
 
 const evaluationCardStore = useEvaluationCardStore();
 const { evaluation } = storeToRefs(evaluationCardStore);
-const { hasDeleteAccess } = useUserAccessControl(WtObject.AuditRating);
+const { hasUpdateAccess, hasDeleteAccess } = useUserAccessControl(
+	WtObject.AuditRating,
+);
 
 const {
 	isVisible: isDeleteConfirmationPopup,
