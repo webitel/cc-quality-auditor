@@ -7,17 +7,22 @@
       <li
         v-for="(row, idx) of rows"
         :key="idx"
-        :class="{ 'opened-evaluation-information-panel__row--agent': row.isAgent }"
-        class="opened-evaluation-information-panel__row typo-body-1"
       >
-        <template v-if="row.isAgent">
+        <div
+          v-if="row.isAgent"
+          class="opened-evaluation-information-panel__agent typo-body-1"
+        >
           <wt-icon icon="agent" />
           <span class="opened-evaluation-information-panel__key">{{ row.key }}</span>
-        </template>
-        <template v-else>
+        </div>
+        <div
+          v-else
+          class="opened-evaluation-information-panel__row typo-body-1"
+        >
           <span class="opened-evaluation-information-panel__key">{{ row.key }}</span>
           <span class="opened-evaluation-information-panel__value">{{ row.value }}</span>
-        </template>
+        </div>
+        <wt-divider />
       </li>
     </ul>
   </wt-expansion-panel>
@@ -33,15 +38,18 @@ defineProps<{
 </script>
 
 <style scoped>
+.opened-evaluation-information-panel__row,
+.opened-evaluation-information-panel__agent {
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xs);
+}
+
 .opened-evaluation-information-panel__row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: var(--spacing-xs);
-  padding: var(--spacing-xs);
-  border-bottom: var(--divider-border) var(--divider-border-color);
 }
 
-.opened-evaluation-information-panel__row--agent {
+.opened-evaluation-information-panel__agent {
   display: flex;
   align-items: center;
 }
