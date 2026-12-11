@@ -1,4 +1,3 @@
-import type { EngineQuestionAnswer } from '@webitel/api-services/gen/models';
 import { defineStore } from 'pinia';
 import { ref } from 'vue';
 
@@ -7,6 +6,7 @@ import type {
 	InteractionKey,
 	InteractionResponseItem,
 } from '../../interactions/types/interaction';
+import type { EvaluationCardAnswer } from '../types/evaluationCardAnswer';
 import type { EvaluationCardScorecard } from '../types/evaluationCardScorecard';
 
 export const useEvaluationCardStore = defineStore(
@@ -15,7 +15,7 @@ export const useEvaluationCardStore = defineStore(
 		const interaction = ref<InteractionResponseItem | null>(null);
 		const isLoading = ref(false);
 		const scorecard = ref<EvaluationCardScorecard | null>(null);
-		const answers = ref<EngineQuestionAnswer[]>([]);
+		const answers = ref<Record<string, EvaluationCardAnswer>>({});
 
 		const refreshInteraction = async (key: InteractionKey) => {
 			interaction.value = await InteractionsAPIRepository.getInteraction(key);
@@ -24,7 +24,7 @@ export const useEvaluationCardStore = defineStore(
 		const loadInteraction = async (key: InteractionKey) => {
 			isLoading.value = true;
 			scorecard.value = null;
-			answers.value = [];
+			answers.value = {};
 			try {
 				await refreshInteraction(key);
 			} finally {
