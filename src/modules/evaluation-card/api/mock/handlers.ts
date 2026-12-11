@@ -1,24 +1,23 @@
-import { HttpResponse, http, passthrough } from 'msw';
+import { HttpResponse, http } from 'msw';
 
 import { paginateItems } from '../../../../mocks/utils';
 import { scorecardsMock } from './scorecardsMock';
 
 export const scorecardsHandlers = [
 	http.get(
-		`${import.meta.env.VITE_API_URL}/call_center/audit/forms`,
+		`${import.meta.env.VITE_API_URL}/v1/audit/scorecards`,
 		({ request }) => {
 			const params = new URL(request.url).searchParams;
-			const teamIds = params.getAll('team_id');
-			if (!teamIds.length) return passthrough();
-
 			const enabled = params.get('enabled');
+			const types = params.getAll('types');
 			const query = params.get('q')?.replaceAll('*', '').toLowerCase() ?? '';
 
 			const { items, next } = paginateItems(
 				scorecardsMock.filter(
 					(scorecard) =>
-						scorecard.teams.some(({ id }) => teamIds.includes(id)) &&
 						(enabled == null || String(scorecard.enabled) === enabled) &&
+						(!types.length ||
+							scorecard.types.some((type) => types.includes(type))) &&
 						scorecard.name.toLowerCase().includes(query),
 				),
 				{

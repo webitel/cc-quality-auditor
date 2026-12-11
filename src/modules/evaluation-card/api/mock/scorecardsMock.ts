@@ -1,4 +1,7 @@
+import { ChannelType } from '@webitel/api-services/enums';
 import { EngineAuditQuestionType } from '@webitel/api-services/gen/models';
+
+import { InteractionType } from '../../../interactions/enums/InteractionType.enum';
 
 export const scorecardsMock = [
 	{
@@ -6,11 +9,8 @@ export const scorecardsMock = [
 		name: 'Scorecard 1',
 		enabled: true,
 		editable: true,
-		teams: [
-			{
-				id: '0',
-				name: 'Team 1',
-			},
+		types: [
+			InteractionType[ChannelType.Call],
 		],
 		criteria_groups: [
 			{
@@ -93,11 +93,9 @@ export const scorecardsMock = [
 		name: 'Scorecard 2',
 		enabled: true,
 		editable: true,
-		teams: [
-			{
-				id: '0',
-				name: 'Team 1',
-			},
+		types: [
+			InteractionType[ChannelType.Call],
+			InteractionType[ChannelType.Chat],
 		],
 		criteria_groups: [],
 		questions: [
@@ -124,11 +122,8 @@ export const scorecardsMock = [
 		name: 'Scorecard 3',
 		enabled: true,
 		editable: true,
-		teams: [
-			{
-				id: '1',
-				name: 'Team 2',
-			},
+		types: [
+			InteractionType[ChannelType.Chat],
 		],
 		criteria_groups: [],
 		questions: [
@@ -156,11 +151,8 @@ export const scorecardsMock = [
 		name: 'Scorecard 4',
 		enabled: false,
 		editable: true,
-		teams: [
-			{
-				id: '2',
-				name: 'Team 3',
-			},
+		types: [
+			InteractionType[ChannelType.Call],
 		],
 		criteria_groups: [],
 		questions: [],
