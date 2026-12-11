@@ -119,6 +119,19 @@ const skipEvaluation = async ({
 	}
 };
 
+const getEvaluation = async (id: string) => {
+	try {
+		const response = await instance.get(`${EvaluationsUrl}/${id}`);
+		return applyTransform(response.data, [
+			snakeToCamel(),
+		]);
+	} catch (err) {
+		throw applyTransform(err, [
+			notify,
+		]);
+	}
+};
+
 const saveEvaluation = async ({
 	interaction,
 	scorecardId,
@@ -164,6 +177,7 @@ const InteractionsAPIRepository = {
 	assign,
 	deleteEvaluations,
 	skipEvaluation,
+	getEvaluation,
 	saveEvaluation,
 	exportData,
 };

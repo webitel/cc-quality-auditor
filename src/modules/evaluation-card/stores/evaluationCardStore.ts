@@ -7,6 +7,7 @@ import type {
 	InteractionKey,
 	InteractionResponseItem,
 } from '../../interactions/types/interaction';
+import type { EvaluationCardEvaluation } from '../types/evaluationCardEvaluation';
 import type { EvaluationCardScorecard } from '../types/evaluationCardScorecard';
 
 export const useEvaluationCardStore = defineStore(
@@ -14,6 +15,7 @@ export const useEvaluationCardStore = defineStore(
 	() => {
 		const interaction = ref<InteractionResponseItem | null>(null);
 		const queueParams = ref<string>();
+		const evaluation = ref<EvaluationCardEvaluation | null>(null);
 		const isLoading = ref(false);
 		const scorecard = ref<EvaluationCardScorecard | null>(null);
 		const answers = ref<EngineQuestionAnswer[]>([]);
@@ -32,6 +34,13 @@ export const useEvaluationCardStore = defineStore(
 			interaction.value = await InteractionsAPIRepository.getInteraction(
 				key,
 				queueParams.value,
+			);
+		};
+
+		const loadEvaluation = async () => {
+			evaluation.value = null;
+			evaluation.value = await InteractionsAPIRepository.getEvaluation(
+				interaction.value.evaluation.id,
 			);
 		};
 
@@ -62,8 +71,16 @@ export const useEvaluationCardStore = defineStore(
 			await refreshInteraction(interaction.value);
 		};
 
+		const deleteEvaluation = () =>
+			InteractionsAPIRepository.deleteEvaluations({
+				ids: [
+					evaluation.value.id,
+				],
+			});
+
 		return {
 			interaction,
+			evaluation,
 			isLoading,
 			scorecard,
 			answers,
@@ -71,8 +88,10 @@ export const useEvaluationCardStore = defineStore(
 			hasAnswers,
 			clearAnswers,
 			loadInteraction,
+			loadEvaluation,
 			refreshInteraction,
 			saveEvaluation,
+			deleteEvaluation,
 		};
 	},
 );

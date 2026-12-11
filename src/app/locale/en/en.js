@@ -99,6 +99,14 @@ export default {
 			position: '{n} of {m}',
 			saveAndNext: 'Save and next',
 		},
+		result: {
+			mandatory: 'Mandatory',
+			optional: 'Optional',
+			selectYes: 'Select "Yes"',
+			criticalViolations: 'Critical violations',
+			editedBy: 'Edited by',
+			less: 'Less',
+		},
 	},
 	startPage: {
 		interactions: {
