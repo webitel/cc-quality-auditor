@@ -10,9 +10,17 @@ export default {
 		scorecards: 'Phiếu chấm điểm | Các phiếu chấm điểm',
 		emptyWorkspace: 'Chưa có phiếu chấm điểm nào',
 		usedScorecardCantEdit:
-			'Phiếu chấm điểm này đã có đánh giá và không thể chỉnh sửa. Hãy mở phiếu và dùng LƯU NHƯ để tạo bản sao.',
+			'Phiếu chấm điểm này đã có đánh giá và không thể chỉnh sửa. Hãy mở phiếu và dùng LƯU BẢN SAO để tạo bản sao.',
 		usedScorecardCantDelete:
 			'Phiếu chấm điểm này đang được sử dụng và không thể xóa.',
+		interactionType: 'Loại tương tác',
+		interactionTypes: {
+			[ChannelType.Call]: 'Cuộc gọi',
+			[ChannelType.Chat]: 'Chat',
+			[ChannelType.Email]: 'Email',
+		},
+		noPositiveRequiredCriterion:
+			'Thêm ít nhất một tiêu chí bắt buộc có điểm tối đa lớn hơn 0.',
 	},
 	interactions: {
 		allInteractions: 'Tất cả tương tác',
