@@ -60,6 +60,7 @@ export default {
 			[EvaluationCardTab.ScreenRecording]: 'Экран жазбасы',
 		},
 		evaluation: 'Бағалау',
+		selectScorecard: 'Бағалауды бастау үшін сауалнаманы таңдаңыз',
 		skip: {
 			action: 'Өткізіп жіберу',
 			title: 'Өзара әрекетті өткізіп жіберу',
@@ -77,6 +78,34 @@ export default {
 			unknown: 'Белгісіз',
 			postprocessing: 'Өңдеуден кейін',
 			empty: 'Әзірге ақпарат жоқ',
+		},
+		addComment: 'Түсініктеме қосу',
+		clearSection: 'Жауапты тазалау',
+		writeComment: 'Түсініктемеңізді жазыңыз',
+		criterionDescription: 'Критерий сипаттамасы',
+		changeScorecard: {
+			action: 'Өзгерту',
+			title: 'Сауалнаманы өзгерту',
+			popupDescription:
+				'Сауалнаманы өзгерту керек пе? Ағымдағы сауалнамадағы жауаптар тазаланады. Бұл әрекетті болдырмау мүмкін емес.',
+		},
+		save: {
+			answerAllRequired: 'Барлық міндетті критерийлерге жауап беріңіз',
+			title: 'Бағалау бұрыннан бар',
+			popupDescription:
+				'Бұл өзара әрекет бағаланып қойған. Сіз жұмыс істеп жатқанда басқа пайдаланушы бағалауды сақтады. Сіздің өзгерістеріңіз сақталмады.',
+		},
+		queue: {
+			position: '{m} ішінен {n}',
+			saveAndNext: 'Сақтау және келесі',
+		},
+		result: {
+			mandatory: 'Міндетті',
+			optional: 'Қосымша',
+			selectYes: '«Иә» таңдау',
+			criticalViolations: 'Сыни бұзушылықтар',
+			editedBy: 'Өзгерткен',
+			less: 'Азырақ',
 		},
 	},
 	startPage: {

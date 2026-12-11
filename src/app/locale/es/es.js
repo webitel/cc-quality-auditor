@@ -60,6 +60,8 @@ export default {
 			[EvaluationCardTab.ScreenRecording]: 'Grabación de pantalla',
 		},
 		evaluation: 'Evaluación',
+		selectScorecard:
+			'Seleccione una hoja de puntuación para iniciar la evaluación',
 		skip: {
 			action: 'Omitir',
 			title: 'Omitir interacción',
@@ -77,6 +79,34 @@ export default {
 			unknown: 'Desconocido',
 			postprocessing: 'Postprocesamiento',
 			empty: 'Aún no hay información',
+		},
+		addComment: 'Añadir un comentario',
+		clearSection: 'Borrar respuesta',
+		writeComment: 'Escriba su comentario',
+		criterionDescription: 'Descripción del criterio',
+		changeScorecard: {
+			action: 'Cambiar',
+			title: 'Cambiar hoja de puntuación',
+			popupDescription:
+				'¿Desea cambiar la hoja de puntuación? Las respuestas de la hoja actual se borrarán. Esta acción no se puede deshacer.',
+		},
+		save: {
+			answerAllRequired: 'Responda a todos los criterios obligatorios',
+			title: 'La evaluación ya existe',
+			popupDescription:
+				'Esta interacción ya ha sido evaluada. Otro usuario guardó una evaluación de esta interacción mientras usted trabajaba en ella. Sus cambios no se guardaron.',
+		},
+		queue: {
+			position: '{n} de {m}',
+			saveAndNext: 'Guardar y siguiente',
+		},
+		result: {
+			mandatory: 'Obligatorio',
+			optional: 'Opcional',
+			selectYes: 'Seleccionar «Sí»',
+			criticalViolations: 'Violaciones críticas',
+			editedBy: 'Editado por',
+			less: 'Menos',
 		},
 	},
 	startPage: {

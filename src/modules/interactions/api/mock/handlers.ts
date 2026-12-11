@@ -6,14 +6,15 @@ import type {
 	EngineCallServiceUpdateCallAnnotationBody,
 } from '@webitel/api-services/gen-wire/models';
 import { HttpResponse, http, passthrough } from 'msw';
-
 import {
 	isInRange,
 	isOneOf,
 	paginateItems,
 	sortItems,
 } from '../../../../mocks/utils';
+import { scorecardsMock } from '../../../evaluation-card/api/mock/scorecardsMock';
 import { EvaluationsUrl, InteractionsUrl } from '../InteractionsAPIRepository';
+import { evaluationsMock } from './evaluationsMock';
 import {
 	DeletedRecordingFileId,
 	getCallTranscripts,
@@ -200,7 +201,171 @@ const findItems = (filter: SearchFilter = {}, sort?: string) =>
 		sort,
 	);
 
+const conflictInteraction = interactionsMock.find(
+	({ status }) => status === InteractionStatus.Pending,
+);
+
+const savedEvaluations: Record<
+	string,
+	{
+		answers: unknown[];
+		comment: string;
+	}
+> = {};
+
 export const interactionsHandlers = [
+	http.post(
+		`${import.meta.env.VITE_API_URL}${EvaluationsUrl}`,
+		async ({ request }) => {
+			const { interaction, scorecard_id, answers, comment } =
+				(await request.json()) as {
+					interaction: InteractionKey;
+					scorecard_id: string;
+					answers: unknown[];
+					comment: string;
+				};
+			const item = interactionsMock.find(
+				({ type, id }) => type === interaction.type && id === interaction.id,
+			);
+			if (!item) return passthrough();
+
+			const evaluation = {
+				...item.evaluation,
+				id: item.evaluation?.id ?? `${5500 + interactionsMock.indexOf(item)}`,
+				assignee: item.evaluation?.assignee ?? {
+					id: '0',
+					name: 'Evaluator 1',
+				},
+				scorecard: {
+					id: scorecard_id,
+					name: `Scorecard ${scorecard_id}`,
+					allow_change: item.evaluation?.scorecard?.allow_change,
+				},
+				score: 80,
+				rated_at: String(Date.now()),
+			};
+
+			if (
+				item === conflictInteraction ||
+				item.status === InteractionStatus.Completed
+			) {
+				item.status = InteractionStatus.Completed;
+				item.evaluation = item.evaluation?.rated_at
+					? item.evaluation
+					: evaluation;
+				return HttpResponse.json(
+					{
+						code: 6,
+						message: 'Evaluation already exists',
+					},
+					{
+						status: 409,
+					},
+				);
+			}
+
+			item.status = InteractionStatus.Completed;
+			item.evaluation = evaluation;
+			savedEvaluations[evaluation.id] = {
+				answers,
+				comment,
+			};
+			return HttpResponse.json(evaluation);
+		},
+	),
+	http.get(
+		`${import.meta.env.VITE_API_URL}${EvaluationsUrl}/:id`,
+		({ params }) => {
+			const item = interactionsMock.find(
+				({ status, evaluation }) =>
+					status === InteractionStatus.Completed &&
+					evaluation?.id === params.id,
+			);
+			if (!item) {
+				return HttpResponse.json(
+					{
+						code: 5,
+						message: 'Evaluation not found',
+					},
+					{
+						status: 404,
+					},
+				);
+			}
+
+			const { evaluation } = item;
+			const scorecard =
+				scorecardsMock.find(({ id }) => id === evaluation.scorecard?.id) ??
+				scorecardsMock[0];
+
+			return HttpResponse.json({
+				id: evaluation.id,
+				form: {
+					id: scorecard.id,
+					name: scorecard.name,
+				},
+				questions: scorecard.questions,
+				criteria_groups: scorecard.criteria_groups,
+				...evaluationsMock[scorecard.id],
+				...savedEvaluations[evaluation.id],
+				score_required: evaluation.score,
+				score_optional: 60,
+				rated_user: item.agent,
+				created_by: evaluation.assignee,
+				created_at: evaluation.rated_at,
+			});
+		},
+	),
+	http.put(
+		`${import.meta.env.VITE_API_URL}${EvaluationsUrl}/:id`,
+		async ({ params, request }) => {
+			const id = params.id as string;
+			const item = interactionsMock.find(
+				({ status, evaluation }) =>
+					status === InteractionStatus.Completed && evaluation?.id === id,
+			);
+			if (!item) return passthrough();
+
+			const { answers, comment } = (await request.json()) as {
+				answers: {
+					score?: unknown;
+					comment?: string;
+				}[];
+				comment: string;
+			};
+			const scorecard =
+				scorecardsMock.find(({ id }) => id === item.evaluation.scorecard?.id) ??
+				scorecardsMock[0];
+			const previousAnswers = (savedEvaluations[id]?.answers ??
+				evaluationsMock[scorecard.id]?.answers ??
+				[]) as {
+				score?: unknown;
+				comment?: string;
+			}[];
+
+			savedEvaluations[id] = {
+				answers: answers.map((answer, index) => {
+					const previous = previousAnswers[index];
+					const isChanged =
+						answer?.score !== previous?.score ||
+						(answer?.comment ?? '') !== (previous?.comment ?? '');
+					return isChanged
+						? {
+								score: answer?.score,
+								comment: answer?.comment,
+								updated_by: {
+									id: '0',
+									name: 'Evaluator 1',
+								},
+								updated_at: String(Date.now()),
+							}
+						: previous;
+				}),
+				comment,
+			};
+			return HttpResponse.json(item.evaluation);
+		},
+	),
 	http.post(
 		`${import.meta.env.VITE_API_URL}${EvaluationsUrl}/assign`,
 		async ({ request }) => {
@@ -528,7 +693,7 @@ export const interactionsHandlers = [
 	),
 	http.get(
 		`${import.meta.env.VITE_API_URL}${InteractionsUrl}/:type/:id`,
-		({ params }) => {
+		({ params, request }) => {
 			const item = interactionsMock.find(
 				({ type, id }) => type === params.type && id === params.id,
 			);
@@ -543,7 +708,33 @@ export const interactionsHandlers = [
 					},
 				);
 			}
-			return HttpResponse.json(item);
+			if (!new URL(request.url).searchParams.has('queue')) {
+				return HttpResponse.json(item);
+			}
+
+			const queue = interactionsMock.filter(
+				({ status }) =>
+					status === InteractionStatus.Pending ||
+					status === InteractionStatus.NotEvaluated,
+			);
+			const index = queue.indexOf(item);
+			if (index < 0) return HttpResponse.json(item);
+
+			const toKey = (interaction?: (typeof queue)[number]) =>
+				interaction && {
+					type: interaction.type,
+					id: interaction.id,
+				};
+
+			return HttpResponse.json({
+				...item,
+				queue: {
+					position: index + 1,
+					total: queue.length,
+					prev: toKey(queue[index - 1]),
+					next: toKey(queue[index + 1]),
+				},
+			});
 		},
 	),
 	http.post(

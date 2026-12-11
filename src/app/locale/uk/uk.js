@@ -59,6 +59,7 @@ export default {
 			[EvaluationCardTab.ScreenRecording]: 'Запис екрану',
 		},
 		evaluation: 'Оцінка',
+		selectScorecard: 'Оберіть анкету, щоб почати оцінювання',
 		skip: {
 			action: 'Пропустити',
 			title: 'Пропустити взаємодію',
@@ -76,6 +77,34 @@ export default {
 			unknown: 'Невідомо',
 			postprocessing: 'Постобробка',
 			empty: 'Інформації ще немає',
+		},
+		addComment: 'Додати коментар',
+		clearSection: 'Очистити відповідь',
+		writeComment: 'Напишіть коментар',
+		criterionDescription: 'Опис критерію',
+		changeScorecard: {
+			action: 'Змінити',
+			title: 'Змінити анкету',
+			popupDescription:
+				'Змінити анкету? Відповіді в поточній анкеті буде очищено. Цю дію не можна скасувати.',
+		},
+		save: {
+			answerAllRequired: 'Дайте відповідь на всі обовʼязкові критерії',
+			title: 'Оцінка вже існує',
+			popupDescription:
+				'Цю взаємодію вже оцінено. Інший користувач зберіг оцінку, поки ви працювали. Ваші зміни не збережено.',
+		},
+		queue: {
+			position: '{n} з {m}',
+			saveAndNext: 'Зберегти й наступна',
+		},
+		result: {
+			mandatory: "Обов'язкові",
+			optional: 'Опціональні',
+			selectYes: 'Вибір «Так»',
+			criticalViolations: 'Критичні порушення',
+			editedBy: 'Змінено',
+			less: 'Менше',
 		},
 	},
 	startPage: {

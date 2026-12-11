@@ -60,6 +60,7 @@ export default {
 			[EvaluationCardTab.ScreenRecording]: 'Запись экрана',
 		},
 		evaluation: 'Оценка',
+		selectScorecard: 'Выберите анкету, чтобы начать оценивание',
 		skip: {
 			action: 'Пропустить',
 			title: 'Пропустить взаимодействие',
@@ -77,6 +78,34 @@ export default {
 			unknown: 'Неизвестно',
 			postprocessing: 'Постобработка',
 			empty: 'Информации пока нет',
+		},
+		addComment: 'Добавить комментарий',
+		clearSection: 'Очистить ответ',
+		writeComment: 'Напишите комментарий',
+		criterionDescription: 'Описание критерия',
+		changeScorecard: {
+			action: 'Изменить',
+			title: 'Изменить анкету',
+			popupDescription:
+				'Изменить анкету? Ответы в текущей анкете будут очищены. Это действие нельзя отменить.',
+		},
+		save: {
+			answerAllRequired: 'Ответьте на все обязательные критерии',
+			title: 'Оценка уже существует',
+			popupDescription:
+				'Это взаимодействие уже оценено. Другой пользователь сохранил оценку, пока вы работали. Ваши изменения не сохранены.',
+		},
+		queue: {
+			position: '{n} из {m}',
+			saveAndNext: 'Сохранить и следующая',
+		},
+		result: {
+			mandatory: 'Обязательные',
+			optional: 'Опциональные',
+			selectYes: 'Выбор «Да»',
+			criticalViolations: 'Критические нарушения',
+			editedBy: 'Изменено',
+			less: 'Меньше',
 		},
 	},
 	startPage: {

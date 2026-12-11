@@ -60,6 +60,7 @@ export default {
 			[EvaluationCardTab.ScreenRecording]: 'Înregistrarea ecranului',
 		},
 		evaluation: 'Evaluare',
+		selectScorecard: 'Selectați o fișă de evaluare pentru a începe evaluarea',
 		skip: {
 			action: 'Omite',
 			title: 'Omite interacțiunea',
@@ -77,6 +78,34 @@ export default {
 			unknown: 'Necunoscut',
 			postprocessing: 'Postprocesare',
 			empty: 'Nu există încă informații',
+		},
+		addComment: 'Adăugați un comentariu',
+		clearSection: 'Ștergeți răspunsul',
+		writeComment: 'Scrieți comentariul',
+		criterionDescription: 'Descrierea criteriului',
+		changeScorecard: {
+			action: 'Schimbați',
+			title: 'Schimbați fișa de evaluare',
+			popupDescription:
+				'Doriți să schimbați fișa de evaluare? Răspunsurile din fișa curentă vor fi șterse. Această acțiune nu poate fi anulată.',
+		},
+		save: {
+			answerAllRequired: 'Răspundeți la toate criteriile obligatorii',
+			title: 'Evaluarea există deja',
+			popupDescription:
+				'Această interacțiune a fost deja evaluată. Un alt utilizator a salvat o evaluare pentru această interacțiune în timp ce lucrați la ea. Modificările dvs. nu au fost salvate.',
+		},
+		queue: {
+			position: '{n} din {m}',
+			saveAndNext: 'Salvează și următoarea',
+		},
+		result: {
+			mandatory: 'Obligatoriu',
+			optional: 'Opțional',
+			selectYes: 'Selectați «Da»',
+			criticalViolations: 'Încălcări critice',
+			editedBy: 'Editat de',
+			less: 'Mai puțin',
 		},
 	},
 	startPage: {

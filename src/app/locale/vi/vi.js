@@ -61,6 +61,7 @@ export default {
 			[EvaluationCardTab.ScreenRecording]: 'Ghi hình màn hình',
 		},
 		evaluation: 'Đánh giá',
+		selectScorecard: 'Chọn phiếu chấm điểm để bắt đầu đánh giá',
 		skip: {
 			action: 'Bỏ qua',
 			title: 'Bỏ qua tương tác',
@@ -78,6 +79,34 @@ export default {
 			unknown: 'Không xác định',
 			postprocessing: 'Xử lý sau',
 			empty: 'Chưa có thông tin',
+		},
+		addComment: 'Thêm bình luận',
+		clearSection: 'Xóa câu trả lời',
+		writeComment: 'Viết bình luận của bạn',
+		criterionDescription: 'Mô tả tiêu chí',
+		changeScorecard: {
+			action: 'Thay đổi',
+			title: 'Thay đổi phiếu chấm điểm',
+			popupDescription:
+				'Bạn có muốn thay đổi phiếu chấm điểm không? Các câu trả lời của phiếu hiện tại sẽ bị xóa. Không thể hoàn tác thao tác này.',
+		},
+		save: {
+			answerAllRequired: 'Trả lời tất cả các tiêu chí bắt buộc',
+			title: 'Đánh giá đã tồn tại',
+			popupDescription:
+				'Tương tác này đã được đánh giá. Một người dùng khác đã lưu đánh giá cho tương tác này trong khi bạn đang thực hiện. Các thay đổi của bạn chưa được lưu.',
+		},
+		queue: {
+			position: '{n} trên {m}',
+			saveAndNext: 'Lưu và tiếp theo',
+		},
+		result: {
+			mandatory: 'Bắt buộc',
+			optional: 'Tùy chọn',
+			selectYes: 'Chọn "Có"',
+			criticalViolations: 'Vi phạm nghiêm trọng',
+			editedBy: 'Chỉnh sửa bởi',
+			less: 'Thu gọn',
 		},
 	},
 	startPage: {

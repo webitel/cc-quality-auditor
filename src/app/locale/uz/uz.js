@@ -61,6 +61,7 @@ export default {
 			[EvaluationCardTab.ScreenRecording]: 'Ekran yozuvi',
 		},
 		evaluation: 'Baholash',
+		selectScorecard: 'Baholashni boshlash uchun baholash varaqasini tanlang',
 		skip: {
 			action: "O'tkazib yuborish",
 			title: "O'zaro aloqani o'tkazib yuborish",
@@ -78,6 +79,34 @@ export default {
 			unknown: "Noma'lum",
 			postprocessing: 'Keyingi ishlov',
 			empty: "Hozircha ma'lumot yo'q",
+		},
+		addComment: "Izoh qo'shish",
+		clearSection: 'Javobni tozalash',
+		writeComment: 'Izohingizni yozing',
+		criterionDescription: 'Mezon tavsifi',
+		changeScorecard: {
+			action: "O'zgartirish",
+			title: "Baholash varaqasini o'zgartirish",
+			popupDescription:
+				"Baholash varaqasini o'zgartirmoqchimisiz? Joriy varaqadagi javoblar tozalanadi. Bu amalni bekor qilib bo'lmaydi.",
+		},
+		save: {
+			answerAllRequired: 'Barcha majburiy mezonlarga javob bering',
+			title: 'Baholash allaqachon mavjud',
+			popupDescription:
+				"Bu o'zaro aloqa allaqachon baholangan. Siz ishlayotganingizda boshqa foydalanuvchi baholashni saqladi. O'zgarishlaringiz saqlanmadi.",
+		},
+		queue: {
+			position: '{m} tadan {n}',
+			saveAndNext: 'Saqlash va keyingisi',
+		},
+		result: {
+			mandatory: 'Majburiy',
+			optional: 'Ixtiyoriy',
+			selectYes: '"Ha" ni tanlang',
+			criticalViolations: 'Muhim buzilishlar',
+			editedBy: 'Tahrirlagan',
+			less: 'Kamroq',
 		},
 	},
 	startPage: {

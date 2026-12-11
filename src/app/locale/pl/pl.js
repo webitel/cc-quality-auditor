@@ -61,6 +61,7 @@ export default {
 			[EvaluationCardTab.ScreenRecording]: 'Nagranie ekranu',
 		},
 		evaluation: 'Ocena',
+		selectScorecard: 'Wybierz arkusz ocen, aby rozpocząć ocenę',
 		skip: {
 			action: 'Pomiń',
 			title: 'Pomiń interakcję',
@@ -78,6 +79,34 @@ export default {
 			unknown: 'Nieznany',
 			postprocessing: 'Po zakończeniu',
 			empty: 'Brak informacji',
+		},
+		addComment: 'Dodaj komentarz',
+		clearSection: 'Wyczyść odpowiedź',
+		writeComment: 'Napisz komentarz',
+		criterionDescription: 'Opis kryterium',
+		changeScorecard: {
+			action: 'Zmień',
+			title: 'Zmień arkusz ocen',
+			popupDescription:
+				'Czy chcesz zmienić arkusz ocen? Odpowiedzi w bieżącym arkuszu zostaną wyczyszczone. Tej operacji nie można cofnąć.',
+		},
+		save: {
+			answerAllRequired: 'Odpowiedz na wszystkie wymagane kryteria',
+			title: 'Ocena już istnieje',
+			popupDescription:
+				'Ta interakcja została już oceniona. Inny użytkownik zapisał ocenę tej interakcji, gdy nad nią pracowałeś. Twoje zmiany nie zostały zapisane.',
+		},
+		queue: {
+			position: '{n} z {m}',
+			saveAndNext: 'Zapisz i następna',
+		},
+		result: {
+			mandatory: 'Obowiązkowe',
+			optional: 'Opcjonalne',
+			selectYes: 'Wybierz „Tak”',
+			criticalViolations: 'Krytyczne naruszenia',
+			editedBy: 'Edytowane przez',
+			less: 'Mniej',
 		},
 	},
 	startPage: {

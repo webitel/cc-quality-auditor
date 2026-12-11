@@ -60,6 +60,7 @@ export default {
 			[EvaluationCardTab.ScreenRecording]: 'Screen recording',
 		},
 		evaluation: 'Evaluation',
+		selectScorecard: 'Select a scorecard to start the evaluation',
 		skip: {
 			action: 'Skip',
 			title: 'Skip interaction',
@@ -77,6 +78,34 @@ export default {
 			unknown: 'Unknown',
 			postprocessing: 'Postprocessing',
 			empty: 'There is no information yet',
+		},
+		addComment: 'Add a comment',
+		clearSection: 'Clear section',
+		writeComment: 'Write your comment',
+		criterionDescription: 'Criterion description',
+		changeScorecard: {
+			action: 'Change',
+			title: 'Change scorecard',
+			popupDescription:
+				"Do you want to change the scorecard? Your answers for the current scorecard will be cleared. This can't be undone.",
+		},
+		save: {
+			answerAllRequired: 'Answer all required criteria',
+			title: 'Evaluation already exists',
+			popupDescription:
+				"This interaction has already been evaluated. Another user saved an evaluation for this interaction while you were working on it. Your changes weren't saved.",
+		},
+		queue: {
+			position: '{n} of {m}',
+			saveAndNext: 'Save and next',
+		},
+		result: {
+			mandatory: 'Mandatory',
+			optional: 'Optional',
+			selectYes: 'Select "Yes"',
+			criticalViolations: 'Critical violations',
+			editedBy: 'Edited by',
+			less: 'Less',
 		},
 	},
 	startPage: {

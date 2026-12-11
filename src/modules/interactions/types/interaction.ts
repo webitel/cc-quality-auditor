@@ -45,7 +45,9 @@ export type InteractionResponseItem = {
 		assignee?: EngineLookup;
 		plan?: EngineLookup;
 		dueAt?: string;
-		scorecard?: EngineLookup;
+		scorecard?: EngineLookup & {
+			allowChange?: boolean;
+		};
 		score?: number;
 		ratedAt?: string;
 		skipReason?: string;
@@ -57,6 +59,7 @@ export type InteractionResponseItem = {
 		firstResponseSec?: number;
 		messageCount?: number;
 	};
+	queue?: InteractionQueue;
 };
 
 export type InteractionsListItem = {
@@ -90,6 +93,13 @@ export type InteractionsListItem = {
 };
 
 export type InteractionKey = Pick<InteractionsListItem, 'type' | 'id'>;
+
+export type InteractionQueue = {
+	position: number;
+	total: number;
+	prev?: InteractionKey;
+	next?: InteractionKey;
+};
 
 export type ExportInteractionsParams = GetInteractionsParams &
 	ExportOptions & {
