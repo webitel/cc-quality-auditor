@@ -103,7 +103,8 @@ const skipEvaluation = async ({
 	reason: string;
 }) => {
 	try {
-		const response = await instance.post(`${EvaluationsUrl}/${id}/skip`, {
+		const response = await instance.post(`${EvaluationsUrl}/skip`, {
+			id,
 			reason,
 		});
 		return response.data;
