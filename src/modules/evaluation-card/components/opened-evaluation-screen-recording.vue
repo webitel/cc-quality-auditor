@@ -44,7 +44,6 @@
       :data-list="dataList"
       :is-loading="isLoading"
       :has-delete-access="hasDeleteAccess"
-      copy-link
       @delete="
         askDeleteConfirmation({
           deleted: [$event],
