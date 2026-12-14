@@ -13,6 +13,7 @@
     </template>
     <template #panel-toggle>
       <wt-icon-btn
+        v-if="hasReadAccess"
         :icon="`panel-${collapsed ? 'collapse' : 'expand'}`"
         @click="emit('toggle')"
       />
@@ -21,10 +22,12 @@
 </template>
 
 <script setup lang="ts">
+import { WtObject } from '@webitel/ui-sdk/enums';
 import { SpecialGlobalAction } from '@webitel/ui-sdk/modules/Userinfo';
 import { computed, shallowRef } from 'vue';
 import { useI18n } from 'vue-i18n';
 
+import { useUserAccessControl } from '../../../app/composables/useUserAccessControl';
 import type { InteractionResponseItem } from '../../interactions/types/interaction';
 import { useUserinfoStore } from '../../userinfo/userInfoStore';
 import { EvaluationCardTab } from '../enums/EvaluationCardTab.enum';
@@ -46,6 +49,7 @@ const emit = defineEmits<{
 const { t } = useI18n();
 
 const userinfoStore = useUserinfoStore();
+const { hasReadAccess } = useUserAccessControl(WtObject.AuditRating);
 
 const hasScreenRecordingAccess = computed(() =>
 	userinfoStore.hasSpecialGlobalActionAccess(
