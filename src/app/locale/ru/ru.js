@@ -78,6 +78,8 @@ export default {
 			unknown: 'Неизвестно',
 			postprocessing: 'Постобработка',
 			empty: 'Информации пока нет',
+			csatComment: 'Комментарий CSAT',
+			answeredAt: 'Дата ответа',
 		},
 		addComment: 'Добавить комментарий',
 		clearSection: 'Очистить ответ',
