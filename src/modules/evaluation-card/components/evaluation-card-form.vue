@@ -23,7 +23,7 @@
 </template>
 
 <script setup lang="ts">
-import { AuditFormsAPI } from '@webitel/api-services/api';
+import { ScorecardsAPI } from '@webitel/api-services/api';
 import { storeToRefs } from 'pinia';
 import { computed, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -43,30 +43,29 @@ const { interaction, scorecard, hasAnswers } = storeToRefs(evaluationCardStore);
 const { darkMode } = storeToRefs(useAppearanceStore());
 
 const isScorecardLocked = computed(
-	() => interaction.value?.evaluation?.scorecard?.allowChange === false,
+	() => interaction.value?.evaluation?.allowChangeScorecard === false,
 );
 
 const loadScorecards = (
-	params: Parameters<typeof AuditFormsAPI.getLookup>[0],
+	params: Parameters<typeof ScorecardsAPI.getLookup>[0],
 ) =>
-	AuditFormsAPI.getLookup({
+	ScorecardsAPI.getLookup({
 		...params,
 		fields: [
 			'id',
 			'name',
-			'questions',
-			'criteria_groups',
+			'items',
 		],
 		enabled: true,
-		active: true,
-		teamId: [
-			interaction.value?.team?.id,
+		types: [
+			interaction.value?.type,
 		],
+		userId: interaction.value?.agent?.id,
 	});
 
 const selectInitialScorecard = async () => {
 	if (interaction.value?.evaluation?.scorecard) {
-		scorecard.value = await AuditFormsAPI.get({
+		scorecard.value = await ScorecardsAPI.get({
 			itemId: interaction.value.evaluation.scorecard.id,
 		});
 	} else {

@@ -12,6 +12,7 @@ import type {
 } from '@webitel/api-services/gen/models';
 import type { ExportOptions } from '@webitel/ui-sdk/src/modules/CSVExport/composables/useExportFile';
 
+import type { EvaluationCardAnswer } from '../../evaluation-card/types/evaluationCardAnswer';
 import type { InteractionType } from '../enums/InteractionType.enum';
 
 export type InteractionsRange = {
@@ -45,9 +46,8 @@ export type InteractionResponseItem = {
 		assignee?: EngineLookup;
 		plan?: EngineLookup;
 		dueAt?: string;
-		scorecard?: EngineLookup & {
-			allowChange?: boolean;
-		};
+		scorecard?: EngineLookup;
+		allowChangeScorecard?: boolean;
 		score?: number;
 		ratedAt?: string;
 		skipReason?: string;
@@ -105,6 +105,13 @@ export type ExportInteractionsParams = GetInteractionsParams &
 	ExportOptions & {
 		interactions?: InteractionKey[];
 	};
+
+export type SaveEvaluationParams = {
+	interaction: InteractionKey;
+	scorecardId: string;
+	answers: Record<string, EvaluationCardAnswer>;
+	comment: string;
+};
 
 export type GetInteractionsParams = {
 	page?: number;

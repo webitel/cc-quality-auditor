@@ -1,41 +1,29 @@
 <template>
   <div class="evaluation-card-criteria">
     <template
-      v-for="item of items"
-      :key="item.id"
+      v-for="{ criterion, group } of items"
+      :key="criterion?.id ?? group?.id"
     >
       <evaluation-card-criteria-group
-        v-if="isGroupItem(item)"
-        :group="item"
+        v-if="group"
+        :group="group"
       />
       <evaluation-card-criterion
         v-else
-        :question="item"
+        :criterion="criterion"
       />
     </template>
   </div>
 </template>
 
 <script setup lang="ts">
-import type {
-	AuditFormGroupModel,
-	AuditFormQuestionModel,
-} from '@webitel/ui-sdk/src/modules/AuditForm/scripts/criteriaTree';
-import {
-	isGroupItem,
-	toTree,
-} from '@webitel/ui-sdk/src/modules/AuditForm/scripts/criteriaTree';
-import { computed } from 'vue';
-
+import type { EvaluationCardScorecardItem } from '../types/evaluationCardScorecard';
 import EvaluationCardCriteriaGroup from './evaluation-card-criteria-group.vue';
 import EvaluationCardCriterion from './evaluation-card-criterion.vue';
 
-const { questions, groups } = defineProps<{
-	questions: AuditFormQuestionModel[];
-	groups: AuditFormGroupModel[];
+const { items } = defineProps<{
+	items: EvaluationCardScorecardItem[];
 }>();
-
-const items = computed(() => toTree(groups, questions));
 </script>
 
 <style scoped>

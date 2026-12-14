@@ -1,4 +1,3 @@
-import type { EngineQuestionAnswer } from '@webitel/api-services/gen/models';
 import { defineStore } from 'pinia';
 import { computed, ref } from 'vue';
 
@@ -7,6 +6,7 @@ import type {
 	InteractionKey,
 	InteractionResponseItem,
 } from '../../interactions/types/interaction';
+import type { EvaluationCardAnswer } from '../types/evaluationCardAnswer';
 import type { EvaluationCardScorecard } from '../types/evaluationCardScorecard';
 
 export const useEvaluationCardStore = defineStore(
@@ -16,15 +16,13 @@ export const useEvaluationCardStore = defineStore(
 		const queueParams = ref<string>();
 		const isLoading = ref(false);
 		const scorecard = ref<EvaluationCardScorecard | null>(null);
-		const answers = ref<EngineQuestionAnswer[]>([]);
+		const answers = ref<Record<string, EvaluationCardAnswer>>({});
 		const comment = ref('');
 
-		const hasAnswers = computed(() =>
-			answers.value.some((answer) => answer?.score != null),
-		);
+		const hasAnswers = computed(() => Object.keys(answers.value).length > 0);
 
 		const clearAnswers = () => {
-			answers.value = [];
+			answers.value = {};
 			comment.value = '';
 		};
 
