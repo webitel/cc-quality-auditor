@@ -1,5 +1,9 @@
 import { getDefaultGetParams } from '@webitel/api-services/api/defaults';
-import { applyTransform, merge } from '@webitel/api-services/api/transformers';
+import {
+	applyTransform,
+	camelToSnake,
+	merge,
+} from '@webitel/api-services/api/transformers';
 import { RelativeDatetimeValue } from '@webitel/api-services/enums';
 import type { DatetimeRangeValue } from '@webitel/api-services/scripts';
 import { normalizeDatetimeRange } from '@webitel/api-services/scripts';
@@ -11,6 +15,7 @@ import type {
 	ExportInteractionsParams,
 	GetInteractionsParams,
 	InteractionsRange,
+	SaveEvaluationParams,
 } from '../types/interaction';
 
 const normalizeInteractionDate = (value?: string | InteractionsRange) => {
@@ -125,3 +130,17 @@ export const getExportBody = ({
 	separator,
 	interactions,
 });
+
+export const getEvaluationBody = (evaluation: SaveEvaluationParams) =>
+	applyTransform(
+		{
+			...evaluation,
+			answers: Object.keys(evaluation.answers).map((criterionId) => ({
+				criterionId,
+				...evaluation.answers[criterionId],
+			})),
+		},
+		[
+			camelToSnake(),
+		],
+	);

@@ -13,6 +13,7 @@ import {
 	paginateItems,
 	sortItems,
 } from '../../../../mocks/utils';
+import { scorecardsMock } from '../../../evaluation-card/api/mock/scorecardsMock';
 import { EvaluationsUrl, InteractionsUrl } from '../InteractionsAPIRepository';
 import {
 	DeletedRecordingFileId,
@@ -217,6 +218,7 @@ export const interactionsHandlers = [
 			);
 			if (!item) return passthrough();
 
+			const scorecard = scorecardsMock.find(({ id }) => id === scorecard_id);
 			const evaluation = {
 				...item.evaluation,
 				id: item.evaluation?.id ?? `${5500 + interactionsMock.indexOf(item)}`,
@@ -226,8 +228,7 @@ export const interactionsHandlers = [
 				},
 				scorecard: {
 					id: scorecard_id,
-					name: `Scorecard ${scorecard_id}`,
-					allow_change: item.evaluation?.scorecard?.allow_change,
+					name: scorecard?.name,
 				},
 				score: 80,
 				rated_at: String(Date.now()),
@@ -254,7 +255,9 @@ export const interactionsHandlers = [
 
 			item.status = InteractionStatus.Completed;
 			item.evaluation = evaluation;
-			return HttpResponse.json(evaluation);
+			return HttpResponse.json({
+				evaluation,
+			});
 		},
 	),
 	http.post(

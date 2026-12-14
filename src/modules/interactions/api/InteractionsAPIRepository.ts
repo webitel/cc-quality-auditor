@@ -8,15 +8,19 @@ import {
 	notify,
 	snakeToCamel,
 } from '@webitel/api-services/api/transformers';
-import type { EngineQuestionAnswer } from '@webitel/api-services/gen/models';
 
-import { getExportBody, getSearchBody } from '../scripts/getRequestBody';
+import {
+	getEvaluationBody,
+	getExportBody,
+	getSearchBody,
+} from '../scripts/getRequestBody';
 import { toInteractionsListItem } from '../scripts/toInteractionsListItem';
 import type {
 	ExportInteractionsParams,
 	GetInteractionsParams,
 	InteractionKey,
 	InteractionResponseItem,
+	SaveEvaluationParams,
 } from '../types/interaction';
 
 export const InteractionsUrl = '/v1/audit/interactions';
@@ -115,24 +119,12 @@ const skipEvaluation = async ({
 	}
 };
 
-const saveEvaluation = async ({
-	interaction,
-	scorecardId,
-	answers,
-	comment,
-}: {
-	interaction: InteractionKey;
-	scorecardId: string;
-	answers: EngineQuestionAnswer[];
-	comment: string;
-}) => {
+const saveEvaluation = async (evaluation: SaveEvaluationParams) => {
 	try {
-		const response = await instance.post(EvaluationsUrl, {
-			interaction,
-			scorecard_id: scorecardId,
-			answers,
-			comment,
-		});
+		const response = await instance.post(
+			EvaluationsUrl,
+			getEvaluationBody(evaluation),
+		);
 		return response.data;
 	} catch (err) {
 		throw applyTransform(err, [
