@@ -60,7 +60,6 @@
       :data-list="dataList"
       :is-loading="isLoading"
       :has-delete-access="hasDeleteAccess"
-      copy-link
       @delete="
         askDeleteConfirmation({
           deleted: [$event],
@@ -130,12 +129,13 @@ const tabValues = computed(() => ({
 		text: t(`evaluationCard.tabs.${EvaluationCardTab.Information}`),
 		value: EvaluationCardTab.Information,
 	},
-	...(hasScreenRecordingAccess.value && {
-		[EvaluationCardTab.ScreenRecording]: {
-			text: t(`evaluationCard.tabs.${EvaluationCardTab.ScreenRecording}`),
-			value: EvaluationCardTab.ScreenRecording,
-		},
-	}),
+	...(hasScreenRecordingAccess.value &&
+		!!interaction?.call && {
+			[EvaluationCardTab.ScreenRecording]: {
+				text: t(`evaluationCard.tabs.${EvaluationCardTab.ScreenRecording}`),
+				value: EvaluationCardTab.ScreenRecording,
+			},
+		}),
 }));
 
 const currentTab = ref<EvaluationCardTabItem>(
