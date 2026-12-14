@@ -1,8 +1,7 @@
 <template>
   <chat-history
-    v-if="thread"
     class="evaluation-card-chat-conversation"
-    :thread="thread"
+    :thread="{ id: threadId }"
     :messages="messages"
     :mode="isAwaiting ? ChatThreadMode.Awaiting : ChatThreadMode.Readonly"
     :has-more="!!nextCursorId"
@@ -12,7 +11,7 @@
 </template>
 
 <script setup lang="ts">
-import type { MessageModel, ThreadModel } from '@webitel/ui-chats/v2';
+import type { MessageModel } from '@webitel/ui-chats/v2';
 import { ChatHistory, ChatThreadMode } from '@webitel/ui-chats/v2';
 import { computed, ref } from 'vue';
 
@@ -28,8 +27,6 @@ defineOptions({
 const props = defineProps<{
 	threadId: string;
 }>();
-
-const thread = ref<ThreadModel | null>(null);
 const messages = ref<MessageModel[]>([]);
 const nextCursorId = ref<string>();
 
@@ -56,12 +53,7 @@ const loadMessages = async () => {
 	nextCursorId.value = nextCursor?.id;
 };
 
-const loadThread = async () => {
-	thread.value = await ChatThreadsAPIRepository.getThread(props.threadId);
-	await loadMessages();
-};
-
-loadThread();
+loadMessages();
 </script>
 
 <style scoped>

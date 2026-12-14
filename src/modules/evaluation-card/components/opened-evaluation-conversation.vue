@@ -18,7 +18,7 @@
     />
     <evaluation-card-chat-conversation
       v-if="isChat"
-      :thread-id="interaction.id"
+      :thread-id="interaction.parentId"
     />
   </section>
 </template>
