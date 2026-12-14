@@ -162,7 +162,7 @@ const isCommentRequired = computed(() => {
 			return !!criterion.choice.options?.find(({ id }) => id === optionId)
 				?.commentRequired;
 		case CriterionType.Yes:
-			return !!criterion.yes.commentRequired && yes === true;
+			return yes && (criterion.yes.commentRequired || criterion.yes.critical);
 	}
 });
 
