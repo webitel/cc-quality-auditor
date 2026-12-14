@@ -136,9 +136,10 @@ const saveEvaluation = async (evaluation: SaveEvaluationParams) => {
 const getEvaluation = async (id: string) => {
 	try {
 		const response = await instance.get(`${EvaluationsUrl}/${id}`);
-		return applyTransform(response.data, [
+		const { evaluation } = applyTransform(response.data, [
 			snakeToCamel(),
 		]);
+		return evaluation;
 	} catch (err) {
 		throw applyTransform(err, [
 			notify,

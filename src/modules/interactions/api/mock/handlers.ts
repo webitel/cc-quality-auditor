@@ -301,20 +301,21 @@ export const interactionsHandlers = [
 				scorecardsMock[0];
 
 			return HttpResponse.json({
-				id: evaluation.id,
-				form: {
-					id: scorecard.id,
-					name: scorecard.name,
+				evaluation: {
+					id: evaluation.id,
+					scorecard: {
+						id: scorecard.id,
+						name: scorecard.name,
+					},
+					items: scorecard.items,
+					...evaluationsMock[scorecard.id],
+					...savedEvaluations[evaluation.id],
+					score_required: evaluation.score,
+					score_optional: 60,
+					rated_user: item.agent,
+					created_by: evaluation.assignee,
+					created_at: evaluation.rated_at,
 				},
-				questions: scorecard.questions,
-				criteria_groups: scorecard.criteria_groups,
-				...evaluationsMock[scorecard.id],
-				...savedEvaluations[evaluation.id],
-				score_required: evaluation.score,
-				score_optional: 60,
-				rated_user: item.agent,
-				created_by: evaluation.assignee,
-				created_at: evaluation.rated_at,
 			});
 		},
 	),
