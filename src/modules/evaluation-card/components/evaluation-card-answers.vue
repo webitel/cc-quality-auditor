@@ -9,12 +9,12 @@
     <div class="evaluation-card-answers__actions">
       <div v-tooltip="!isValid && t('evaluationCard.save.answerAllRequired')">
         <wt-button-select
-          v-if="interaction.queue?.next"
+          v-if="queue?.hasNext"
           :disabled="!isValid || !hasCreateAccess"
           :loading="isLoading"
           :options="[{ text: t('evaluationCard.queue.saveAndNext') }]"
           @click="save()"
-          @click:option="save(interaction.queue.next)"
+          @click:option="save(true)"
         >
           {{ t('reusable.save') }}
         </wt-button-select>
@@ -49,7 +49,6 @@ import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { useUserAccessControl } from '../../../app/composables/useUserAccessControl';
-import type { InteractionKey } from '../../interactions/types/interaction';
 import { useEvaluationQueueNavigation } from '../composables/useEvaluationQueueNavigation';
 import { requiresComment } from '../scripts/requiresComment';
 import { useEvaluationCardStore } from '../stores/evaluationCardStore';
@@ -59,7 +58,7 @@ import EvaluationCardEvaluationExistsPopup from './evaluation-card-evaluation-ex
 const { t } = useI18n();
 
 const evaluationCardStore = useEvaluationCardStore();
-const { interaction, scorecard, answers, comment, hasAnswers } =
+const { queue, scorecard, answers, comment, hasAnswers } =
 	storeToRefs(evaluationCardStore);
 const { hasCreateAccess } = useUserAccessControl(WtObject.AuditRating);
 const { openQueueInteraction } = useEvaluationQueueNavigation();
@@ -77,11 +76,11 @@ const isValid = computed(() =>
 const isLoading = ref(false);
 const isExistsPopupOpened = ref(false);
 
-const save = async (next?: InteractionKey) => {
+const save = async (next = false) => {
 	try {
 		isLoading.value = true;
 		await evaluationCardStore.saveEvaluation();
-		if (next) openQueueInteraction(next);
+		if (next) openQueueInteraction(queue.value.position);
 	} catch (err) {
 		isExistsPopupOpened.value = err.status === 409;
 	} finally {
