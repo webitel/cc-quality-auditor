@@ -37,16 +37,11 @@ const { t } = useI18n();
 const { evaluation } = storeToRefs(useEvaluationCardStore());
 
 const widgets = computed(() => {
-	const {
-		questions,
-		scoreRequired,
-		scoreOptional,
-		selectYesCount,
-		criticalCount,
-	} = evaluation.value;
-	const criticalTotal = questions.filter(
-		({ criticalViolation }) => criticalViolation,
-	).length;
+	const { items, scoreRequired, scoreOptional, selectYesCount, criticalCount } =
+		evaluation.value;
+	const criticalTotal = items
+		.flatMap(({ criterion, group }) => group?.criteria ?? criterion)
+		.filter(({ yes }) => yes?.critical).length;
 
 	return [
 		{

@@ -2,25 +2,25 @@
   <div class="evaluation-card-evaluation-answer">
     <div class="evaluation-card-evaluation-answer__header">
       <wt-icon
-        v-if="question.criticalViolation"
+        v-if="criterion.yes?.critical"
         icon="violation--filled"
       />
       <p
-        :class="{ 'evaluation-card-evaluation-answer__name--required': question.required }"
+        :class="{ 'evaluation-card-evaluation-answer__name--required': criterion.required }"
         class="evaluation-card-evaluation-answer__name typo-body-1-bold"
       >
-        {{ question.question }}
+        {{ criterion.text }}
       </p>
       <wt-icon-btn
-        v-if="question.description"
+        v-if="criterion.description"
         icon="rounded-info"
         @click="isDescriptionOpened = true"
       />
     </div>
     <div class="evaluation-card-evaluation-answer__value typo-body-1">
-      <span>{{ answerText }}</span>
+      <span>{{ value.text }}</span>
       <wt-chip
-        v-if="hasScore"
+        v-if="value.chip"
         color="secondary"
       >
         <span class="evaluation-card-evaluation-answer__score">
@@ -30,12 +30,12 @@
             size="sm"
           />
           <wt-icon
-            v-if="isYes"
+            v-if="value.chip.yes"
             icon="chat-message-status-sent"
             :color="IconColor.SUCCESS"
             size="sm"
           />
-          <span v-else>{{ answer.score }}</span>
+          <span v-else>{{ value.chip.score }}</span>
         </span>
       </wt-chip>
     </div>
@@ -68,52 +68,76 @@
     </div>
     <evaluation-card-criterion-description-popup
       v-if="isDescriptionOpened"
-      :description="question.description"
+      :description="criterion.description"
       @close="isDescriptionOpened = false"
     />
   </div>
 </template>
 
 <script setup lang="ts">
-import { EngineAuditQuestionType } from '@webitel/api-services/gen/models';
 import { FormatDateMode, IconColor } from '@webitel/ui-sdk/enums';
-import type { AuditFormQuestionModel } from '@webitel/ui-sdk/src/modules/AuditForm/scripts/criteriaTree';
 import { formatDate } from '@webitel/ui-sdk/utils';
-import { storeToRefs } from 'pinia';
 import { computed, onMounted, ref, useTemplateRef } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-import { useEvaluationCardStore } from '../stores/evaluationCardStore';
+import { CriterionType } from '../enums/CriterionType.enum';
+import type { EvaluationCardCriterion } from '../types/evaluationCardCriterion';
+import type { EvaluationCardEvaluationAnswer } from '../types/evaluationCardEvaluation';
 import EvaluationCardCriterionDescriptionPopup from './evaluation-card-criterion-description-popup.vue';
 
-const { question } = defineProps<{
-	question: AuditFormQuestionModel;
-}>();
+const props = withDefaults(
+	defineProps<{
+		criterion: EvaluationCardCriterion;
+		answer?: EvaluationCardEvaluationAnswer;
+	}>(),
+	{
+		answer: () => ({}),
+	},
+);
 
 const { t } = useI18n();
-
-const { evaluation } = storeToRefs(useEvaluationCardStore());
-const { questions, answers } = evaluation.value;
-const answer = answers[questions.indexOf(question)] ?? {};
 
 const isDescriptionOpened = ref(false);
 const isCollapsed = ref(true);
 const isLong = ref(false);
 const commentRef = useTemplateRef<HTMLElement>('comment');
 
-const isNotApplicable = String(answer.score) === 'na';
-const isYes = question.type === EngineAuditQuestionType.QuestionYes;
-
-const hasScore =
-	!isNotApplicable && (isYes ? answer.score === 1 : answer.score != null);
-
-const answerText = computed(() => {
-	if (isNotApplicable) return t('webitelUI.auditForm.allowNa.label');
-	if (isYes) return t(answer.score ? 'vocabulary.yes' : 'vocabulary.no');
-	if (question.type === EngineAuditQuestionType.QuestionOption) {
-		return question.options?.find(({ score }) => score === answer.score)?.name;
+const value = computed(() => {
+	const { score, optionId, yes, na } = props.answer;
+	if (na)
+		return {
+			text: t('webitelUI.auditForm.allowNa.label'),
+		};
+	const criterionType = Object.values(CriterionType).find(
+		(type) => props.criterion[type],
+	);
+	switch (criterionType) {
+		case CriterionType.Score:
+			return {
+				text: score,
+				chip: score != null && {
+					score,
+				},
+			};
+		case CriterionType.Choice: {
+			const option = props.criterion.choice.options?.find(
+				({ id }) => id === optionId,
+			);
+			return {
+				text: option?.name,
+				chip: option && {
+					score: option.score,
+				},
+			};
+		}
+		case CriterionType.Yes:
+			return {
+				text: t(yes ? 'vocabulary.yes' : 'vocabulary.no'),
+				chip: yes && {
+					yes,
+				},
+			};
 	}
-	return answer.score;
 });
 
 onMounted(() => {

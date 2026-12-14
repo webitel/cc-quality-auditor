@@ -45,7 +45,7 @@ const rows = computed(() => [
 	},
 	{
 		title: t('scorecards.scorecards', 1),
-		value: evaluation.value.form?.name,
+		value: evaluation.value.scorecard?.name,
 	},
 ]);
 </script>
