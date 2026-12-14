@@ -1,9 +1,6 @@
 <template>
   <div class="evaluation-card-answers">
-    <evaluation-card-criteria
-      :questions="scorecard.questions"
-      :groups="scorecard.criteriaGroups"
-    />
+    <evaluation-card-criteria :items="scorecard.items" />
     <wt-textarea
       v-model:model-value="comment"
       :label="t('reusable.comment')"
@@ -12,12 +9,12 @@
     <div class="evaluation-card-answers__actions">
       <div v-tooltip="!isValid && t('evaluationCard.save.answerAllRequired')">
         <wt-button-select
-          v-if="interaction.queue?.next"
+          v-if="queue?.hasNext"
           :disabled="!isValid || !hasCreateAccess"
           :loading="isLoading"
           :options="[{ text: t('evaluationCard.queue.saveAndNext') }]"
           @click="save()"
-          @click:option="save(interaction.queue.next)"
+          @click:option="save(true)"
         >
           {{ t('reusable.save') }}
         </wt-button-select>
@@ -46,14 +43,12 @@
 </template>
 
 <script setup lang="ts">
-import { EngineAuditQuestionType } from '@webitel/api-services/gen/models';
 import { WtObject } from '@webitel/ui-sdk/enums';
 import { storeToRefs } from 'pinia';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { useUserAccessControl } from '../../../app/composables/useUserAccessControl';
-import type { InteractionKey } from '../../interactions/types/interaction';
 import { useEvaluationQueueNavigation } from '../composables/useEvaluationQueueNavigation';
 import { requiresComment } from '../scripts/requiresComment';
 import { useEvaluationCardStore } from '../stores/evaluationCardStore';
@@ -63,31 +58,29 @@ import EvaluationCardEvaluationExistsPopup from './evaluation-card-evaluation-ex
 const { t } = useI18n();
 
 const evaluationCardStore = useEvaluationCardStore();
-const { interaction, scorecard, answers, comment, hasAnswers } =
+const { queue, scorecard, answers, comment, hasAnswers } =
 	storeToRefs(evaluationCardStore);
 const { hasCreateAccess } = useUserAccessControl(WtObject.AuditRating);
 const { openQueueInteraction } = useEvaluationQueueNavigation();
 
 const isValid = computed(() =>
-	scorecard.value.questions.every((question, index) => {
-		const { score, comment } = answers.value[index] ?? {};
-		const isAnswerMissing =
-			question.required &&
-			question.type !== EngineAuditQuestionType.QuestionYes &&
-			score == null;
-		const isCommentMissing = requiresComment(question, score) && !comment;
-		return !isAnswerMissing && !isCommentMissing;
-	}),
+	scorecard.value.items
+		.flatMap(({ criterion, group }) => group?.criteria ?? criterion)
+		.every((criterion) => {
+			const answer = answers.value[criterion.id];
+			if (!answer) return !criterion.required || !!criterion.yes;
+			return !requiresComment(criterion, answer) || !!answer.comment;
+		}),
 );
 
 const isLoading = ref(false);
 const isExistsPopupOpened = ref(false);
 
-const save = async (next?: InteractionKey) => {
+const save = async (next = false) => {
 	try {
 		isLoading.value = true;
 		await evaluationCardStore.saveEvaluation();
-		if (next) openQueueInteraction(next);
+		if (next) openQueueInteraction(queue.value.position);
 	} catch (err) {
 		isExistsPopupOpened.value = err.status === 409;
 	} finally {

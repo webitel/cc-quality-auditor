@@ -1,23 +1,23 @@
-import type { EngineQuestionAnswer } from '@webitel/api-services/gen/models';
-import { EngineAuditQuestionType } from '@webitel/api-services/gen/models';
-
+import { CriterionType } from '../enums/CriterionType.enum';
+import type { EvaluationCardAnswer } from '../types/evaluationCardAnswer';
 import type { EvaluationCardCriterion } from '../types/evaluationCardCriterion';
 
 export const requiresComment = (
-	question: EvaluationCardCriterion,
-	score: EngineQuestionAnswer['score'],
+	criterion: EvaluationCardCriterion,
+	answer?: EvaluationCardAnswer,
 ) => {
-	switch (question.type) {
-		case EngineAuditQuestionType.QuestionScore:
+	const { score, optionId, yes } = answer ?? {};
+	switch (Object.values(CriterionType).find((type) => criterion[type])) {
+		case CriterionType.Score:
 			return (
-				question.requireComment &&
+				criterion.score.commentThreshold != null &&
 				score != null &&
-				score <= question.commentThreshold
+				score <= criterion.score.commentThreshold
 			);
-		case EngineAuditQuestionType.QuestionOption:
-			return !!question.options.find((option) => option.score === score)
-				?.requireComment;
-		default:
-			return question.requireComment && score === 1;
+		case CriterionType.Choice:
+			return !!criterion.choice.options?.find(({ id }) => id === optionId)
+				?.commentRequired;
+		case CriterionType.Yes:
+			return yes && (criterion.yes.commentRequired || criterion.yes.critical);
 	}
 };

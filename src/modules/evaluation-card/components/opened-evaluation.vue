@@ -73,7 +73,7 @@ const section = route.meta.UiSection as string;
 const { close } = useClose(section);
 
 const evaluationCardStore = useEvaluationCardStore();
-const { interaction, isLoading } = storeToRefs(evaluationCardStore);
+const { interaction, isLoading, queue } = storeToRefs(evaluationCardStore);
 const { userId } = storeToRefs(useUserinfoStore());
 const { hasReadAccess, hasCreateAccess } = useUserAccessControl(
 	WtObject.AuditRating,
@@ -85,8 +85,7 @@ const isSkipPopupOpened = ref(false);
 
 const handleSkipped = () => {
 	isSkipPopupOpened.value = false;
-	const next = interaction.value.queue?.next;
-	return next ? openQueueInteraction(next) : close();
+	return queue.value ? openQueueInteraction(queue.value.position) : close();
 };
 
 const isSkipAvailable = computed(
@@ -118,18 +117,24 @@ const path = computed(() => [
 	},
 ]);
 
-const loadRouteInteraction = () =>
-	evaluationCardStore.loadInteraction(
-		{
-			type: InteractionType[route.params.type as string],
-			id: route.params.id,
-		},
-		route.query.queue,
-	);
+const loadRouteInteraction = () => {
+	evaluationCardStore.loadInteraction({
+		type: InteractionType[route.params.type as string],
+		id: route.params.id as string,
+	});
+	evaluationCardStore.loadQueue(Number(route.query.queue));
+};
 
-watch(() => route.params.id, loadRouteInteraction, {
-	immediate: true,
-});
+watch(
+	() => [
+		route.params.id,
+		route.query.queue,
+	],
+	loadRouteInteraction,
+	{
+		immediate: true,
+	},
+);
 </script>
 
 <style scoped>

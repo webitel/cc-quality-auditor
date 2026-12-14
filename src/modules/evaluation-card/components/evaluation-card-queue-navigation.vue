@@ -1,17 +1,17 @@
 <template>
   <div class="evaluation-card-queue-navigation">
     <wt-icon-btn
-      :disabled="!interaction.queue.prev"
+      :disabled="queue.position === 1"
       icon="arrow-left"
-      @click="openQueueInteraction(interaction.queue.prev)"
+      @click="openQueueInteraction(queue.position - 1)"
     />
     <span class="typo-body-2">
       {{ position }}
     </span>
     <wt-icon-btn
-      :disabled="!interaction.queue.next"
+      :disabled="!queue.hasNext"
       icon="arrow-right"
-      @click="openQueueInteraction(interaction.queue.next)"
+      @click="openQueueInteraction(queue.position + 1)"
     />
   </div>
 </template>
@@ -26,13 +26,12 @@ import { useEvaluationCardStore } from '../stores/evaluationCardStore';
 
 const { t } = useI18n();
 
-const { interaction } = storeToRefs(useEvaluationCardStore());
+const { queue } = storeToRefs(useEvaluationCardStore());
 const { openQueueInteraction } = useEvaluationQueueNavigation();
 
 const position = computed(() =>
 	t('evaluationCard.queue.position', {
-		n: interaction.value.queue.position,
-		m: interaction.value.queue.total,
+		n: queue.value.position,
 	}),
 );
 </script>
