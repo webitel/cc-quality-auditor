@@ -61,6 +61,7 @@ export default {
 			[EvaluationCardTab.ScreenRecording]: 'Ekran yozuvi',
 		},
 		evaluation: 'Baholash',
+		selectScorecard: 'Baholashni boshlash uchun baholash varaqasini tanlang',
 		skip: {
 			action: "O'tkazib yuborish",
 			title: "O'zaro aloqani o'tkazib yuborish",

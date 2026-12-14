@@ -1,6 +1,6 @@
 <template>
   <section class="evaluation-card-scorecard">
-    <h2 class="evaluation-card-scorecard__title typo-subtitle-1">
+    <h2 class="evaluation-card-scorecard__title typo-body-1-bold">
       {{ t('evaluationCard.evaluation') }}
     </h2>
     <template v-if="interaction">
@@ -9,6 +9,7 @@
         :interaction="interaction"
         @assign="isAssignPopupOpened = true"
       />
+      <evaluation-card-form v-else-if="!isCompleted" />
       <interactions-assign-popup
         v-if="isAssignPopupOpened"
         :interactions="[interaction]"
@@ -28,6 +29,7 @@ import { useI18n } from 'vue-i18n';
 import InteractionsAssignPopup from '../../interactions/components/interactions-assign-popup.vue';
 import { useUserinfoStore } from '../../userinfo/userInfoStore';
 import { useEvaluationCardStore } from '../stores/evaluationCardStore';
+import EvaluationCardForm from './evaluation-card-form.vue';
 import OpenedEvaluationUnavailable from './opened-evaluation-unavailable.vue';
 
 const { t } = useI18n();
@@ -48,6 +50,10 @@ const isUnavailable = computed(() => {
 	);
 });
 
+const isCompleted = computed(
+	() => interaction.value?.status === InteractionStatus.Completed,
+);
+
 const handleAssigned = () => {
 	isAssignPopupOpened.value = false;
 	if (interaction.value) {
@@ -60,5 +66,6 @@ const handleAssigned = () => {
 .evaluation-card-scorecard {
   display: flex;
   flex-direction: column;
+  gap: var(--spacing-sm);
 }
 </style>

@@ -53,6 +53,7 @@ export type InteractionResponseItem = {
 		plan?: EngineLookup;
 		dueAt?: string;
 		scorecard?: EngineLookup;
+		allowChangeScorecard?: boolean;
 		score?: number;
 		ratedAt?: string;
 		skipReason?: string;

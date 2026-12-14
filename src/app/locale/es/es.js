@@ -60,6 +60,8 @@ export default {
 			[EvaluationCardTab.ScreenRecording]: 'Grabación de pantalla',
 		},
 		evaluation: 'Evaluación',
+		selectScorecard:
+			'Seleccione una hoja de puntuación para iniciar la evaluación',
 		skip: {
 			action: 'Omitir',
 			title: 'Omitir interacción',

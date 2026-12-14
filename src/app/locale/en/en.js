@@ -60,6 +60,7 @@ export default {
 			[EvaluationCardTab.ScreenRecording]: 'Screen recording',
 		},
 		evaluation: 'Evaluation',
+		selectScorecard: 'Select a scorecard to start the evaluation',
 		skip: {
 			action: 'Skip',
 			title: 'Skip interaction',

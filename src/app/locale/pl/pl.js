@@ -61,6 +61,7 @@ export default {
 			[EvaluationCardTab.ScreenRecording]: 'Nagranie ekranu',
 		},
 		evaluation: 'Ocena',
+		selectScorecard: 'Wybierz arkusz ocen, aby rozpocząć ocenę',
 		skip: {
 			action: 'Pomiń',
 			title: 'Pomiń interakcję',

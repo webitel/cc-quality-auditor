@@ -61,6 +61,7 @@ export default {
 			[EvaluationCardTab.ScreenRecording]: 'Ghi hình màn hình',
 		},
 		evaluation: 'Đánh giá',
+		selectScorecard: 'Chọn phiếu chấm điểm để bắt đầu đánh giá',
 		skip: {
 			action: 'Bỏ qua',
 			title: 'Bỏ qua tương tác',

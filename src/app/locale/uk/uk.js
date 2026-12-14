@@ -59,6 +59,7 @@ export default {
 			[EvaluationCardTab.ScreenRecording]: 'Запис екрану',
 		},
 		evaluation: 'Оцінка',
+		selectScorecard: 'Оберіть анкету, щоб почати оцінювання',
 		skip: {
 			action: 'Пропустити',
 			title: 'Пропустити взаємодію',
