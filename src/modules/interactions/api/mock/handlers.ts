@@ -388,13 +388,14 @@ export const interactionsHandlers = [
 		},
 	),
 	http.post(
-		`${import.meta.env.VITE_API_URL}${EvaluationsUrl}/:id/skip`,
-		async ({ params, request }) => {
-			const { reason } = (await request.json()) as {
+		`${import.meta.env.VITE_API_URL}${EvaluationsUrl}/skip`,
+		async ({ request }) => {
+			const { id, reason } = (await request.json()) as {
+				id: string;
 				reason: string;
 			};
 			const item = interactionsMock.find(
-				({ evaluation }) => evaluation?.id === params.id,
+				({ evaluation }) => evaluation?.id === id,
 			);
 
 			if (!item?.evaluation || item.status !== InteractionStatus.Pending) {
@@ -417,7 +418,9 @@ export const interactionsHandlers = [
 				skipped_at: String(Date.now()),
 			};
 
-			return HttpResponse.json(item.evaluation);
+			return HttpResponse.json({
+				evaluation: item.evaluation,
+			});
 		},
 	),
 	http.post(

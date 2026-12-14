@@ -26,6 +26,13 @@ export type InteractionCall = EngineHistoryCall & {
 	})[];
 };
 
+export type InteractionChatVariables = Record<
+	string,
+	{
+		value: string;
+	}
+>;
+
 export type InteractionResponseItem = {
 	type: InteractionType;
 	id: string;
@@ -58,6 +65,12 @@ export type InteractionResponseItem = {
 	chat?: {
 		firstResponseSec?: number;
 		messageCount?: number;
+		variables?: InteractionChatVariables;
+		forms?: InteractionCall['forms'];
+	};
+	csat?: {
+		comment?: string;
+		answeredAt?: string;
 	};
 };
 
