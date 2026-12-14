@@ -16,6 +16,7 @@ import type {
 	GetInteractionsParams,
 	InteractionsRange,
 	SaveEvaluationParams,
+	UpdateEvaluationParams,
 } from '../types/interaction';
 
 const normalizeInteractionDate = (value?: string | InteractionsRange) => {
@@ -131,7 +132,9 @@ export const getExportBody = ({
 	interactions,
 });
 
-export const getEvaluationBody = (evaluation: SaveEvaluationParams) =>
+export const getEvaluationBody = (
+	evaluation: SaveEvaluationParams | UpdateEvaluationParams,
+) =>
 	applyTransform(
 		{
 			...evaluation,

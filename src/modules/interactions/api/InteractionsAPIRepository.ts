@@ -21,6 +21,7 @@ import type {
 	InteractionKey,
 	InteractionResponseItem,
 	SaveEvaluationParams,
+	UpdateEvaluationParams,
 } from '../types/interaction';
 
 export const InteractionsUrl = '/v1/audit/interactions';
@@ -147,21 +148,16 @@ const getEvaluation = async (id: string) => {
 	}
 };
 
-const updateEvaluation = async ({
-	id,
-	answers,
-	comment,
-}: {
-	id: string;
-	answers: EngineQuestionAnswer[];
-	comment: string;
-}) => {
+const updateEvaluation = async (id: string, params: UpdateEvaluationParams) => {
 	try {
-		const response = await instance.put(`${EvaluationsUrl}/${id}`, {
-			answers,
-			comment,
-		});
-		return response.data;
+		const response = await instance.put(
+			`${EvaluationsUrl}/${id}`,
+			getEvaluationBody(params),
+		);
+		const { evaluation } = applyTransform(response.data, [
+			snakeToCamel(),
+		]);
+		return evaluation;
 	} catch (err) {
 		throw applyTransform(err, [
 			notify,

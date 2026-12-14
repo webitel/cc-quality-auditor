@@ -213,6 +213,55 @@ const savedEvaluations: Record<
 	}
 > = {};
 
+type EvaluationAnswerMock = {
+	criterion_id: string;
+	score?: number;
+	option_id?: string;
+	yes?: boolean;
+	na?: boolean;
+	comment?: string;
+};
+
+const getEvaluationScorecard = ({ evaluation }) =>
+	scorecardsMock.find(({ id }) => id === evaluation.scorecard?.id) ??
+	scorecardsMock[0];
+
+const getEvaluationResponse = (item) => {
+	const { evaluation } = item;
+	const scorecard = getEvaluationScorecard(item);
+	return {
+		evaluation: {
+			id: evaluation.id,
+			scorecard: {
+				id: scorecard.id,
+				name: scorecard.name,
+			},
+			items: scorecard.items,
+			...evaluationsMock[scorecard.id],
+			...savedEvaluations[evaluation.id],
+			score_required: evaluation.score,
+			score_optional: 60,
+			rated_user: item.agent,
+			created_by: evaluation.assignee,
+			created_at: evaluation.rated_at,
+		},
+	};
+};
+
+const isSameAnswer = (
+	answer: EvaluationAnswerMock,
+	previous?: EvaluationAnswerMock,
+) =>
+	(
+		[
+			'score',
+			'option_id',
+			'yes',
+			'na',
+		] as const
+	).every((key) => (answer[key] ?? null) === (previous?.[key] ?? null)) &&
+	(answer.comment || null) === (previous?.comment || null);
+
 export const interactionsHandlers = [
 	http.post(
 		`${import.meta.env.VITE_API_URL}${EvaluationsUrl}`,
@@ -295,28 +344,7 @@ export const interactionsHandlers = [
 				);
 			}
 
-			const { evaluation } = item;
-			const scorecard =
-				scorecardsMock.find(({ id }) => id === evaluation.scorecard?.id) ??
-				scorecardsMock[0];
-
-			return HttpResponse.json({
-				evaluation: {
-					id: evaluation.id,
-					scorecard: {
-						id: scorecard.id,
-						name: scorecard.name,
-					},
-					items: scorecard.items,
-					...evaluationsMock[scorecard.id],
-					...savedEvaluations[evaluation.id],
-					score_required: evaluation.score,
-					score_optional: 60,
-					rated_user: item.agent,
-					created_by: evaluation.assignee,
-					created_at: evaluation.rated_at,
-				},
-			});
+			return HttpResponse.json(getEvaluationResponse(item));
 		},
 	),
 	http.put(
@@ -330,43 +358,32 @@ export const interactionsHandlers = [
 			if (!item) return passthrough();
 
 			const { answers, comment } = (await request.json()) as {
-				answers: {
-					score?: unknown;
-					comment?: string;
-				}[];
+				answers: EvaluationAnswerMock[];
 				comment: string;
 			};
-			const scorecard =
-				scorecardsMock.find(({ id }) => id === item.evaluation.scorecard?.id) ??
-				scorecardsMock[0];
 			const previousAnswers = (savedEvaluations[id]?.answers ??
-				evaluationsMock[scorecard.id]?.answers ??
-				[]) as {
-				score?: unknown;
-				comment?: string;
-			}[];
+				evaluationsMock[getEvaluationScorecard(item).id]?.answers ??
+				[]) as EvaluationAnswerMock[];
 
 			savedEvaluations[id] = {
-				answers: answers.map((answer, index) => {
-					const previous = previousAnswers[index];
-					const isChanged =
-						answer?.score !== previous?.score ||
-						(answer?.comment ?? '') !== (previous?.comment ?? '');
-					return isChanged
-						? {
-								score: answer?.score,
-								comment: answer?.comment,
+				answers: answers.map((answer) => {
+					const previous = previousAnswers.find(
+						({ criterion_id }) => criterion_id === answer.criterion_id,
+					);
+					return isSameAnswer(answer, previous)
+						? previous
+						: {
+								...answer,
 								updated_by: {
 									id: '0',
 									name: 'Evaluator 1',
 								},
 								updated_at: String(Date.now()),
-							}
-						: previous;
+							};
 				}),
 				comment,
 			};
-			return HttpResponse.json(item.evaluation);
+			return HttpResponse.json(getEvaluationResponse(item));
 		},
 	),
 	http.post(

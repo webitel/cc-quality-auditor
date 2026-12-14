@@ -110,6 +110,11 @@ export type SaveEvaluationParams = {
 	comment: string;
 };
 
+export type UpdateEvaluationParams = Pick<
+	SaveEvaluationParams,
+	'answers' | 'comment'
+>;
+
 export type GetInteractionsParams = {
 	page?: number;
 	size?: number;
