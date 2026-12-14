@@ -50,12 +50,20 @@
 </template>
 
 <script setup lang="ts">
-import { ComponentSize, IconAction } from '@webitel/ui-sdk/enums';
+import {
+	ComponentSize,
+	FormatDateMode,
+	IconAction,
+} from '@webitel/ui-sdk/enums';
 import { useTableEmpty } from '@webitel/ui-sdk/src/modules/TableComponentModule/composables/useTableEmpty';
+import { formatDate } from '@webitel/ui-sdk/utils';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-import type { InteractionResponseItem } from '../../interactions/types/interaction';
+import type {
+	InteractionChatVariables,
+	InteractionResponseItem,
+} from '../../interactions/types/interaction';
 import type {
 	EvaluationCardInformationFieldRow,
 	EvaluationCardInformationRow,
@@ -72,11 +80,6 @@ const emit = defineEmits<{
 }>();
 
 const { t } = useI18n();
-
-const CsatVariableKeys = [
-	'csat_comment',
-	'answered_at',
-];
 
 const searchQuery = ref('');
 
@@ -105,20 +108,44 @@ const toInformationRows = (
 		value,
 	}));
 
-const callVariableRows = computed(() =>
-	toInformationRows(interaction?.call?.variables).filter(isFieldRowMatched),
-);
+const toChatInformationRows = (
+	variables: InteractionChatVariables = {},
+): EvaluationCardInformationFieldRow[] =>
+	Object.entries(variables).map(([key, { value }]) => ({
+		key,
+		value,
+	}));
 
 const variableRows = computed(() =>
-	callVariableRows.value.filter(({ key }) => !CsatVariableKeys.includes(key)),
+	(interaction?.chat
+		? toChatInformationRows(interaction.chat.variables)
+		: toInformationRows(interaction?.call?.variables)
+	).filter(isFieldRowMatched),
 );
 
-const csatRows = computed(() =>
-	callVariableRows.value.filter(({ key }) => CsatVariableKeys.includes(key)),
+const csatRows = computed(() => {
+	const csat = interaction?.csat;
+	if (!csat) return [];
+	return [
+		{
+			key: t('evaluationCard.information.csatComment'),
+			value: csat.comment ?? '',
+		},
+		{
+			key: t('evaluationCard.information.answeredAt'),
+			value: csat.answeredAt
+				? formatDate(Number(csat.answeredAt), FormatDateMode.DATETIME)
+				: '',
+		},
+	].filter(isFieldRowMatched);
+});
+
+const forms = computed(
+	() => interaction?.call?.forms ?? interaction?.chat?.forms ?? [],
 );
 
 const postprocessingRows = computed<EvaluationCardInformationRow[]>(() =>
-	(interaction?.call?.forms ?? []).flatMap(({ agent, form_fields }) => {
+	forms.value.flatMap(({ agent, form_fields }) => {
 		const fieldRows = toInformationRows(form_fields);
 		const matchedRows =
 			agent?.name && isMatched(agent.name)
