@@ -1,9 +1,6 @@
 <template>
   <div class="evaluation-card-answers">
-    <evaluation-card-criteria
-      :questions="scorecard.questions"
-      :groups="scorecard.criteriaGroups"
-    />
+    <evaluation-card-criteria :items="scorecard.items" />
     <wt-textarea
       v-model:model-value="comment"
       :label="t('reusable.comment')"
@@ -35,7 +32,6 @@
 </template>
 
 <script setup lang="ts">
-import { EngineAuditQuestionType } from '@webitel/api-services/gen/models';
 import { storeToRefs } from 'pinia';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -52,15 +48,13 @@ const { scorecard, answers, comment, hasAnswers } =
 	storeToRefs(evaluationCardStore);
 
 const isValid = computed(() =>
-	scorecard.value.questions.every((question, index) => {
-		const { score, comment } = answers.value[index] ?? {};
-		const isAnswerMissing =
-			question.required &&
-			question.type !== EngineAuditQuestionType.QuestionYes &&
-			score == null;
-		const isCommentMissing = requiresComment(question, score) && !comment;
-		return !isAnswerMissing && !isCommentMissing;
-	}),
+	scorecard.value.items
+		.flatMap(({ criterion, group }) => group?.criteria ?? criterion)
+		.every((criterion) => {
+			const answer = answers.value[criterion.id];
+			if (!answer) return !criterion.required || !!criterion.yes;
+			return !requiresComment(criterion, answer) || !!answer.comment;
+		}),
 );
 
 const isLoading = ref(false);
