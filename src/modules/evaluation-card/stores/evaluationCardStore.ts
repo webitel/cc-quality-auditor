@@ -13,7 +13,6 @@ export const useEvaluationCardStore = defineStore(
 	'audit/evaluation-card',
 	() => {
 		const interaction = ref<InteractionResponseItem | null>(null);
-		const queueParams = ref<string>();
 		const isLoading = ref(false);
 		const scorecard = ref<EvaluationCardScorecard | null>(null);
 		const answers = ref<Record<string, EvaluationCardAnswer>>({});
@@ -27,15 +26,11 @@ export const useEvaluationCardStore = defineStore(
 		};
 
 		const refreshInteraction = async (key: InteractionKey) => {
-			interaction.value = await InteractionsAPIRepository.getInteraction(
-				key,
-				queueParams.value,
-			);
+			interaction.value = await InteractionsAPIRepository.getInteraction(key);
 		};
 
-		const loadInteraction = async (key: InteractionKey, params?: string) => {
+		const loadInteraction = async (key: InteractionKey) => {
 			isLoading.value = true;
-			queueParams.value = params;
 			scorecard.value = null;
 			clearAnswers();
 			try {

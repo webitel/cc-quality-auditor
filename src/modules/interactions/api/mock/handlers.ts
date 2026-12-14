@@ -587,7 +587,7 @@ export const interactionsHandlers = [
 	),
 	http.get(
 		`${import.meta.env.VITE_API_URL}${InteractionsUrl}/:type/:id`,
-		({ params, request }) => {
+		({ params }) => {
 			const item = interactionsMock.find(
 				({ type, id }) => type === params.type && id === params.id,
 			);
@@ -602,33 +602,7 @@ export const interactionsHandlers = [
 					},
 				);
 			}
-			if (!new URL(request.url).searchParams.has('queue')) {
-				return HttpResponse.json(item);
-			}
-
-			const queue = interactionsMock.filter(
-				({ status }) =>
-					status === InteractionStatus.Pending ||
-					status === InteractionStatus.NotEvaluated,
-			);
-			const index = queue.indexOf(item);
-			if (index < 0) return HttpResponse.json(item);
-
-			const toKey = (interaction?: (typeof queue)[number]) =>
-				interaction && {
-					type: interaction.type,
-					id: interaction.id,
-				};
-
-			return HttpResponse.json({
-				...item,
-				queue: {
-					position: index + 1,
-					total: queue.length,
-					prev: toKey(queue[index - 1]),
-					next: toKey(queue[index + 1]),
-				},
-			});
+			return HttpResponse.json(item);
 		},
 	),
 	http.post(

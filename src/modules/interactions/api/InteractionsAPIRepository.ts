@@ -49,13 +49,9 @@ const getList = async (params: GetInteractionsParams) => {
 	}
 };
 
-const getInteraction = async ({ type, id }: InteractionKey, queue?: string) => {
+const getInteraction = async ({ type, id }: InteractionKey) => {
 	try {
-		const response = await instance.get(`${InteractionsUrl}/${type}/${id}`, {
-			params: {
-				queue,
-			},
-		});
+		const response = await instance.get(`${InteractionsUrl}/${type}/${id}`);
 		return applyTransform(response.data, [
 			snakeToCamel([
 				'variables',

@@ -119,13 +119,10 @@ const path = computed(() => [
 ]);
 
 const loadRouteInteraction = () =>
-	evaluationCardStore.loadInteraction(
-		{
-			type: InteractionType[route.params.type as string],
-			id: route.params.id,
-		},
-		route.query.queue,
-	);
+	evaluationCardStore.loadInteraction({
+		type: InteractionType[route.params.type as string],
+		id: route.params.id as string,
+	});
 
 watch(() => route.params.id, loadRouteInteraction, {
 	immediate: true,
