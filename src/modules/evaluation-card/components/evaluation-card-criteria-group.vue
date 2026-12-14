@@ -5,14 +5,14 @@
     </template>
     <template #actions>
       <wt-chip :color="ChipColor.SECONDARY">
-        {{ answeredCount }}/{{ group.questions.length }}
+        {{ answeredCount }}/{{ group.criteria.length }}
       </wt-chip>
     </template>
     <div class="evaluation-card-criteria-group__criteria">
       <evaluation-card-criterion
-        v-for="question of group.questions"
-        :key="question.id"
-        :question="question"
+        v-for="criterion of group.criteria"
+        :key="criterion.id"
+        :criterion="criterion"
       />
     </div>
   </wt-expansion-panel>
@@ -20,26 +20,22 @@
 
 <script setup lang="ts">
 import { ChipColor } from '@webitel/ui-sdk/enums';
-import type { AuditFormGroupItem } from '@webitel/ui-sdk/src/modules/AuditForm/scripts/criteriaTree';
 import { storeToRefs } from 'pinia';
 import { computed } from 'vue';
 
 import { useEvaluationCardStore } from '../stores/evaluationCardStore';
+import type { EvaluationCardScorecardItem } from '../types/evaluationCardScorecard';
 import EvaluationCardCriterion from './evaluation-card-criterion.vue';
 
 const { group } = defineProps<{
-	group: AuditFormGroupItem;
+	group: EvaluationCardScorecardItem['group'];
 }>();
 
-const { scorecard, answers } = storeToRefs(useEvaluationCardStore());
+const evaluationCardStore = useEvaluationCardStore();
+const { answers } = storeToRefs(evaluationCardStore);
 
 const answeredCount = computed(
-	() =>
-		group.questions.filter(
-			(question) =>
-				answers.value[scorecard.value.questions.indexOf(question)]?.score !=
-				null,
-		).length,
+	() => group.criteria.filter(({ id }) => answers.value[id]).length,
 );
 </script>
 

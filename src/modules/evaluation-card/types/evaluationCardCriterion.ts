@@ -1,13 +1,6 @@
-import type { EngineQuestionOption } from '@webitel/api-services/gen/models';
-import type { AuditFormQuestionModel } from '@webitel/ui-sdk/src/modules/AuditForm/scripts/criteriaTree';
+import type { WebitelAuditV1Criterion } from '@webitel/api-services/gen/models';
 
-export type EvaluationCardCriterion = Omit<
-	AuditFormQuestionModel,
-	'options'
-> & {
-	requireComment?: boolean;
-	commentThreshold?: number;
-	options?: (EngineQuestionOption & {
-		requireComment?: boolean;
-	})[];
+export type EvaluationCardCriterion = WebitelAuditV1Criterion & {
+	required?: boolean;
+	weight?: number;
 };
