@@ -1,21 +1,29 @@
 import { useRoute, useRouter } from 'vue-router';
 
 import { InteractionChannel } from '../../interactions/enums/InteractionChannel.enum';
-import type { InteractionKey } from '../../interactions/types/interaction';
+import { useEvaluationCardStore } from '../stores/evaluationCardStore';
 
 export const useEvaluationQueueNavigation = () => {
 	const route = useRoute();
 	const router = useRouter();
+	const evaluationCardStore = useEvaluationCardStore();
 
-	const openQueueInteraction = ({ type, id }: InteractionKey) =>
-		router.push({
+	const openQueueInteraction = async (position: number) => {
+		const {
+			items: [{ type, id }],
+		} = await evaluationCardStore.getQueuePage(position);
+		return router.push({
 			name: route.name,
 			params: {
 				type: InteractionChannel[type],
 				id,
 			},
-			query: route.query,
+			query: {
+				...route.query,
+				queue: position,
+			},
 		});
+	};
 
 	return {
 		openQueueInteraction,
