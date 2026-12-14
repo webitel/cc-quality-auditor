@@ -78,6 +78,8 @@ export default {
 			unknown: 'Không xác định',
 			postprocessing: 'Xử lý sau',
 			empty: 'Chưa có thông tin',
+			csatComment: 'Bình luận CSAT',
+			answeredAt: 'Ngày trả lời',
 		},
 	},
 	startPage: {

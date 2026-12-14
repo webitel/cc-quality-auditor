@@ -77,6 +77,8 @@ export default {
 			unknown: 'Белгісіз',
 			postprocessing: 'Өңдеуден кейін',
 			empty: 'Әзірге ақпарат жоқ',
+			csatComment: 'CSAT пікірі',
+			answeredAt: 'Жауап берілген күн',
 		},
 	},
 	startPage: {
