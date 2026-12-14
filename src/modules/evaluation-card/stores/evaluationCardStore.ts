@@ -38,6 +38,7 @@ export const useEvaluationCardStore = defineStore(
 
 		const loadInteraction = async (key: InteractionKey) => {
 			isLoading.value = true;
+			evaluation.value = null;
 			scorecard.value = null;
 			isEditing.value = false;
 			clearAnswers();
