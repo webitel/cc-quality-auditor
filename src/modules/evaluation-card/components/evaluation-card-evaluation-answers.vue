@@ -1,37 +1,35 @@
 <template>
   <div class="evaluation-card-evaluation-answers">
     <template
-      v-for="item of items"
-      :key="item.id"
+      v-for="{ criterion, group } of evaluation.items"
+      :key="criterion?.id ?? group?.id"
     >
       <wt-expansion-panel
-        v-if="isGroupItem(item)"
+        v-if="group"
         is-card
       >
         <template #title>
-          {{ item.name }}
+          {{ group.name }}
         </template>
         <div class="evaluation-card-evaluation-answers__group">
           <evaluation-card-evaluation-answer
-            v-for="question of item.questions"
-            :key="question.id"
-            :question="question"
+            v-for="groupCriterion of group.criteria"
+            :key="groupCriterion.id"
+            :criterion="groupCriterion"
+            :answer="answers[groupCriterion.id]"
           />
         </div>
       </wt-expansion-panel>
       <evaluation-card-evaluation-answer
         v-else
-        :question="item"
+        :criterion="criterion"
+        :answer="answers[criterion.id]"
       />
     </template>
   </div>
 </template>
 
 <script setup lang="ts">
-import {
-	isGroupItem,
-	toTree,
-} from '@webitel/ui-sdk/src/modules/AuditForm/scripts/criteriaTree';
 import { storeToRefs } from 'pinia';
 import { computed } from 'vue';
 
@@ -40,8 +38,13 @@ import EvaluationCardEvaluationAnswer from './evaluation-card-evaluation-answer.
 
 const { evaluation } = storeToRefs(useEvaluationCardStore());
 
-const items = computed(() =>
-	toTree(evaluation.value.criteriaGroups ?? [], evaluation.value.questions),
+const answers = computed(() =>
+	Object.fromEntries(
+		evaluation.value.answers.map((answer) => [
+			answer.criterionId,
+			answer,
+		]),
+	),
 );
 </script>
 

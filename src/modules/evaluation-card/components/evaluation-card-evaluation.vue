@@ -42,6 +42,7 @@ import { WtObject } from '@webitel/ui-sdk/enums';
 import DeleteConfirmationPopup from '@webitel/ui-sdk/src/modules/DeleteConfirmationPopup/components/delete-confirmation-popup.vue';
 import { useDeleteConfirmationPopup } from '@webitel/ui-sdk/src/modules/DeleteConfirmationPopup/composables/useDeleteConfirmationPopup';
 import { storeToRefs } from 'pinia';
+import { onMounted } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
 
@@ -69,7 +70,9 @@ const {
 	closeDelete,
 } = useDeleteConfirmationPopup();
 
-evaluationCardStore.loadEvaluation();
+onMounted(() => {
+	if (!evaluation.value) evaluationCardStore.loadEvaluation();
+});
 
 const deleteEvaluation = async () => {
 	await evaluationCardStore.deleteEvaluation();

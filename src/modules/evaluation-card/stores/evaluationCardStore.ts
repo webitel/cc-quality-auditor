@@ -1,12 +1,15 @@
-import type { EngineQuestionAnswer } from '@webitel/api-services/gen/models';
+import { InteractionStatus } from '@webitel/api-services/enums';
 import { defineStore } from 'pinia';
 import { computed, ref } from 'vue';
 
 import InteractionsAPIRepository from '../../interactions/api/InteractionsAPIRepository';
 import type {
 	InteractionKey,
+	InteractionQueue,
 	InteractionResponseItem,
 } from '../../interactions/types/interaction';
+import { useUserinfoStore } from '../../userinfo/userInfoStore';
+import type { EvaluationCardAnswer } from '../types/evaluationCardAnswer';
 import type { EvaluationCardEvaluation } from '../types/evaluationCardEvaluation';
 import type { EvaluationCardScorecard } from '../types/evaluationCardScorecard';
 
@@ -14,40 +17,28 @@ export const useEvaluationCardStore = defineStore(
 	'audit/evaluation-card',
 	() => {
 		const interaction = ref<InteractionResponseItem | null>(null);
-		const queueParams = ref<string>();
 		const evaluation = ref<EvaluationCardEvaluation | null>(null);
 		const isLoading = ref(false);
 		const scorecard = ref<EvaluationCardScorecard | null>(null);
-		const answers = ref<EngineQuestionAnswer[]>([]);
+		const answers = ref<Record<string, EvaluationCardAnswer>>({});
 		const comment = ref('');
+		const queue = ref<InteractionQueue | null>(null);
 		const isEditing = ref(false);
 
-		const hasAnswers = computed(() =>
-			answers.value.some((answer) => answer?.score != null),
-		);
+		const hasAnswers = computed(() => Object.keys(answers.value).length > 0);
 
 		const clearAnswers = () => {
-			answers.value = [];
+			answers.value = {};
 			comment.value = '';
 		};
 
 		const refreshInteraction = async (key: InteractionKey) => {
-			interaction.value = await InteractionsAPIRepository.getInteraction(
-				key,
-				queueParams.value,
-			);
+			interaction.value = await InteractionsAPIRepository.getInteraction(key);
 		};
 
-		const loadEvaluation = async () => {
-			evaluation.value = null;
-			evaluation.value = await InteractionsAPIRepository.getEvaluation(
-				interaction.value.evaluation.id,
-			);
-		};
-
-		const loadInteraction = async (key: InteractionKey, params?: string) => {
+		const loadInteraction = async (key: InteractionKey) => {
 			isLoading.value = true;
-			queueParams.value = params;
+			evaluation.value = null;
 			scorecard.value = null;
 			isEditing.value = false;
 			clearAnswers();
@@ -58,13 +49,24 @@ export const useEvaluationCardStore = defineStore(
 			}
 		};
 
+		const loadEvaluation = async () => {
+			evaluation.value = null;
+			evaluation.value = await InteractionsAPIRepository.getEvaluation(
+				interaction.value.evaluation.id,
+			);
+		};
+
 		const startEditingEvaluation = () => {
-			const { questions, criteriaGroups } = evaluation.value;
 			scorecard.value = {
-				questions,
-				criteriaGroups,
+				...evaluation.value.scorecard,
+				items: evaluation.value.items,
 			};
-			answers.value = evaluation.value.answers;
+			answers.value = Object.fromEntries(
+				evaluation.value.answers.map(({ criterionId, ...answer }) => [
+					criterionId,
+					answer,
+				]),
+			);
 			comment.value = evaluation.value.comment;
 			isEditing.value = true;
 		};
@@ -76,7 +78,7 @@ export const useEvaluationCardStore = defineStore(
 		};
 
 		const updateEvaluation = async () => {
-			await InteractionsAPIRepository.updateEvaluation({
+			evaluation.value = await InteractionsAPIRepository.updateEvaluation({
 				id: evaluation.value.id,
 				answers: answers.value,
 				comment: comment.value,
@@ -100,6 +102,27 @@ export const useEvaluationCardStore = defineStore(
 			await refreshInteraction(interaction.value);
 		};
 
+		const getQueuePage = (page: number) =>
+			InteractionsAPIRepository.getList({
+				interactionStatus: [
+					InteractionStatus.Pending,
+				],
+				user: [
+					useUserinfoStore().userId,
+				],
+				page,
+				size: 1,
+			});
+
+		const loadQueue = async (position?: number) => {
+			queue.value = position
+				? {
+						position,
+						hasNext: (await getQueuePage(position)).next,
+					}
+				: null;
+		};
+
 		const deleteEvaluation = () =>
 			InteractionsAPIRepository.deleteEvaluations({
 				ids: [
@@ -111,6 +134,9 @@ export const useEvaluationCardStore = defineStore(
 			interaction,
 			evaluation,
 			isLoading,
+			queue,
+			getQueuePage,
+			loadQueue,
 			scorecard,
 			answers,
 			comment,

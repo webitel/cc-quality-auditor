@@ -241,6 +241,8 @@ const getEvaluation = (
 	const isInPlan = index % 4 !== 0;
 	const isCompleted = status === InteractionStatus.Completed;
 	const isSkipped = status === InteractionStatus.Skipped;
+	const hasScorecard =
+		isCompleted || (isInPlan && status === InteractionStatus.Pending);
 	return {
 		id: `${5500 + index}`,
 		assignee: getLookup('Evaluator', index % 2),
@@ -248,14 +250,14 @@ const getEvaluation = (
 		due_at: isInPlan
 			? String(now + (index % 3 === 1 ? -1 : 1) * 24 * hour)
 			: undefined,
-		scorecard:
-			isCompleted || (isInPlan && status === InteractionStatus.Pending)
-				? {
-						id: `${9001 + (index % 2)}`,
-						name: `Scorecard ${(index % 2) + 1}`,
-						allow_change: isInPlan ? index % 3 !== 0 : undefined,
-					}
-				: undefined,
+		scorecard: hasScorecard
+			? {
+					id: `${9001 + (index % 2)}`,
+					name: `Scorecard ${(index % 2) + 1}`,
+				}
+			: undefined,
+		allow_change_scorecard:
+			hasScorecard && isInPlan ? index % 3 !== 0 : undefined,
 		score: isCompleted ? 50 + ((index * 13) % 51) : undefined,
 		rated_at: isCompleted ? String(createdAt + 2 * hour) : undefined,
 		skip_reason: isSkipped ? 'Not relevant' : undefined,

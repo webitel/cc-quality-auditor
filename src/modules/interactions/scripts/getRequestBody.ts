@@ -1,5 +1,10 @@
 import { getDefaultGetParams } from '@webitel/api-services/api/defaults';
-import { applyTransform, merge } from '@webitel/api-services/api/transformers';
+import {
+	applyTransform,
+	camelToSnake,
+	merge,
+	sanitize,
+} from '@webitel/api-services/api/transformers';
 import { RelativeDatetimeValue } from '@webitel/api-services/enums';
 import type { DatetimeRangeValue } from '@webitel/api-services/scripts';
 import { normalizeDatetimeRange } from '@webitel/api-services/scripts';
@@ -8,6 +13,7 @@ import { normalizeToTimestamp } from '@webitel/ui-sdk/scripts';
 import { NotRequestedFields, RequiredFields } from '../configs/searchFields';
 import { InteractionType } from '../enums/InteractionType.enum';
 import type {
+	EvaluationAnswersParams,
 	ExportInteractionsParams,
 	GetInteractionsParams,
 	InteractionsRange,
@@ -125,3 +131,33 @@ export const getExportBody = ({
 	separator,
 	interactions,
 });
+
+const answerFieldsToSend = [
+	'criterionId',
+	'score',
+	'optionId',
+	'yes',
+	'na',
+	'comment',
+];
+
+export const getEvaluationBody = (evaluation: EvaluationAnswersParams) =>
+	applyTransform(
+		{
+			...evaluation,
+			answers: Object.keys(evaluation.answers).map((criterionId) =>
+				applyTransform(
+					{
+						criterionId,
+						...evaluation.answers[criterionId],
+					},
+					[
+						sanitize(answerFieldsToSend),
+					],
+				),
+			),
+		},
+		[
+			camelToSnake(),
+		],
+	);
