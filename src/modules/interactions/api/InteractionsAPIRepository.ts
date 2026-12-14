@@ -8,15 +8,19 @@ import {
 	notify,
 	snakeToCamel,
 } from '@webitel/api-services/api/transformers';
-import type { EngineQuestionAnswer } from '@webitel/api-services/gen/models';
 
-import { getExportBody, getSearchBody } from '../scripts/getRequestBody';
+import {
+	getEvaluationBody,
+	getExportBody,
+	getSearchBody,
+} from '../scripts/getRequestBody';
 import { toInteractionsListItem } from '../scripts/toInteractionsListItem';
 import type {
 	ExportInteractionsParams,
 	GetInteractionsParams,
 	InteractionKey,
 	InteractionResponseItem,
+	SaveEvaluationParams,
 } from '../types/interaction';
 
 export const InteractionsUrl = '/v1/audit/interactions';
@@ -45,13 +49,9 @@ const getList = async (params: GetInteractionsParams) => {
 	}
 };
 
-const getInteraction = async ({ type, id }: InteractionKey, queue?: string) => {
+const getInteraction = async ({ type, id }: InteractionKey) => {
 	try {
-		const response = await instance.get(`${InteractionsUrl}/${type}/${id}`, {
-			params: {
-				queue,
-			},
-		});
+		const response = await instance.get(`${InteractionsUrl}/${type}/${id}`);
 		return applyTransform(response.data, [
 			snakeToCamel([
 				'variables',
@@ -119,12 +119,13 @@ const skipEvaluation = async ({
 	}
 };
 
-const getEvaluation = async (id: string) => {
+const saveEvaluation = async (evaluation: SaveEvaluationParams) => {
 	try {
-		const response = await instance.get(`${EvaluationsUrl}/${id}`);
-		return applyTransform(response.data, [
-			snakeToCamel(),
-		]);
+		const response = await instance.post(
+			EvaluationsUrl,
+			getEvaluationBody(evaluation),
+		);
+		return response.data;
 	} catch (err) {
 		throw applyTransform(err, [
 			notify,
@@ -132,25 +133,13 @@ const getEvaluation = async (id: string) => {
 	}
 };
 
-const saveEvaluation = async ({
-	interaction,
-	scorecardId,
-	answers,
-	comment,
-}: {
-	interaction: InteractionKey;
-	scorecardId: string;
-	answers: EngineQuestionAnswer[];
-	comment: string;
-}) => {
+const getEvaluation = async (id: string) => {
 	try {
-		const response = await instance.post(EvaluationsUrl, {
-			interaction,
-			scorecard_id: scorecardId,
-			answers,
-			comment,
-		});
-		return response.data;
+		const response = await instance.get(`${EvaluationsUrl}/${id}`);
+		const { evaluation } = applyTransform(response.data, [
+			snakeToCamel(),
+		]);
+		return evaluation;
 	} catch (err) {
 		throw applyTransform(err, [
 			notify,

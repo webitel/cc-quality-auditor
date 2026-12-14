@@ -4,7 +4,7 @@
       <h2 class="typo-body-1-bold">
         {{ t('evaluationCard.evaluation') }}
       </h2>
-      <evaluation-card-queue-navigation v-if="interaction?.queue" />
+      <evaluation-card-queue-navigation v-if="queue" />
     </header>
     <template v-if="interaction">
       <opened-evaluation-unavailable
@@ -43,7 +43,7 @@ import OpenedEvaluationUnavailable from './opened-evaluation-unavailable.vue';
 const { t } = useI18n();
 
 const evaluationCardStore = useEvaluationCardStore();
-const { interaction, isEditing } = storeToRefs(evaluationCardStore);
+const { interaction, queue, isEditing } = storeToRefs(evaluationCardStore);
 const { userId } = storeToRefs(useUserinfoStore());
 
 const isAssignPopupOpened = ref(false);

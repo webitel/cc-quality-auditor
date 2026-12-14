@@ -229,6 +229,7 @@ export const interactionsHandlers = [
 			);
 			if (!item) return passthrough();
 
+			const scorecard = scorecardsMock.find(({ id }) => id === scorecard_id);
 			const evaluation = {
 				...item.evaluation,
 				id: item.evaluation?.id ?? `${5500 + interactionsMock.indexOf(item)}`,
@@ -238,8 +239,7 @@ export const interactionsHandlers = [
 				},
 				scorecard: {
 					id: scorecard_id,
-					name: `Scorecard ${scorecard_id}`,
-					allow_change: item.evaluation?.scorecard?.allow_change,
+					name: scorecard?.name,
 				},
 				score: 80,
 				rated_at: String(Date.now()),
@@ -270,7 +270,9 @@ export const interactionsHandlers = [
 				answers,
 				comment,
 			};
-			return HttpResponse.json(evaluation);
+			return HttpResponse.json({
+				evaluation,
+			});
 		},
 	),
 	http.get(
@@ -299,20 +301,21 @@ export const interactionsHandlers = [
 				scorecardsMock[0];
 
 			return HttpResponse.json({
-				id: evaluation.id,
-				form: {
-					id: scorecard.id,
-					name: scorecard.name,
+				evaluation: {
+					id: evaluation.id,
+					scorecard: {
+						id: scorecard.id,
+						name: scorecard.name,
+					},
+					items: scorecard.items,
+					...evaluationsMock[scorecard.id],
+					...savedEvaluations[evaluation.id],
+					score_required: evaluation.score,
+					score_optional: 60,
+					rated_user: item.agent,
+					created_by: evaluation.assignee,
+					created_at: evaluation.rated_at,
 				},
-				questions: scorecard.questions,
-				criteria_groups: scorecard.criteria_groups,
-				...evaluationsMock[scorecard.id],
-				...savedEvaluations[evaluation.id],
-				score_required: evaluation.score,
-				score_optional: 60,
-				rated_user: item.agent,
-				created_by: evaluation.assignee,
-				created_at: evaluation.rated_at,
 			});
 		},
 	),
@@ -693,7 +696,7 @@ export const interactionsHandlers = [
 	),
 	http.get(
 		`${import.meta.env.VITE_API_URL}${InteractionsUrl}/:type/:id`,
-		({ params, request }) => {
+		({ params }) => {
 			const item = interactionsMock.find(
 				({ type, id }) => type === params.type && id === params.id,
 			);
@@ -708,33 +711,7 @@ export const interactionsHandlers = [
 					},
 				);
 			}
-			if (!new URL(request.url).searchParams.has('queue')) {
-				return HttpResponse.json(item);
-			}
-
-			const queue = interactionsMock.filter(
-				({ status }) =>
-					status === InteractionStatus.Pending ||
-					status === InteractionStatus.NotEvaluated,
-			);
-			const index = queue.indexOf(item);
-			if (index < 0) return HttpResponse.json(item);
-
-			const toKey = (interaction?: (typeof queue)[number]) =>
-				interaction && {
-					type: interaction.type,
-					id: interaction.id,
-				};
-
-			return HttpResponse.json({
-				...item,
-				queue: {
-					position: index + 1,
-					total: queue.length,
-					prev: toKey(queue[index - 1]),
-					next: toKey(queue[index + 1]),
-				},
-			});
+			return HttpResponse.json(item);
 		},
 	),
 	http.post(
