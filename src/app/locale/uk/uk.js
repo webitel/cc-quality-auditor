@@ -64,6 +64,8 @@ export default {
 			unknown: 'Невідомо',
 			postprocessing: 'Постобробка',
 			empty: 'Інформації ще немає',
+			csatComment: 'Коментар CSAT',
+			answeredAt: 'Дата відповіді',
 		},
 	},
 	startPage: {
