@@ -36,7 +36,7 @@ import OpenedEvaluationConversation from './opened-evaluation-conversation.vue';
 import OpenedEvaluationInformation from './opened-evaluation-information.vue';
 import OpenedEvaluationScreenRecording from './opened-evaluation-screen-recording.vue';
 
-defineProps<{
+const { interaction } = defineProps<{
 	interaction: InteractionResponseItem | null;
 	collapsed: boolean;
 }>();
@@ -68,13 +68,14 @@ const tabValues = computed(() => ({
 		value: EvaluationCardTab.Information,
 		component: OpenedEvaluationInformation,
 	},
-	...(hasScreenRecordingAccess.value && {
-		[EvaluationCardTab.ScreenRecording]: {
-			text: t(`evaluationCard.tabs.${EvaluationCardTab.ScreenRecording}`),
-			value: EvaluationCardTab.ScreenRecording,
-			component: OpenedEvaluationScreenRecording,
-		},
-	}),
+	...(hasScreenRecordingAccess.value &&
+		!!interaction?.call && {
+			[EvaluationCardTab.ScreenRecording]: {
+				text: t(`evaluationCard.tabs.${EvaluationCardTab.ScreenRecording}`),
+				value: EvaluationCardTab.ScreenRecording,
+				component: OpenedEvaluationScreenRecording,
+			},
+		}),
 }));
 
 const currentTab = shallowRef<EvaluationCardTabItem>(

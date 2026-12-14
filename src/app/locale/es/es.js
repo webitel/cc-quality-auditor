@@ -79,6 +79,8 @@ export default {
 			unknown: 'Desconocido',
 			postprocessing: 'Postprocesamiento',
 			empty: 'Aún no hay información',
+			csatComment: 'Comentario CSAT',
+			answeredAt: 'Fecha de respuesta',
 		},
 		addComment: 'Añadir un comentario',
 		clearSection: 'Borrar respuesta',
