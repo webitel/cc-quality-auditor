@@ -37,7 +37,7 @@
     </div>
     <evaluation-card-evaluation-exists-popup
       v-if="isExistsPopupOpened"
-      @close="isExistsPopupOpened = false"
+      @close="closeExistsPopup"
     />
   </div>
 </template>
@@ -86,6 +86,11 @@ const isValid = computed(() =>
 
 const isLoading = ref(false);
 const isExistsPopupOpened = ref(false);
+
+const closeExistsPopup = () => {
+	isExistsPopupOpened.value = false;
+	evaluationCardStore.refreshInteraction(evaluationCardStore.interaction);
+};
 
 const save = async (next = false) => {
 	try {
