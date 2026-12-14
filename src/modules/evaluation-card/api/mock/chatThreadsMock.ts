@@ -1,7 +1,6 @@
 import { ChannelType } from '@webitel/api-services/enums';
 import type {
 	WebitelImApiGatewayV1HistoryMessage,
-	WebitelImApiGatewayV1Thread,
 	WebitelImApiGatewayV1ThreadMember,
 } from '@webitel/api-services/gen-wire/models';
 
@@ -10,7 +9,6 @@ import { InteractionType } from '../../../interactions/enums/InteractionType.enu
 import { ChatSystemMessageType } from '../../enums/ChatSystemMessageType.enum';
 
 const second = 1000;
-const minute = 60 * second;
 
 const ChatVariant = {
 	Closed: 0,
@@ -76,13 +74,6 @@ export const chatThreadsMock = chats.map((interaction, index) => {
 			name: 'Agent Transfer',
 		});
 
-	const members = [
-		client,
-		bot,
-		operator,
-		secondOperator,
-	].filter(Boolean) as WebitelImApiGatewayV1ThreadMember[];
-
 	const messages: WebitelImApiGatewayV1HistoryMessage[] = [];
 
 	const addMessage = (
@@ -92,7 +83,7 @@ export const chatThreadsMock = chats.map((interaction, index) => {
 		const seq = messages.length + 1;
 		messages.push({
 			id: `${interaction.id}-message-${seq}`,
-			thread_id: interaction.id,
+			thread_id: interaction.parent_id,
 			seq: String(seq),
 			created_at: String(createdAt + seq * 20 * second),
 			sender,
@@ -183,16 +174,8 @@ export const chatThreadsMock = chats.map((interaction, index) => {
 		});
 	}
 
-	const thread: WebitelImApiGatewayV1Thread = {
-		id: interaction.id,
-		subject: interaction.from?.name,
-		created_at: String(createdAt),
-		updated_at: String(createdAt + messages.length * 20 * second + minute),
-		members,
-	};
-
 	return {
-		thread,
+		parentId: interaction.parent_id,
 		messages,
 	};
 });

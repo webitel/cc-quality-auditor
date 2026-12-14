@@ -4,23 +4,14 @@ import { paginateItems } from '../../../../mocks/utils';
 import { chatThreadsMock } from './chatThreadsMock';
 import { scorecardsMock } from './scorecardsMock';
 
-const findChatThread = (id: string) =>
-	chatThreadsMock.find(({ thread }) => thread.id === id);
+const findChatThread = (parentId: string) =>
+	chatThreadsMock.find((chatThread) => chatThread.parentId === parentId);
 
 export const chatThreadsHandlers = [
-	http.get(`${import.meta.env.VITE_API_URL}/v1/threads/:id`, ({ params }) => {
-		const chatThread = findChatThread(String(params.id));
-		if (!chatThread) {
-			return new HttpResponse(null, {
-				status: 404,
-			});
-		}
-		return HttpResponse.json(chatThread.thread);
-	}),
 	http.get(
-		`${import.meta.env.VITE_API_URL}/v1/:threadId/messages`,
+		`${import.meta.env.VITE_API_URL}/v1/:parentId/messages`,
 		({ params, request }) => {
-			const chatThread = findChatThread(String(params.threadId));
+			const chatThread = findChatThread(String(params.parentId));
 			if (!chatThread) {
 				return new HttpResponse(null, {
 					status: 404,
