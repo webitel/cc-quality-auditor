@@ -78,6 +78,8 @@ export default {
 			unknown: 'Necunoscut',
 			postprocessing: 'Postprocesare',
 			empty: 'Nu există încă informații',
+			csatComment: 'Comentariu CSAT',
+			answeredAt: 'Data răspunsului',
 		},
 		addComment: 'Adăugați un comentariu',
 		clearSection: 'Ștergeți răspunsul',
