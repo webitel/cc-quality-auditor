@@ -1,11 +1,14 @@
+import { InteractionStatus } from '@webitel/api-services/enums';
 import { defineStore } from 'pinia';
 import { computed, ref } from 'vue';
 
 import InteractionsAPIRepository from '../../interactions/api/InteractionsAPIRepository';
 import type {
 	InteractionKey,
+	InteractionQueue,
 	InteractionResponseItem,
 } from '../../interactions/types/interaction';
+import { useUserinfoStore } from '../../userinfo/userInfoStore';
 import type { EvaluationCardAnswer } from '../types/evaluationCardAnswer';
 import type { EvaluationCardScorecard } from '../types/evaluationCardScorecard';
 
@@ -17,6 +20,7 @@ export const useEvaluationCardStore = defineStore(
 		const scorecard = ref<EvaluationCardScorecard | null>(null);
 		const answers = ref<Record<string, EvaluationCardAnswer>>({});
 		const comment = ref('');
+		const queue = ref<InteractionQueue | null>(null);
 
 		const hasAnswers = computed(() => Object.keys(answers.value).length > 0);
 
@@ -55,9 +59,33 @@ export const useEvaluationCardStore = defineStore(
 			await refreshInteraction(interaction.value);
 		};
 
+		const getQueuePage = (page: number) =>
+			InteractionsAPIRepository.getList({
+				interactionStatus: [
+					InteractionStatus.Pending,
+				],
+				user: [
+					useUserinfoStore().userId,
+				],
+				page,
+				size: 1,
+			});
+
+		const loadQueue = async (position?: number) => {
+			queue.value = position
+				? {
+						position,
+						hasNext: (await getQueuePage(position)).next,
+					}
+				: null;
+		};
+
 		return {
 			interaction,
 			isLoading,
+			queue,
+			getQueuePage,
+			loadQueue,
 			scorecard,
 			answers,
 			comment,

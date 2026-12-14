@@ -106,6 +106,11 @@ export type InteractionsListItem = {
 
 export type InteractionKey = Pick<InteractionsListItem, 'type' | 'id'>;
 
+export type InteractionQueue = {
+	position: number;
+	hasNext: boolean;
+};
+
 export type ExportInteractionsParams = GetInteractionsParams &
 	ExportOptions & {
 		interactions?: InteractionKey[];

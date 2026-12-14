@@ -97,6 +97,10 @@ export default {
 			popupDescription:
 				'Această interacțiune a fost deja evaluată. Un alt utilizator a salvat o evaluare pentru această interacțiune în timp ce lucrați la ea. Modificările dvs. nu au fost salvate.',
 		},
+		queue: {
+			position: '{n} din {m}',
+			saveAndNext: 'Salvează și următoarea',
+		},
 	},
 	startPage: {
 		interactions: {
