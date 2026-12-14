@@ -56,12 +56,16 @@ export const useEvaluationCardStore = defineStore(
 		};
 
 		const startEditingEvaluation = () => {
-			const { questions, criteriaGroups } = evaluation.value;
 			scorecard.value = {
-				questions,
-				criteriaGroups,
+				...evaluation.value.scorecard,
+				items: evaluation.value.items,
 			};
-			answers.value = evaluation.value.answers;
+			answers.value = Object.fromEntries(
+				evaluation.value.answers.map(({ criterionId, ...answer }) => [
+					criterionId,
+					answer,
+				]),
+			);
 			comment.value = evaluation.value.comment;
 			isEditing.value = true;
 		};
@@ -73,7 +77,7 @@ export const useEvaluationCardStore = defineStore(
 		};
 
 		const updateEvaluation = async () => {
-			await InteractionsAPIRepository.updateEvaluation({
+			evaluation.value = await InteractionsAPIRepository.updateEvaluation({
 				id: evaluation.value.id,
 				answers: answers.value,
 				comment: comment.value,

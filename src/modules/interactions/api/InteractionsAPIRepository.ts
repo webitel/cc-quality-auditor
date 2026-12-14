@@ -148,7 +148,7 @@ const getEvaluation = async (id: string) => {
 	}
 };
 
-const updateEvaluation = async (id: string, params: UpdateEvaluationParams) => {
+const updateEvaluation = async ({ id, ...params }: UpdateEvaluationParams) => {
 	try {
 		const response = await instance.put(
 			`${EvaluationsUrl}/${id}`,

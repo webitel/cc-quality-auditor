@@ -103,17 +103,19 @@ export type ExportInteractionsParams = GetInteractionsParams &
 		interactions?: InteractionKey[];
 	};
 
-export type SaveEvaluationParams = {
-	interaction: InteractionKey;
-	scorecardId: string;
+export type EvaluationAnswersParams = {
 	answers: Record<string, EvaluationCardAnswer>;
 	comment: string;
 };
 
-export type UpdateEvaluationParams = Pick<
-	SaveEvaluationParams,
-	'answers' | 'comment'
->;
+export type SaveEvaluationParams = EvaluationAnswersParams & {
+	interaction: InteractionKey;
+	scorecardId: string;
+};
+
+export type UpdateEvaluationParams = EvaluationAnswersParams & {
+	id: string;
+};
 
 export type GetInteractionsParams = {
 	page?: number;
