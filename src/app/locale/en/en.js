@@ -71,6 +71,8 @@ export default {
 			unknown: 'Unknown',
 			postprocessing: 'Postprocessing',
 			empty: 'There is no information yet',
+			csatComment: 'CSAT_comment',
+			answeredAt: 'Answered at',
 		},
 	},
 	startPage: {

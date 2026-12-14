@@ -201,12 +201,32 @@ const getCallVariables = (index: number) =>
 				customer_segment: 'Default',
 				campaign: 'Default',
 				transfer_from: 'Default',
-				csat_comment: 'Default',
-				answered_at: 'Default',
 			}
 		: undefined;
 
-const getCallForms = (
+const getChatVariables = (index: number, createdAt: number) =>
+	hasCallInformation(index)
+		? {
+				order_id: {
+					value: `A-${1000 + index}`,
+					set_at: String(createdAt + second),
+				},
+				contact_reason: {
+					value: 'Default',
+					set_at: String(createdAt + second),
+				},
+			}
+		: undefined;
+
+const getCsat = (index: number, createdAt: number) =>
+	hasCallInformation(index) && index % 3 !== 2
+		? {
+				comment: 'Default',
+				answered_at: String(createdAt + 10 * minute),
+			}
+		: undefined;
+
+const getForms = (
 	index: number,
 	createdAt: number,
 	agent?: {
@@ -320,7 +340,7 @@ export const interactionsMock = Array.from(
 						to: isOutbound ? customer : agentEndpoint,
 						hold: getCallHold(index, createdAt),
 						variables: getCallVariables(index),
-						forms: getCallForms(index, createdAt, agent),
+						forms: getForms(index, createdAt, agent),
 						annotations: getCallAnnotations(index, createdAt, files, agent),
 						files_job: getCallFilesJob(index, createdAt, files),
 						files,
@@ -338,8 +358,11 @@ export const interactionsMock = Array.from(
 				? {
 						first_response_sec: 5 + ((index * 17) % 120),
 						message_count: 4 + ((index * 7) % 40),
+						variables: getChatVariables(index, createdAt),
+						forms: getForms(index, createdAt, agent),
 					}
 				: undefined,
+			csat: getCsat(index, createdAt),
 		};
 	},
 );
