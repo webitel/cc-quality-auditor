@@ -78,6 +78,8 @@ export default {
 			unknown: 'Nieznany',
 			postprocessing: 'Po zakończeniu',
 			empty: 'Brak informacji',
+			csatComment: 'Komentarz CSAT',
+			answeredAt: 'Data odpowiedzi',
 		},
 	},
 	startPage: {
