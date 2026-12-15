@@ -21,6 +21,7 @@ import type {
 	InteractionKey,
 	InteractionResponseItem,
 	SaveEvaluationParams,
+	UpdateEvaluationParams,
 } from '../types/interaction';
 
 export const InteractionsUrl = '/v1/audit/interactions';
@@ -148,6 +149,23 @@ const getEvaluation = async (id: string) => {
 	}
 };
 
+const updateEvaluation = async ({ id, ...params }: UpdateEvaluationParams) => {
+	try {
+		const response = await instance.put(
+			`${EvaluationsUrl}/${id}`,
+			getEvaluationBody(params),
+		);
+		const { evaluation } = applyTransform(response.data, [
+			snakeToCamel(),
+		]);
+		return evaluation;
+	} catch (err) {
+		throw applyTransform(err, [
+			notify,
+		]);
+	}
+};
+
 const exportData = async (params: ExportInteractionsParams) => {
 	const response = await instance.post(
 		`${InteractionsUrl}/export`,
@@ -169,6 +187,7 @@ const InteractionsAPIRepository = {
 	skipEvaluation,
 	getEvaluation,
 	saveEvaluation,
+	updateEvaluation,
 	exportData,
 };
 

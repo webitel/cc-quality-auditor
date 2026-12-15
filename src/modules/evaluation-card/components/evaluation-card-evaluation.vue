@@ -8,8 +8,9 @@
     <evaluation-card-evaluation-answers class="evaluation-card-evaluation__answers" />
     <div class="evaluation-card-evaluation__actions">
       <wt-button
+        :disabled="!hasUpdateAccess"
         color="secondary"
-        disabled
+        @click="evaluationCardStore.startEditingEvaluation"
       >
         {{ t('reusable.edit') }}
       </wt-button>
@@ -41,6 +42,7 @@ import { WtObject } from '@webitel/ui-sdk/enums';
 import DeleteConfirmationPopup from '@webitel/ui-sdk/src/modules/DeleteConfirmationPopup/components/delete-confirmation-popup.vue';
 import { useDeleteConfirmationPopup } from '@webitel/ui-sdk/src/modules/DeleteConfirmationPopup/composables/useDeleteConfirmationPopup';
 import { storeToRefs } from 'pinia';
+import { onMounted } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
 
@@ -56,7 +58,9 @@ const { close } = useClose(route.meta.UiSection as string);
 
 const evaluationCardStore = useEvaluationCardStore();
 const { evaluation } = storeToRefs(evaluationCardStore);
-const { hasDeleteAccess } = useUserAccessControl(WtObject.AuditRating);
+const { hasUpdateAccess, hasDeleteAccess } = useUserAccessControl(
+	WtObject.AuditRating,
+);
 
 const {
 	isVisible: isDeleteConfirmationPopup,
@@ -66,7 +70,9 @@ const {
 	closeDelete,
 } = useDeleteConfirmationPopup();
 
-evaluationCardStore.loadEvaluation();
+onMounted(() => {
+	if (!evaluation.value) evaluationCardStore.loadEvaluation();
+});
 
 const deleteEvaluation = async () => {
 	await evaluationCardStore.deleteEvaluation();
