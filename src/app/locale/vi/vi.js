@@ -82,6 +82,16 @@ export default {
 			csatComment: 'Bình luận CSAT',
 			answeredAt: 'Ngày trả lời',
 		},
+		addComment: 'Thêm bình luận',
+		clearSection: 'Xóa câu trả lời',
+		writeComment: 'Viết bình luận của bạn',
+		criterionDescription: 'Mô tả tiêu chí',
+		changeScorecard: {
+			action: 'Thay đổi',
+			title: 'Thay đổi phiếu chấm điểm',
+			popupDescription:
+				'Bạn có muốn thay đổi phiếu chấm điểm không? Các câu trả lời của phiếu hiện tại sẽ bị xóa. Không thể hoàn tác thao tác này.',
+		},
 	},
 	startPage: {
 		interactions: {

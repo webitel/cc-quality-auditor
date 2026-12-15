@@ -81,6 +81,16 @@ export default {
 			csatComment: 'CSAT_comment',
 			answeredAt: 'Answered at',
 		},
+		addComment: 'Add a comment',
+		clearSection: 'Clear section',
+		writeComment: 'Write your comment',
+		criterionDescription: 'Criterion description',
+		changeScorecard: {
+			action: 'Change',
+			title: 'Change scorecard',
+			popupDescription:
+				"Do you want to change the scorecard? Your answers for the current scorecard will be cleared. This can't be undone.",
+		},
 	},
 	startPage: {
 		interactions: {

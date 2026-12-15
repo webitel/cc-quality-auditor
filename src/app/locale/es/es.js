@@ -82,6 +82,16 @@ export default {
 			csatComment: 'Comentario CSAT',
 			answeredAt: 'Fecha de respuesta',
 		},
+		addComment: 'Añadir un comentario',
+		clearSection: 'Borrar respuesta',
+		writeComment: 'Escriba su comentario',
+		criterionDescription: 'Descripción del criterio',
+		changeScorecard: {
+			action: 'Cambiar',
+			title: 'Cambiar hoja de puntuación',
+			popupDescription:
+				'¿Desea cambiar la hoja de puntuación? Las respuestas de la hoja actual se borrarán. Esta acción no se puede deshacer.',
+		},
 	},
 	startPage: {
 		interactions: {
