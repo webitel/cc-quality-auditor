@@ -12,7 +12,8 @@
         :interaction="interaction"
         @assign="isAssignPopupOpened = true"
       />
-      <evaluation-card-form v-else-if="!isCompleted" />
+      <evaluation-card-evaluation v-else-if="isCompleted" />
+      <evaluation-card-form v-else />
       <interactions-assign-popup
         v-if="isAssignPopupOpened"
         :interactions="[interaction]"
@@ -32,6 +33,7 @@ import { useI18n } from 'vue-i18n';
 import InteractionsAssignPopup from '../../interactions/components/interactions-assign-popup.vue';
 import { useUserinfoStore } from '../../userinfo/userInfoStore';
 import { useEvaluationCardStore } from '../stores/evaluationCardStore';
+import EvaluationCardEvaluation from './evaluation-card-evaluation.vue';
 import EvaluationCardForm from './evaluation-card-form.vue';
 import EvaluationCardQueueNavigation from './evaluation-card-queue-navigation.vue';
 import OpenedEvaluationUnavailable from './opened-evaluation-unavailable.vue';

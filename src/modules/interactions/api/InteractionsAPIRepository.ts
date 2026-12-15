@@ -134,6 +134,20 @@ const saveEvaluation = async (evaluation: SaveEvaluationParams) => {
 	}
 };
 
+const getEvaluation = async (id: string) => {
+	try {
+		const response = await instance.get(`${EvaluationsUrl}/${id}`);
+		const { evaluation } = applyTransform(response.data, [
+			snakeToCamel(),
+		]);
+		return evaluation;
+	} catch (err) {
+		throw applyTransform(err, [
+			notify,
+		]);
+	}
+};
+
 const exportData = async (params: ExportInteractionsParams) => {
 	const response = await instance.post(
 		`${InteractionsUrl}/export`,
@@ -153,6 +167,7 @@ const InteractionsAPIRepository = {
 	assign,
 	deleteEvaluations,
 	skipEvaluation,
+	getEvaluation,
 	saveEvaluation,
 	exportData,
 };
