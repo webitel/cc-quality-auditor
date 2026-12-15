@@ -32,4 +32,15 @@ export const scorecardsHandlers = [
 			});
 		},
 	),
+	http.get(
+		`${import.meta.env.VITE_API_URL}/v1/audit/scorecards/:id`,
+		({ params }) => {
+			const scorecard = scorecardsMock.find(({ id }) => id === params.id);
+			return scorecard
+				? HttpResponse.json(scorecard)
+				: new HttpResponse(null, {
+						status: 404,
+					});
+		},
+	),
 ];
