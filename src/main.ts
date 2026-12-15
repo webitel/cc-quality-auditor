@@ -9,6 +9,7 @@ import { createPinia } from 'pinia';
 import { createApp } from 'vue';
 import { createUserAccessControl } from './app/composables/useUserAccessControl';
 import i18n from './app/locale/i18n';
+import './app/plugins/webitel/ui-chats';
 import {
 	plugin as WebitelUi,
 	options as WebitelUiOptions,
