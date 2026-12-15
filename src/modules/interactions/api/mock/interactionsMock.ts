@@ -270,7 +270,12 @@ const getEvaluation = (
 		due_at: isInPlan
 			? String(now + (index % 3 === 1 ? -1 : 1) * 24 * hour)
 			: undefined,
-		scorecard: hasScorecard ? getLookup('Scorecard', index % 2) : undefined,
+		scorecard: hasScorecard
+			? {
+					id: `${9001 + (index % 2)}`,
+					name: `Scorecard ${(index % 2) + 1}`,
+				}
+			: undefined,
 		allow_change_scorecard:
 			hasScorecard && isInPlan ? index % 3 !== 0 : undefined,
 		score: isCompleted ? 50 + ((index * 13) % 51) : undefined,
