@@ -9,13 +9,18 @@ import {
 	snakeToCamel,
 } from '@webitel/api-services/api/transformers';
 
-import { getExportBody, getSearchBody } from '../scripts/getRequestBody';
+import {
+	getEvaluationBody,
+	getExportBody,
+	getSearchBody,
+} from '../scripts/getRequestBody';
 import { toInteractionsListItem } from '../scripts/toInteractionsListItem';
 import type {
 	ExportInteractionsParams,
 	GetInteractionsParams,
 	InteractionKey,
 	InteractionResponseItem,
+	SaveEvaluationParams,
 } from '../types/interaction';
 
 export const InteractionsUrl = '/v1/audit/interactions';
@@ -115,6 +120,20 @@ const skipEvaluation = async ({
 	}
 };
 
+const saveEvaluation = async (evaluation: SaveEvaluationParams) => {
+	try {
+		const response = await instance.post(
+			EvaluationsUrl,
+			getEvaluationBody(evaluation),
+		);
+		return response.data;
+	} catch (err) {
+		throw applyTransform(err, [
+			notify,
+		]);
+	}
+};
+
 const exportData = async (params: ExportInteractionsParams) => {
 	const response = await instance.post(
 		`${InteractionsUrl}/export`,
@@ -134,6 +153,7 @@ const InteractionsAPIRepository = {
 	assign,
 	deleteEvaluations,
 	skipEvaluation,
+	saveEvaluation,
 	exportData,
 };
 

@@ -13,6 +13,7 @@ import {
 	paginateItems,
 	sortItems,
 } from '../../../../mocks/utils';
+import { scorecardsMock } from '../../../evaluation-card/api/mock/scorecardsMock';
 import { EvaluationsUrl, InteractionsUrl } from '../InteractionsAPIRepository';
 import {
 	DeletedRecordingFileId,
@@ -200,7 +201,65 @@ const findItems = (filter: SearchFilter = {}, sort?: string) =>
 		sort,
 	);
 
+const conflictInteraction = interactionsMock.find(
+	({ status }) => status === InteractionStatus.Pending,
+);
+
 export const interactionsHandlers = [
+	http.post(
+		`${import.meta.env.VITE_API_URL}${EvaluationsUrl}`,
+		async ({ request }) => {
+			const { interaction, scorecard_id } = (await request.json()) as {
+				interaction: InteractionKey;
+				scorecard_id: string;
+			};
+			const item = interactionsMock.find(
+				({ type, id }) => type === interaction.type && id === interaction.id,
+			);
+			if (!item) return passthrough();
+
+			const scorecard = scorecardsMock.find(({ id }) => id === scorecard_id);
+			const evaluation = {
+				...item.evaluation,
+				id: item.evaluation?.id ?? `${5500 + interactionsMock.indexOf(item)}`,
+				assignee: item.evaluation?.assignee ?? {
+					id: '0',
+					name: 'Evaluator 1',
+				},
+				scorecard: {
+					id: scorecard_id,
+					name: scorecard?.name,
+				},
+				score: 80,
+				rated_at: String(Date.now()),
+			};
+
+			if (
+				item === conflictInteraction ||
+				item.status === InteractionStatus.Completed
+			) {
+				item.status = InteractionStatus.Completed;
+				item.evaluation = item.evaluation?.rated_at
+					? item.evaluation
+					: evaluation;
+				return HttpResponse.json(
+					{
+						code: 6,
+						message: 'Evaluation already exists',
+					},
+					{
+						status: 409,
+					},
+				);
+			}
+
+			item.status = InteractionStatus.Completed;
+			item.evaluation = evaluation;
+			return HttpResponse.json({
+				evaluation,
+			});
+		},
+	),
 	http.post(
 		`${import.meta.env.VITE_API_URL}${EvaluationsUrl}/assign`,
 		async ({ request }) => {

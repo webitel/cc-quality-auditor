@@ -1,0 +1,89 @@
+<template>
+  <div class="evaluation-card-answers">
+    <evaluation-card-criteria :items="scorecard.items" />
+    <wt-textarea
+      v-model:model-value="comment"
+      :label="t('reusable.comment')"
+      autoresize
+    />
+    <div class="evaluation-card-answers__actions">
+      <div v-tooltip="!isValid && t('evaluationCard.save.answerAllRequired')">
+        <wt-button
+          :disabled="!isValid"
+          :loading="isLoading"
+          @click="save"
+        >
+          {{ t('reusable.save') }}
+        </wt-button>
+      </div>
+      <wt-button
+        :disabled="!hasAnswers"
+        color="secondary"
+        @click="evaluationCardStore.clearAnswers"
+      >
+        {{ t('reusable.cancel') }}
+      </wt-button>
+    </div>
+    <evaluation-card-evaluation-exists-popup
+      v-if="isExistsPopupOpened"
+      @close="isExistsPopupOpened = false"
+    />
+  </div>
+</template>
+
+<script setup lang="ts">
+import { storeToRefs } from 'pinia';
+import { computed, ref } from 'vue';
+import { useI18n } from 'vue-i18n';
+
+import { requiresComment } from '../scripts/requiresComment';
+import { useEvaluationCardStore } from '../stores/evaluationCardStore';
+import EvaluationCardCriteria from './evaluation-card-criteria.vue';
+import EvaluationCardEvaluationExistsPopup from './evaluation-card-evaluation-exists-popup.vue';
+
+const { t } = useI18n();
+
+const evaluationCardStore = useEvaluationCardStore();
+const { scorecard, answers, comment, hasAnswers } =
+	storeToRefs(evaluationCardStore);
+
+const isValid = computed(() =>
+	scorecard.value.items
+		.flatMap(({ criterion, group }) => group?.criteria ?? criterion)
+		.every((criterion) => {
+			const answer = answers.value[criterion.id];
+			if (!answer) return !criterion.required || !!criterion.yes;
+			return !requiresComment(criterion, answer) || !!answer.comment;
+		}),
+);
+
+const isLoading = ref(false);
+const isExistsPopupOpened = ref(false);
+
+const save = async () => {
+	try {
+		isLoading.value = true;
+		await evaluationCardStore.saveEvaluation();
+	} catch (err) {
+		isExistsPopupOpened.value = err.status === 409;
+	} finally {
+		isLoading.value = false;
+	}
+};
+</script>
+
+<style scoped>
+.evaluation-card-answers {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  min-height: 0;
+}
+
+.evaluation-card-answers__actions {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-xs);
+}
+</style>
