@@ -4,7 +4,7 @@ import {
 	notify,
 	snakeToCamel,
 } from '@webitel/api-services/api/transformers';
-import type { MessageModel } from '@webitel/ui-chats/v2';
+import type { WebitelImApiGatewayV1SearchMessageHistoryResponse } from '@webitel/api-services/gen/models';
 
 const instance = getDefaultInstance();
 
@@ -15,14 +15,12 @@ const getThreadMessages = async (parentId: string, cursorId?: string) => {
 				'cursor.id': cursorId,
 			},
 		});
-		return applyTransform<{
-			items?: MessageModel[];
-			nextCursor?: {
-				id: string;
-			};
-		}>(response.data, [
-			snakeToCamel(),
-		]);
+		return applyTransform<WebitelImApiGatewayV1SearchMessageHistoryResponse>(
+			response.data,
+			[
+				snakeToCamel(),
+			],
+		);
 	} catch (err) {
 		throw applyTransform(err, [
 			notify,
