@@ -80,6 +80,16 @@ export default {
 			csatComment: 'Коментар CSAT',
 			answeredAt: 'Дата відповіді',
 		},
+		addComment: 'Додати коментар',
+		clearSection: 'Очистити відповідь',
+		writeComment: 'Напишіть коментар',
+		criterionDescription: 'Опис критерію',
+		changeScorecard: {
+			action: 'Змінити',
+			title: 'Змінити анкету',
+			popupDescription:
+				'Змінити анкету? Відповіді в поточній анкеті буде очищено. Цю дію не можна скасувати.',
+		},
 	},
 	startPage: {
 		interactions: {

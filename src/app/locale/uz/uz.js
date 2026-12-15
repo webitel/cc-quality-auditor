@@ -82,6 +82,16 @@ export default {
 			csatComment: 'CSAT izohi',
 			answeredAt: 'Javob berilgan sana',
 		},
+		addComment: "Izoh qo'shish",
+		clearSection: 'Javobni tozalash',
+		writeComment: 'Izohingizni yozing',
+		criterionDescription: 'Mezon tavsifi',
+		changeScorecard: {
+			action: "O'zgartirish",
+			title: "Baholash varaqasini o'zgartirish",
+			popupDescription:
+				"Baholash varaqasini o'zgartirmoqchimisiz? Joriy varaqadagi javoblar tozalanadi. Bu amalni bekor qilib bo'lmaydi.",
+		},
 	},
 	startPage: {
 		interactions: {

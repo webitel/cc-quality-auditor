@@ -81,6 +81,16 @@ export default {
 			csatComment: 'Comentariu CSAT',
 			answeredAt: 'Data răspunsului',
 		},
+		addComment: 'Adăugați un comentariu',
+		clearSection: 'Ștergeți răspunsul',
+		writeComment: 'Scrieți comentariul',
+		criterionDescription: 'Descrierea criteriului',
+		changeScorecard: {
+			action: 'Schimbați',
+			title: 'Schimbați fișa de evaluare',
+			popupDescription:
+				'Doriți să schimbați fișa de evaluare? Răspunsurile din fișa curentă vor fi șterse. Această acțiune nu poate fi anulată.',
+		},
 	},
 	startPage: {
 		interactions: {
