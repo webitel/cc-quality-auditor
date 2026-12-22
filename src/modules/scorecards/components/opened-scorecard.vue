@@ -8,11 +8,11 @@
         :primary-action="saveChanges"
         :primary-text="primarySaveText"
         :secondary-action="close"
-        :hide-primary="disableUserInput"
+        :hide-primary="disableUserInput || isCopyForbidden"
         :primary-disabled="disabledSave"
       >
         <template
-          v-if="modelValue?.editable"
+          v-if="modelValue?.editable && hasCreateAccess"
           #primary-action
         >
           <wt-button-select
@@ -34,7 +34,7 @@
       <form
         v-else
         class="opened-card-form"
-        @submit.prevent="saveAction"
+        @submit.prevent="submitForm"
       >
         <wt-tabs
           :current="currentTab"
@@ -76,7 +76,9 @@ import { useScorecardsCardStore } from '../stores';
 
 const { t } = useI18n();
 const { handleError } = useErrorRedirectHandler();
-const { disableUserInput } = useUserAccessControl(WtObject.AuditForm);
+const { disableUserInput, hasCreateAccess } = useUserAccessControl(
+	WtObject.AuditForm,
+);
 
 const isInvalidFormQuestions = ref(false);
 
@@ -134,6 +136,10 @@ const disabledSave = computed(
 
 const isCopyMode = computed(() => !modelValue.value?.editable && !isNew.value);
 
+const isCopyForbidden = computed(
+	() => isCopyMode.value && !hasCreateAccess.value,
+);
+
 const primarySaveText = computed(() =>
 	isCopyMode.value ? t('webitelUI.saveCopy.title') : saveText.value,
 );
@@ -155,6 +161,11 @@ const saveAction = async () => {
 };
 
 const saveChanges = computed(() => (isCopyMode.value ? saveCopy : saveAction));
+
+const submitForm = async () => {
+	if (disabledSave.value || isCopyForbidden.value) return;
+	await saveChanges.value();
+};
 </script>
 
 <style lang="scss" scoped>
