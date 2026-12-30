@@ -27,6 +27,7 @@
 
 <script setup lang="ts">
 import { ScorecardsAPI } from '@webitel/api-services/api';
+import type { WebitelAuditV1Scorecard } from '@webitel/api-services/gen/models';
 import { storeToRefs } from 'pinia';
 import { computed, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -35,7 +36,6 @@ import { useAppearanceStore } from '../../appearance/stores/appearanceStore';
 import EvaluationUnavailableDark from '../assets/evaluation-unavailable-dark.svg';
 import EvaluationUnavailableLight from '../assets/evaluation-unavailable-light.svg';
 import { useEvaluationCardStore } from '../stores/evaluationCardStore';
-import type { EvaluationCardScorecard } from '../types/evaluationCardScorecard';
 import EvaluationCardChangeScorecardPopup from './evaluation-card-change-scorecard-popup.vue';
 import EvaluationCardCriteria from './evaluation-card-criteria.vue';
 
@@ -81,15 +81,15 @@ const selectInitialScorecard = async () => {
 	}
 };
 
-const nextScorecard = ref<EvaluationCardScorecard | null>(null);
+const nextScorecard = ref<WebitelAuditV1Scorecard | null>(null);
 
-const setScorecard = (value: EvaluationCardScorecard) => {
+const setScorecard = (value: WebitelAuditV1Scorecard) => {
 	scorecard.value = value;
 	answers.value = {};
 	nextScorecard.value = null;
 };
 
-const changeScorecard = (value: EvaluationCardScorecard) => {
+const changeScorecard = (value: WebitelAuditV1Scorecard) => {
 	if (Object.keys(answers.value).length) {
 		nextScorecard.value = value;
 	} else {

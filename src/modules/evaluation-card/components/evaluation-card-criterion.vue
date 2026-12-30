@@ -10,7 +10,7 @@
         size="md"
       />
       <p
-        :class="{ 'evaluation-card-criterion__name--required': criterion.required }"
+        :class="{ 'evaluation-card-criterion__name--required': isRequired }"
         class="evaluation-card-criterion__name"
       >
         {{ criterion.text }}
@@ -58,6 +58,7 @@
 </template>
 
 <script setup lang="ts">
+import type { WebitelAuditV1Criterion } from '@webitel/api-services/gen/models';
 import AuditFormQuestionOptions from '@webitel/ui-sdk/src/modules/AuditForm/components/form-questions/options/audit-form-question-options.vue';
 import AuditFormQuestionScore from '@webitel/ui-sdk/src/modules/AuditForm/components/form-questions/score/audit-form-question-score.vue';
 import AuditFormQuestionYes from '@webitel/ui-sdk/src/modules/AuditForm/components/form-questions/yes/audit-form-question-yes.vue';
@@ -66,11 +67,10 @@ import { computed, ref } from 'vue';
 
 import { CriterionType } from '../enums/CriterionType.enum';
 import { useEvaluationCardStore } from '../stores/evaluationCardStore';
-import type { EvaluationCardCriterion } from '../types/evaluationCardCriterion';
 import EvaluationCardCriterionDescriptionPopup from './evaluation-card-criterion-description-popup.vue';
 
 const { criterion } = defineProps<{
-	criterion: EvaluationCardCriterion;
+	criterion: WebitelAuditV1Criterion;
 }>();
 
 const evaluationCardStore = useEvaluationCardStore();
@@ -86,6 +86,10 @@ const AnswerComponents = {
 	[CriterionType.Choice]: AuditFormQuestionOptions,
 	[CriterionType.Yes]: AuditFormQuestionYes,
 };
+
+const isRequired = computed(
+	() => !!(criterion.score ?? criterion.choice)?.required,
+);
 
 const criterionType = computed(() =>
 	Object.values(CriterionType).find((type) => criterion[type]),

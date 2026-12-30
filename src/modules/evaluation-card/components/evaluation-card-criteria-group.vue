@@ -19,16 +19,16 @@
 </template>
 
 <script setup lang="ts">
+import type { WebitelAuditV1Item } from '@webitel/api-services/gen/models';
 import { ChipColor } from '@webitel/ui-sdk/enums';
 import { storeToRefs } from 'pinia';
 import { computed } from 'vue';
 
 import { useEvaluationCardStore } from '../stores/evaluationCardStore';
-import type { EvaluationCardScorecardItem } from '../types/evaluationCardScorecard';
 import EvaluationCardCriterion from './evaluation-card-criterion.vue';
 
 const { group } = defineProps<{
-	group: EvaluationCardScorecardItem['group'];
+	group: WebitelAuditV1Item['group'];
 }>();
 
 const evaluationCardStore = useEvaluationCardStore();

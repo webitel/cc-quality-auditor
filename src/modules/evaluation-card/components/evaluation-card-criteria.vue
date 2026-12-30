@@ -17,12 +17,13 @@
 </template>
 
 <script setup lang="ts">
-import type { EvaluationCardScorecardItem } from '../types/evaluationCardScorecard';
+import type { WebitelAuditV1Item } from '@webitel/api-services/gen/models';
+
 import EvaluationCardCriteriaGroup from './evaluation-card-criteria-group.vue';
 import EvaluationCardCriterion from './evaluation-card-criterion.vue';
 
 const { items } = defineProps<{
-	items: EvaluationCardScorecardItem[];
+	items: WebitelAuditV1Item[];
 }>();
 </script>
 
