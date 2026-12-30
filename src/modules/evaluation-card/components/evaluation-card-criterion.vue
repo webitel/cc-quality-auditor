@@ -42,12 +42,13 @@
     />
     <wt-textarea
       v-if="isCommentShown"
-      v-model:model-value="answers[criterion.id].comment"
+      :model-value="answer.comment"
       class="evaluation-card-criterion__comment"
       :label="isCommentRequired && $t('reusable.comment')"
       :placeholder="$t('evaluationCard.writeComment')"
       :required="isCommentRequired"
       autoresize
+      @update:model-value="updateComment"
     />
     <evaluation-card-criterion-description-popup
       v-if="isDescriptionOpened"
@@ -150,6 +151,13 @@ const updateAnswer = ({ score }) => {
 	answers.value[criterion.id] = {
 		...toAnswer(score),
 		comment: answer.value?.comment,
+	};
+};
+
+const updateComment = (comment: string) => {
+	answers.value[criterion.id] = {
+		...answer.value,
+		comment,
 	};
 };
 
