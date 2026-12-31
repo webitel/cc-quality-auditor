@@ -54,11 +54,6 @@ const loadScorecards = (
 ) =>
 	ScorecardsAPI.getLookup({
 		...params,
-		fields: [
-			'id',
-			'name',
-			'items',
-		],
 		enabled: true,
 		types: [
 			interaction.value?.type,
@@ -66,25 +61,29 @@ const loadScorecards = (
 		userId: interaction.value?.agent?.id,
 	});
 
+const loadScorecard = async (id: string) => {
+	scorecard.value = await ScorecardsAPI.get({
+		itemId: id,
+	});
+};
+
 const selectInitialScorecard = async () => {
 	if (interaction.value?.evaluation?.scorecard) {
-		scorecard.value = await ScorecardsAPI.get({
-			itemId: interaction.value.evaluation.scorecard.id,
-		});
+		await loadScorecard(interaction.value.evaluation.scorecard.id);
 	} else {
 		const { items } = await loadScorecards({
 			size: 2,
 		});
 		if (items.length === 1) {
-			scorecard.value = items[0];
+			await loadScorecard(items[0].id);
 		}
 	}
 };
 
 const nextScorecard = ref<WebitelAuditV1Scorecard | null>(null);
 
-const setScorecard = (value: WebitelAuditV1Scorecard) => {
-	scorecard.value = value;
+const setScorecard = async ({ id }: WebitelAuditV1Scorecard) => {
+	await loadScorecard(id);
 	answers.value = {};
 	nextScorecard.value = null;
 };
