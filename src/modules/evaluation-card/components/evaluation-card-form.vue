@@ -40,6 +40,7 @@ const { t } = useI18n();
 
 const evaluationCardStore = useEvaluationCardStore();
 const { interaction, scorecard, hasAnswers } = storeToRefs(evaluationCardStore);
+const { clearAnswers } = evaluationCardStore;
 const { darkMode } = storeToRefs(useAppearanceStore());
 
 const isScorecardLocked = computed(
@@ -81,7 +82,7 @@ const nextScorecard = ref<WebitelAuditV1Scorecard | null>(null);
 
 const setScorecard = async ({ id }: WebitelAuditV1Scorecard) => {
 	await loadScorecard(id);
-	evaluationCardStore.clearAnswers();
+	clearAnswers();
 	nextScorecard.value = null;
 };
 

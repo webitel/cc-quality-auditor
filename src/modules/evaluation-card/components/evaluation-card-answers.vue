@@ -19,7 +19,7 @@
       <wt-button
         :disabled="!hasAnswers"
         color="secondary"
-        @click="evaluationCardStore.clearAnswers"
+        @click="clearAnswers"
       >
         {{ t('reusable.cancel') }}
       </wt-button>
@@ -43,22 +43,24 @@ import EvaluationCardEvaluationExistsPopup from './evaluation-card-evaluation-ex
 const { t } = useI18n();
 
 const evaluationCardStore = useEvaluationCardStore();
-const { scorecard, comment, hasAnswers, isValid } =
+const { interaction, scorecard, comment, hasAnswers, isValid } =
 	storeToRefs(evaluationCardStore);
+const { clearAnswers, refreshInteraction, saveEvaluation } =
+	evaluationCardStore;
 
 const isLoading = ref(false);
 const isExistsPopupOpened = ref(false);
 
 const closeExistsPopup = () => {
 	isExistsPopupOpened.value = false;
-	evaluationCardStore.clearAnswers();
-	evaluationCardStore.refreshInteraction(evaluationCardStore.interaction);
+	clearAnswers();
+	refreshInteraction(interaction.value);
 };
 
 const save = async () => {
 	try {
 		isLoading.value = true;
-		await evaluationCardStore.saveEvaluation();
+		await saveEvaluation();
 	} catch (err) {
 		isExistsPopupOpened.value = err.status === 409;
 	} finally {
