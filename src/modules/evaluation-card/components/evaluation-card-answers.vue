@@ -18,7 +18,7 @@
       </div>
       <wt-button
         :disabled="!hasAnswers"
-        color="secondary"
+        :color="ButtonColor.SECONDARY"
         @click="clearAnswers"
       >
         {{ t('reusable.cancel') }}
@@ -32,6 +32,7 @@
 </template>
 
 <script setup lang="ts">
+import { ButtonColor } from '@webitel/ui-sdk/enums';
 import { StatusCodes } from 'http-status-codes';
 import { storeToRefs } from 'pinia';
 import { ref } from 'vue';

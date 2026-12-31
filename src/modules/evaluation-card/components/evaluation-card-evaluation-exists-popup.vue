@@ -1,7 +1,7 @@
 <template>
   <wt-popup
     class="evaluation-card-evaluation-exists-popup"
-    size="sm"
+    :size="ComponentSize.SM"
     @close="emit('close')"
   >
     <template #title>
@@ -11,7 +11,7 @@
       <div class="evaluation-card-evaluation-exists-popup__content">
         <wt-icon
           icon="attention"
-          color="error"
+          :color="IconColor.ERROR"
         />
         <p>{{ $t('evaluationCard.evaluationExists.popupDescription') }}</p>
       </div>
@@ -25,6 +25,8 @@
 </template>
 
 <script setup lang="ts">
+import { ComponentSize, IconColor } from '@webitel/ui-sdk/enums';
+
 const emit = defineEmits<{
 	close: [];
 }>();
