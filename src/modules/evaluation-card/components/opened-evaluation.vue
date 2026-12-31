@@ -128,6 +128,7 @@ const loadRouteInteraction = () => {
 
 watch(
 	() => [
+		route.params.type,
 		route.params.id,
 		route.query.queue,
 	],
