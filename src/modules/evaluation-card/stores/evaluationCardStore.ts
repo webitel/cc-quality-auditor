@@ -6,12 +6,16 @@ import { computed, ref } from 'vue';
 import InteractionsAPIRepository from '../../interactions/api/InteractionsAPIRepository';
 import type {
 	InteractionKey,
-	InteractionQueue,
 	InteractionResponseItem,
 } from '../../interactions/types/interaction';
 import { useUserinfoStore } from '../../userinfo/userInfoStore';
 import { requiresComment } from '../scripts/requiresComment';
 import type { EvaluationCardAnswer } from '../types/evaluationCardAnswer';
+
+type EvaluationCardQueue = {
+	position: number;
+	hasNext: boolean;
+};
 
 export const useEvaluationCardStore = defineStore(
 	'audit/evaluation-card',
@@ -24,7 +28,7 @@ export const useEvaluationCardStore = defineStore(
 		const scorecard = ref<WebitelAuditV1Scorecard | null>(null);
 		const answers = ref<Record<string, EvaluationCardAnswer>>({});
 		const comment = ref('');
-		const queue = ref<InteractionQueue | null>(null);
+		const queue = ref<EvaluationCardQueue | null>(null);
 
 		const hasAnswers = computed(() => Object.keys(answers.value).length > 0);
 
