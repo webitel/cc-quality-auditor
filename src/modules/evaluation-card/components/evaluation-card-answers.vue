@@ -7,7 +7,7 @@
       autoresize
     />
     <div class="evaluation-card-answers__actions">
-      <div v-tooltip="!isValid && t('evaluationCard.save.answerAllRequired')">
+      <div v-tooltip="!isValid && t('evaluationCard.answerAllRequired')">
         <wt-button
           :disabled="!isValid || !hasCreateAccess"
           :loading="isLoading"
@@ -18,27 +18,27 @@
       </div>
       <wt-button
         :disabled="!hasAnswers"
-        color="secondary"
-        @click="evaluationCardStore.clearAnswers"
+        :color="ButtonColor.SECONDARY"
+        @click="clearAnswers"
       >
         {{ t('reusable.cancel') }}
       </wt-button>
     </div>
     <evaluation-card-evaluation-exists-popup
       v-if="isExistsPopupOpened"
-      @close="isExistsPopupOpened = false"
+      @close="closeExistsPopup"
     />
   </div>
 </template>
 
 <script setup lang="ts">
-import { WtObject } from '@webitel/ui-sdk/enums';
+import { ButtonColor, WtObject } from '@webitel/ui-sdk/enums';
+import { StatusCodes } from 'http-status-codes';
 import { storeToRefs } from 'pinia';
-import { computed, ref } from 'vue';
+import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { useUserAccessControl } from '../../../app/composables/useUserAccessControl';
-import { requiresComment } from '../scripts/requiresComment';
 import { useEvaluationCardStore } from '../stores/evaluationCardStore';
 import EvaluationCardCriteria from './evaluation-card-criteria.vue';
 import EvaluationCardEvaluationExistsPopup from './evaluation-card-evaluation-exists-popup.vue';
@@ -46,29 +46,27 @@ import EvaluationCardEvaluationExistsPopup from './evaluation-card-evaluation-ex
 const { t } = useI18n();
 
 const evaluationCardStore = useEvaluationCardStore();
-const { scorecard, answers, comment, hasAnswers } =
+const { interaction, scorecard, comment, hasAnswers, isValid } =
 	storeToRefs(evaluationCardStore);
+const { clearAnswers, refreshInteraction, saveEvaluation } =
+	evaluationCardStore;
 const { hasCreateAccess } = useUserAccessControl(WtObject.AuditRating);
-
-const isValid = computed(() =>
-	scorecard.value.items
-		.flatMap(({ criterion, group }) => group?.criteria ?? criterion)
-		.every((criterion) => {
-			const answer = answers.value[criterion.id];
-			if (!answer) return !criterion.required || !!criterion.yes;
-			return !requiresComment(criterion, answer) || !!answer.comment;
-		}),
-);
 
 const isLoading = ref(false);
 const isExistsPopupOpened = ref(false);
 
+const closeExistsPopup = () => {
+	isExistsPopupOpened.value = false;
+	clearAnswers();
+	refreshInteraction(interaction.value);
+};
+
 const save = async () => {
 	try {
 		isLoading.value = true;
-		await evaluationCardStore.saveEvaluation();
+		await saveEvaluation();
 	} catch (err) {
-		isExistsPopupOpened.value = err.status === 409;
+		isExistsPopupOpened.value = err.status === StatusCodes.CONFLICT;
 	} finally {
 		isLoading.value = false;
 	}
