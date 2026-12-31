@@ -32,6 +32,7 @@
 </template>
 
 <script setup lang="ts">
+import { StatusCodes } from 'http-status-codes';
 import { storeToRefs } from 'pinia';
 import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -62,7 +63,7 @@ const save = async () => {
 		isLoading.value = true;
 		await saveEvaluation();
 	} catch (err) {
-		isExistsPopupOpened.value = err.status === 409;
+		isExistsPopupOpened.value = err.status === StatusCodes.CONFLICT;
 	} finally {
 		isLoading.value = false;
 	}

@@ -8,6 +8,7 @@ import {
 	notify,
 	snakeToCamel,
 } from '@webitel/api-services/api/transformers';
+import { StatusCodes } from 'http-status-codes';
 
 import {
 	getEvaluationBody,
@@ -128,7 +129,7 @@ const saveEvaluation = async (evaluation: SaveEvaluationParams) => {
 		);
 		return response.data;
 	} catch (err) {
-		if (err.status === 409) throw err;
+		if (err.status === StatusCodes.CONFLICT) throw err;
 		throw applyTransform(err, [
 			notify,
 		]);
