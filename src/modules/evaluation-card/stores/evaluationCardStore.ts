@@ -1,6 +1,6 @@
 import { InteractionStatus } from '@webitel/api-services/enums';
 import type { WebitelAuditV1Scorecard } from '@webitel/api-services/gen/models';
-import { defineStore } from 'pinia';
+import { defineStore, storeToRefs } from 'pinia';
 import { computed, ref } from 'vue';
 
 import InteractionsAPIRepository from '../../interactions/api/InteractionsAPIRepository';
@@ -16,6 +16,9 @@ import type { EvaluationCardAnswer } from '../types/evaluationCardAnswer';
 export const useEvaluationCardStore = defineStore(
 	'audit/evaluation-card',
 	() => {
+		const userinfoStore = useUserinfoStore();
+		const { userId } = storeToRefs(userinfoStore);
+
 		const interaction = ref<InteractionResponseItem | null>(null);
 		const isLoading = ref(false);
 		const scorecard = ref<WebitelAuditV1Scorecard | null>(null);
@@ -76,7 +79,7 @@ export const useEvaluationCardStore = defineStore(
 					InteractionStatus.Pending,
 				],
 				user: [
-					useUserinfoStore().userId,
+					userId.value,
 				],
 				page,
 				size: 1,

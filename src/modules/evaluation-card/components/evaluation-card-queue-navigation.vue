@@ -26,7 +26,8 @@ import { useEvaluationCardStore } from '../stores/evaluationCardStore';
 
 const { t } = useI18n();
 
-const { queue } = storeToRefs(useEvaluationCardStore());
+const evaluationCardStore = useEvaluationCardStore();
+const { queue } = storeToRefs(evaluationCardStore);
 const { openQueueInteraction } = useEvaluationQueueNavigation();
 
 const position = computed(() =>
