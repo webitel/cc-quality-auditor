@@ -58,6 +58,8 @@
 </template>
 
 <script setup lang="ts">
+import '../css/_variables.css';
+
 import type { WebitelAuditV1Criterion } from '@webitel/api-services/gen/models';
 import { ComponentSize } from '@webitel/ui-sdk/enums';
 import {
@@ -179,7 +181,7 @@ const clearAnswer = () => {
 }
 
 .evaluation-card-criterion--answered {
-  background: var(--p-comment-internal-foreground);
+  background: var(--evaluation-card-criterion-answered-background);
 }
 
 .evaluation-card-criterion__header {
