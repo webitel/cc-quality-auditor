@@ -92,6 +92,12 @@ export default {
 			popupDescription:
 				'Czy chcesz zmienić arkusz ocen? Odpowiedzi w bieżącym arkuszu zostaną wyczyszczone. Tej operacji nie można cofnąć.',
 		},
+		answerAllRequired: 'Odpowiedz na wszystkie wymagane kryteria',
+		evaluationExists: {
+			title: 'Ocena już istnieje',
+			popupDescription:
+				'Ta interakcja została już oceniona. Inny użytkownik zapisał ocenę tej interakcji, gdy nad nią pracowałeś. Twoje zmiany nie zostały zapisane.',
+		},
 	},
 	startPage: {
 		interactions: {

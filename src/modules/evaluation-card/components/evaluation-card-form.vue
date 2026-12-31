@@ -13,10 +13,7 @@
       :image="darkMode ? EvaluationUnavailableDark : EvaluationUnavailableLight"
       :text="t('evaluationCard.selectScorecard')"
     />
-    <evaluation-card-criteria
-      v-else
-      :items="scorecard.items"
-    />
+    <evaluation-card-answers v-else />
     <evaluation-card-change-scorecard-popup
       v-if="nextScorecard"
       @change="setScorecard(nextScorecard)"
@@ -36,13 +33,14 @@ import { useAppearanceStore } from '../../appearance/stores/appearanceStore';
 import EvaluationUnavailableDark from '../assets/evaluation-unavailable-dark.svg';
 import EvaluationUnavailableLight from '../assets/evaluation-unavailable-light.svg';
 import { useEvaluationCardStore } from '../stores/evaluationCardStore';
+import EvaluationCardAnswers from './evaluation-card-answers.vue';
 import EvaluationCardChangeScorecardPopup from './evaluation-card-change-scorecard-popup.vue';
-import EvaluationCardCriteria from './evaluation-card-criteria.vue';
 
 const { t } = useI18n();
 
 const evaluationCardStore = useEvaluationCardStore();
-const { interaction, scorecard, answers } = storeToRefs(evaluationCardStore);
+const { interaction, scorecard, hasAnswers } = storeToRefs(evaluationCardStore);
+const { clearAnswers } = evaluationCardStore;
 const { darkMode } = storeToRefs(useAppearanceStore());
 
 const isScorecardLocked = computed(
@@ -84,12 +82,12 @@ const nextScorecard = ref<WebitelAuditV1Scorecard | null>(null);
 
 const setScorecard = async ({ id }: WebitelAuditV1Scorecard) => {
 	await loadScorecard(id);
-	answers.value = {};
+	clearAnswers();
 	nextScorecard.value = null;
 };
 
 const changeScorecard = (value: WebitelAuditV1Scorecard) => {
-	if (Object.keys(answers.value).length) {
+	if (hasAnswers.value) {
 		nextScorecard.value = value;
 	} else {
 		setScorecard(value);
@@ -105,5 +103,6 @@ onMounted(selectInitialScorecard);
   flex: 1;
   flex-direction: column;
   gap: var(--spacing-sm);
+  min-height: 0;
 }
 </style>

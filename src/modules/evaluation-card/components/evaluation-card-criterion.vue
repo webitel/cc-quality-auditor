@@ -70,7 +70,7 @@ import {
 import { storeToRefs } from 'pinia';
 import { computed, ref } from 'vue';
 
-import { CriterionType } from '../enums/CriterionType.enum';
+import { requiresComment } from '../scripts/requiresComment';
 import { useEvaluationCardStore } from '../stores/evaluationCardStore';
 import type { EvaluationCardAnswer } from '../types/evaluationCardAnswer';
 import EvaluationCardCriterionDescriptionPopup from './evaluation-card-criterion-description-popup.vue';
@@ -86,10 +86,6 @@ const answer = computed(() => answers.value[criterion.id]);
 
 const isCommentOpened = ref(false);
 const isDescriptionOpened = ref(false);
-
-const criterionType = computed(() =>
-	Object.values(CriterionType).find((type) => criterion[type]),
-);
 
 const answerField = computed(() => {
 	const { score, choice, yes, allowNa } = criterion;
@@ -152,22 +148,9 @@ const updateComment = (comment: string) => {
 	};
 };
 
-const isCommentRequired = computed(() => {
-	const { score, optionId, yes } = answer.value ?? {};
-	switch (criterionType.value) {
-		case CriterionType.Score:
-			return (
-				criterion.score.commentThreshold != null &&
-				score != null &&
-				score <= criterion.score.commentThreshold
-			);
-		case CriterionType.Choice:
-			return !!criterion.choice.options?.find(({ id }) => id === optionId)
-				?.commentRequired;
-		case CriterionType.Yes:
-			return yes && (criterion.yes.commentRequired || criterion.yes.critical);
-	}
-});
+const isCommentRequired = computed(() =>
+	requiresComment(criterion, answer.value),
+);
 
 const isCommentShown = computed(
 	() =>

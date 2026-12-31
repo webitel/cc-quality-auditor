@@ -30,7 +30,6 @@ const { items } = defineProps<{
 <style scoped>
 .evaluation-card-criteria {
   display: flex;
-  flex: 1;
   flex-direction: column;
   gap: var(--spacing-sm);
   min-height: 0;
