@@ -92,8 +92,8 @@ export default {
 			popupDescription:
 				"Baholash varaqasini o'zgartirmoqchimisiz? Joriy varaqadagi javoblar tozalanadi. Bu amalni bekor qilib bo'lmaydi.",
 		},
-		save: {
-			answerAllRequired: 'Barcha majburiy mezonlarga javob bering',
+		answerAllRequired: 'Barcha majburiy mezonlarga javob bering',
+		evaluationExists: {
 			title: 'Baholash allaqachon mavjud',
 			popupDescription:
 				"Bu o'zaro aloqa allaqachon baholangan. Siz ishlayotganingizda boshqa foydalanuvchi baholashni saqladi. O'zgarishlaringiz saqlanmadi.",

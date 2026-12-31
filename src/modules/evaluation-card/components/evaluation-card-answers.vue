@@ -7,7 +7,7 @@
       autoresize
     />
     <div class="evaluation-card-answers__actions">
-      <div v-tooltip="!isValid && t('evaluationCard.save.answerAllRequired')">
+      <div v-tooltip="!isValid && t('evaluationCard.answerAllRequired')">
         <wt-button
           :disabled="!isValid"
           :loading="isLoading"

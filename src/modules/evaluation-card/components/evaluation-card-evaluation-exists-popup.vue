@@ -5,7 +5,7 @@
     @close="emit('close')"
   >
     <template #title>
-      {{ $t('evaluationCard.save.title') }}
+      {{ $t('evaluationCard.evaluationExists.title') }}
     </template>
     <template #main>
       <div class="evaluation-card-evaluation-exists-popup__content">
@@ -13,7 +13,7 @@
           icon="attention"
           color="error"
         />
-        <p>{{ $t('evaluationCard.save.popupDescription') }}</p>
+        <p>{{ $t('evaluationCard.evaluationExists.popupDescription') }}</p>
       </div>
     </template>
     <template #actions>
