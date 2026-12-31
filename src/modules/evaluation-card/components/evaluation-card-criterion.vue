@@ -60,9 +60,11 @@
 
 <script setup lang="ts">
 import type { WebitelAuditV1Criterion } from '@webitel/api-services/gen/models';
-import AuditFormQuestionOptions from '@webitel/ui-sdk/src/modules/AuditForm/components/form-questions/options/audit-form-question-options.vue';
-import AuditFormQuestionScore from '@webitel/ui-sdk/src/modules/AuditForm/components/form-questions/score/audit-form-question-score.vue';
-import AuditFormQuestionYes from '@webitel/ui-sdk/src/modules/AuditForm/components/form-questions/yes/audit-form-question-yes.vue';
+import {
+	AuditFormQuestionOptions,
+	AuditFormQuestionScore,
+	AuditFormQuestionYes,
+} from '@webitel/ui-sdk/modules/AuditForm';
 import { storeToRefs } from 'pinia';
 import { computed, ref } from 'vue';
 
