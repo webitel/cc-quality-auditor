@@ -1,7 +1,7 @@
 <template>
   <wt-popup
     class="evaluation-card-change-scorecard-popup"
-    size="sm"
+    :size="ComponentSize.SM"
     @close="emit('close')"
   >
     <template #title>
@@ -11,7 +11,7 @@
       <div class="evaluation-card-change-scorecard-popup__content">
         <wt-icon
           icon="attention"
-          color="error"
+          :color="IconColor.ERROR"
         />
         <p>{{ $t('evaluationCard.changeScorecard.popupDescription') }}</p>
       </div>
@@ -21,7 +21,7 @@
         {{ $t('evaluationCard.changeScorecard.action') }}
       </wt-button>
       <wt-button
-        color="secondary"
+        :color="ButtonColor.SECONDARY"
         @click="emit('close')"
       >
         {{ $t('reusable.cancel') }}
@@ -31,6 +31,8 @@
 </template>
 
 <script setup lang="ts">
+import { ButtonColor, ComponentSize, IconColor } from '@webitel/ui-sdk/enums';
+
 const emit = defineEmits<{
 	change: [];
 	close: [];

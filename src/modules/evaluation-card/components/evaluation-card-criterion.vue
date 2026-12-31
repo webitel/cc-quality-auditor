@@ -7,7 +7,7 @@
       <wt-icon
         v-if="criterion.yes?.critical"
         icon="violation--filled"
-        size="md"
+        :size="ComponentSize.MD"
       />
       <p
         :class="{ 'evaluation-card-criterion__name--required': isRequired }"
@@ -59,6 +59,7 @@
 
 <script setup lang="ts">
 import type { WebitelAuditV1Criterion } from '@webitel/api-services/gen/models';
+import { ComponentSize } from '@webitel/ui-sdk/enums';
 import {
 	AuditFormQuestionOptions,
 	AuditFormQuestionScore,

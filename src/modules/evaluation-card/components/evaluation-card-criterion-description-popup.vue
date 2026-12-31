@@ -10,7 +10,7 @@
     </template>
     <template #actions>
       <wt-button
-        color="secondary"
+        :color="ButtonColor.SECONDARY"
         @click="emit('close')"
       >
         {{ $t('reusable.close') }}
@@ -20,6 +20,8 @@
 </template>
 
 <script setup lang="ts">
+import { ButtonColor } from '@webitel/ui-sdk/enums';
+
 defineProps<{
 	description: string;
 }>();
