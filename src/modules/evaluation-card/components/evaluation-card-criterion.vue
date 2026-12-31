@@ -1,0 +1,211 @@
+<template>
+  <div
+    :class="{ 'evaluation-card-criterion--answered': answer }"
+    class="evaluation-card-criterion"
+  >
+    <div class="evaluation-card-criterion__header">
+      <wt-icon
+        v-if="criterion.yes?.critical"
+        icon="violation--filled"
+        :size="ComponentSize.MD"
+      />
+      <p
+        :class="{ 'evaluation-card-criterion__name--required': answerField.required }"
+        class="evaluation-card-criterion__name"
+      >
+        {{ criterion.text }}
+      </p>
+      <wt-icon-btn
+        v-tooltip="$t('evaluationCard.addComment')"
+        :disabled="!answer"
+        icon="add-comment"
+        @click="isCommentOpened = true"
+      />
+      <wt-icon-btn
+        v-tooltip="$t('evaluationCard.clearSection')"
+        :disabled="!answer"
+        icon="clear"
+        @click="clearAnswer"
+      />
+      <wt-icon-btn
+        v-if="criterion.description"
+        icon="rounded-info"
+        @click="isDescriptionOpened = true"
+      />
+    </div>
+    <component
+      :is="answerField.component"
+      :answer="auditFormAnswer"
+      :question="answerField.question"
+      mode="read"
+      @update:answer="updateAnswer"
+    />
+    <wt-textarea
+      v-if="isCommentShown"
+      :model-value="answer.comment"
+      :label="isCommentRequired && $t('reusable.comment')"
+      :placeholder="$t('evaluationCard.writeComment')"
+      :required="isCommentRequired"
+      autoresize
+      @update:model-value="updateComment"
+    />
+    <evaluation-card-criterion-description-popup
+      v-if="isDescriptionOpened"
+      :description="criterion.description"
+      @close="isDescriptionOpened = false"
+    />
+  </div>
+</template>
+
+<script setup lang="ts">
+import '../css/_variables.css';
+
+import type { WebitelAuditV1Criterion } from '@webitel/api-services/gen/models';
+import { ComponentSize } from '@webitel/ui-sdk/enums';
+import {
+	AuditFormQuestionOptions,
+	AuditFormQuestionScore,
+	AuditFormQuestionYes,
+} from '@webitel/ui-sdk/modules/AuditForm';
+import { storeToRefs } from 'pinia';
+import { computed, ref } from 'vue';
+
+import { CriterionType } from '../enums/CriterionType.enum';
+import { useEvaluationCardStore } from '../stores/evaluationCardStore';
+import type { EvaluationCardAnswer } from '../types/evaluationCardAnswer';
+import EvaluationCardCriterionDescriptionPopup from './evaluation-card-criterion-description-popup.vue';
+
+const { criterion } = defineProps<{
+	criterion: WebitelAuditV1Criterion;
+}>();
+
+const evaluationCardStore = useEvaluationCardStore();
+const { answers } = storeToRefs(evaluationCardStore);
+
+const answer = computed(() => answers.value[criterion.id]);
+
+const isCommentOpened = ref(false);
+const isDescriptionOpened = ref(false);
+
+const criterionType = computed(() =>
+	Object.values(CriterionType).find((type) => criterion[type]),
+);
+
+const answerField = computed(() => {
+	const { score, choice, yes, allowNa } = criterion;
+	if (score)
+		return {
+			component: AuditFormQuestionScore,
+			required: score.required,
+			question: {
+				allowNa,
+				min: score.scale?.first,
+				max: score.scale?.last,
+			},
+		};
+	if (choice)
+		return {
+			component: AuditFormQuestionOptions,
+			required: choice.required,
+			question: {
+				allowNa,
+				options: choice.options,
+			},
+		};
+	return {
+		component: AuditFormQuestionYes,
+		question: {
+			allowNa,
+			criticalViolation: yes?.critical,
+		},
+	};
+});
+
+const auditFormAnswer = computed(() => {
+	if (!answer.value) return null;
+	const { yes, ...formAnswer } = answer.value;
+	return yes == null
+		? formAnswer
+		: {
+				...formAnswer,
+				score: Number(yes),
+			};
+});
+
+const updateAnswer = ({ score, ...newAnswer }: EvaluationCardAnswer) => {
+	answers.value[criterion.id] =
+		criterion.yes && score != null
+			? {
+					...newAnswer,
+					yes: !!score,
+				}
+			: {
+					...newAnswer,
+					score,
+				};
+};
+
+const updateComment = (comment: string) => {
+	answers.value[criterion.id] = {
+		...answer.value,
+		comment,
+	};
+};
+
+const isCommentRequired = computed(() => {
+	const { score, optionId, yes } = answer.value ?? {};
+	switch (criterionType.value) {
+		case CriterionType.Score:
+			return (
+				criterion.score.commentThreshold != null &&
+				score != null &&
+				score <= criterion.score.commentThreshold
+			);
+		case CriterionType.Choice:
+			return !!criterion.choice.options?.find(({ id }) => id === optionId)
+				?.commentRequired;
+		case CriterionType.Yes:
+			return yes && (criterion.yes.commentRequired || criterion.yes.critical);
+	}
+});
+
+const isCommentShown = computed(
+	() =>
+		isCommentOpened.value || isCommentRequired.value || !!answer.value?.comment,
+);
+
+const clearAnswer = () => {
+	delete answers.value[criterion.id];
+	isCommentOpened.value = false;
+};
+</script>
+
+<style scoped>
+.evaluation-card-criterion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-sm);
+  border-radius: var(--border-radius);
+  box-shadow: var(--elevation-1);
+}
+
+.evaluation-card-criterion--answered {
+  background: var(--evaluation-card-criterion-answered-background);
+}
+
+.evaluation-card-criterion__header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.evaluation-card-criterion__name {
+  flex: 1;
+}
+
+.evaluation-card-criterion__name--required:after {
+  content: '*';
+  color: var(--error-color);
+}
+</style>
