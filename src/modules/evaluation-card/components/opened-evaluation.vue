@@ -27,12 +27,13 @@
         <opened-evaluation-tabs
           :interaction="interaction"
           :collapsed="isEvaluationPanelCollapsed"
+          :show-panel-toggle="hasReadAccess"
           class="opened-evaluation__panel"
           @toggle="toggleEvaluationPanel"
           @reload="loadRouteInteraction"
         />
         <evaluation-card-scorecard
-          v-if="!isEvaluationPanelCollapsed"
+          v-if="hasReadAccess && !isEvaluationPanelCollapsed"
           class="opened-evaluation__panel"
         />
       </template>
@@ -74,7 +75,9 @@ const { close } = useClose(section);
 const evaluationCardStore = useEvaluationCardStore();
 const { interaction, isLoading } = storeToRefs(evaluationCardStore);
 const { userId } = storeToRefs(useUserinfoStore());
-const { hasCreateAccess } = useUserAccessControl(WtObject.AuditRating);
+const { hasReadAccess, hasCreateAccess } = useUserAccessControl(
+	WtObject.AuditRating,
+);
 
 const isSkipPopupOpened = ref(false);
 

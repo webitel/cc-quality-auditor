@@ -9,7 +9,7 @@
     <div class="evaluation-card-answers__actions">
       <div v-tooltip="!isValid && t('evaluationCard.answerAllRequired')">
         <wt-button
-          :disabled="!isValid"
+          :disabled="!isValid || !hasCreateAccess"
           :loading="isLoading"
           @click="save"
         >
@@ -32,12 +32,13 @@
 </template>
 
 <script setup lang="ts">
-import { ButtonColor } from '@webitel/ui-sdk/enums';
+import { ButtonColor, WtObject } from '@webitel/ui-sdk/enums';
 import { StatusCodes } from 'http-status-codes';
 import { storeToRefs } from 'pinia';
 import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
+import { useUserAccessControl } from '../../../app/composables/useUserAccessControl';
 import { useEvaluationCardStore } from '../stores/evaluationCardStore';
 import EvaluationCardCriteria from './evaluation-card-criteria.vue';
 import EvaluationCardEvaluationExistsPopup from './evaluation-card-evaluation-exists-popup.vue';
@@ -49,6 +50,7 @@ const { interaction, scorecard, comment, hasAnswers, isValid } =
 	storeToRefs(evaluationCardStore);
 const { clearAnswers, refreshInteraction, saveEvaluation } =
 	evaluationCardStore;
+const { hasCreateAccess } = useUserAccessControl(WtObject.AuditRating);
 
 const isLoading = ref(false);
 const isExistsPopupOpened = ref(false);

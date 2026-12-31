@@ -13,6 +13,7 @@
     </template>
     <template #panel-toggle>
       <wt-icon-btn
+        v-if="showPanelToggle"
         :icon="`panel-${collapsed ? 'collapse' : 'expand'}`"
         @click="emit('toggle')"
       />
@@ -36,6 +37,7 @@ import OpenedEvaluationScreenRecording from './opened-evaluation-screen-recordin
 const { interaction } = defineProps<{
 	interaction: InteractionResponseItem | null;
 	collapsed: boolean;
+	showPanelToggle: boolean;
 }>();
 
 const emit = defineEmits<{
