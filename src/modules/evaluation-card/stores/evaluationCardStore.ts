@@ -7,6 +7,7 @@ import type {
 	InteractionKey,
 	InteractionResponseItem,
 } from '../../interactions/types/interaction';
+import { requiresComment } from '../scripts/requiresComment';
 import type { EvaluationCardAnswer } from '../types/evaluationCardAnswer';
 
 export const useEvaluationCardStore = defineStore(
@@ -19,6 +20,16 @@ export const useEvaluationCardStore = defineStore(
 		const comment = ref('');
 
 		const hasAnswers = computed(() => Object.keys(answers.value).length > 0);
+
+		const isValid = computed(() =>
+			scorecard.value?.items
+				.flatMap(({ criterion, group }) => group?.criteria ?? criterion)
+				.every((criterion) => {
+					const answer = answers.value[criterion.id];
+					if (!answer) return !(criterion.score ?? criterion.choice)?.required;
+					return !requiresComment(criterion, answer) || !!answer.comment;
+				}),
+		);
 
 		const clearAnswers = () => {
 			answers.value = {};
@@ -62,6 +73,7 @@ export const useEvaluationCardStore = defineStore(
 			answers,
 			comment,
 			hasAnswers,
+			isValid,
 			clearAnswers,
 			loadInteraction,
 			refreshInteraction,

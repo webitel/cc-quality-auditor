@@ -33,10 +33,9 @@
 
 <script setup lang="ts">
 import { storeToRefs } from 'pinia';
-import { computed, ref } from 'vue';
+import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-import { requiresComment } from '../scripts/requiresComment';
 import { useEvaluationCardStore } from '../stores/evaluationCardStore';
 import EvaluationCardCriteria from './evaluation-card-criteria.vue';
 import EvaluationCardEvaluationExistsPopup from './evaluation-card-evaluation-exists-popup.vue';
@@ -44,18 +43,8 @@ import EvaluationCardEvaluationExistsPopup from './evaluation-card-evaluation-ex
 const { t } = useI18n();
 
 const evaluationCardStore = useEvaluationCardStore();
-const { scorecard, answers, comment, hasAnswers } =
+const { scorecard, comment, hasAnswers, isValid } =
 	storeToRefs(evaluationCardStore);
-
-const isValid = computed(() =>
-	scorecard.value.items
-		.flatMap(({ criterion, group }) => group?.criteria ?? criterion)
-		.every((criterion) => {
-			const answer = answers.value[criterion.id];
-			if (!answer) return !criterion.required || !!criterion.yes;
-			return !requiresComment(criterion, answer) || !!answer.comment;
-		}),
-);
 
 const isLoading = ref(false);
 const isExistsPopupOpened = ref(false);
