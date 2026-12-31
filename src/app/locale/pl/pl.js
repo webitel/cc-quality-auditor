@@ -98,6 +98,10 @@ export default {
 			popupDescription:
 				'Ta interakcja została już oceniona. Inny użytkownik zapisał ocenę tej interakcji, gdy nad nią pracowałeś. Twoje zmiany nie zostały zapisane.',
 		},
+		queue: {
+			position: '{n} z {m}',
+			saveAndNext: 'Zapisz i następna',
+		},
 	},
 	startPage: {
 		interactions: {

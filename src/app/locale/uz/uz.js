@@ -98,6 +98,10 @@ export default {
 			popupDescription:
 				"Bu o'zaro aloqa allaqachon baholangan. Siz ishlayotganingizda boshqa foydalanuvchi baholashni saqladi. O'zgarishlaringiz saqlanmadi.",
 		},
+		queue: {
+			position: '{m} tadan {n}',
+			saveAndNext: 'Saqlash va keyingisi',
+		},
 	},
 	startPage: {
 		interactions: {
