@@ -26,7 +26,7 @@
     </div>
     <evaluation-card-evaluation-exists-popup
       v-if="isExistsPopupOpened"
-      @close="isExistsPopupOpened = false"
+      @close="closeExistsPopup"
     />
   </div>
 </template>
@@ -48,6 +48,12 @@ const { scorecard, comment, hasAnswers, isValid } =
 
 const isLoading = ref(false);
 const isExistsPopupOpened = ref(false);
+
+const closeExistsPopup = () => {
+	isExistsPopupOpened.value = false;
+	evaluationCardStore.clearAnswers();
+	evaluationCardStore.refreshInteraction(evaluationCardStore.interaction);
+};
 
 const save = async () => {
 	try {

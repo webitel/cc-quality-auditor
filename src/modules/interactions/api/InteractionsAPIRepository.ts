@@ -128,6 +128,7 @@ const saveEvaluation = async (evaluation: SaveEvaluationParams) => {
 		);
 		return response.data;
 	} catch (err) {
+		if (err.status === 409) throw err;
 		throw applyTransform(err, [
 			notify,
 		]);
