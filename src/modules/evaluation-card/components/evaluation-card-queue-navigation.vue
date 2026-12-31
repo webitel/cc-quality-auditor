@@ -6,7 +6,7 @@
       @click="openQueueInteraction(queue.position - 1)"
     />
     <span class="typo-body-2">
-      {{ position }}
+      {{ queue.position }}
     </span>
     <wt-icon-btn
       :disabled="!queue.hasNext"
@@ -20,12 +20,9 @@
 import { InteractionStatus } from '@webitel/api-services/enums';
 import { storeToRefs } from 'pinia';
 import { computed } from 'vue';
-import { useI18n } from 'vue-i18n';
 
 import { useEvaluationQueueNavigation } from '../composables/useEvaluationQueueNavigation';
 import { useEvaluationCardStore } from '../stores/evaluationCardStore';
-
-const { t } = useI18n();
 
 const evaluationCardStore = useEvaluationCardStore();
 const { interaction, queue } = storeToRefs(evaluationCardStore);
@@ -35,12 +32,6 @@ const nextPosition = computed(() =>
 	interaction.value.status === InteractionStatus.Pending
 		? queue.value.position + 1
 		: queue.value.position,
-);
-
-const position = computed(() =>
-	t('evaluationCard.queue.position', {
-		n: queue.value.position,
-	}),
 );
 </script>
 
