@@ -70,6 +70,7 @@ import { computed, ref } from 'vue';
 
 import { CriterionType } from '../enums/CriterionType.enum';
 import { useEvaluationCardStore } from '../stores/evaluationCardStore';
+import type { EvaluationCardAnswer } from '../types/evaluationCardAnswer';
 import EvaluationCardCriterionDescriptionPopup from './evaluation-card-criterion-description-popup.vue';
 
 const { criterion } = defineProps<{
@@ -108,52 +109,28 @@ const auditFormQuestion = computed(() => ({
 	criticalViolation: criterion.yes?.critical,
 }));
 
-const toFormScore = () => {
-	const { na, yes, optionId, score } = answer.value;
-	if (na) return 'na';
-	switch (criterionType.value) {
-		case CriterionType.Score:
-			return score;
-		case CriterionType.Choice:
-			return optionId;
-		case CriterionType.Yes:
-			return yes ? 1 : 0;
-	}
-};
-
-const toAnswer = (score: number | string) => {
-	if (score === 'na')
-		return {
-			na: true,
-		};
-	switch (criterionType.value) {
-		case CriterionType.Score:
-			return {
-				score: Number(score),
+const auditFormAnswer = computed(() => {
+	if (!answer.value) return null;
+	const { yes, ...formAnswer } = answer.value;
+	return yes == null
+		? formAnswer
+		: {
+				...formAnswer,
+				score: Number(yes),
 			};
-		case CriterionType.Choice:
-			return {
-				optionId: String(score),
-			};
-		case CriterionType.Yes:
-			return {
-				yes: score === 1,
-			};
-	}
-};
+});
 
-const auditFormAnswer = computed(
-	() =>
-		answer.value && {
-			score: toFormScore(),
-		},
-);
-
-const updateAnswer = ({ score }) => {
-	answers.value[criterion.id] = {
-		...toAnswer(score),
-		comment: answer.value?.comment,
-	};
+const updateAnswer = ({ score, ...newAnswer }: EvaluationCardAnswer) => {
+	answers.value[criterion.id] =
+		criterion.yes && score != null
+			? {
+					...newAnswer,
+					yes: !!score,
+				}
+			: {
+					...newAnswer,
+					score,
+				};
 };
 
 const updateComment = (comment: string) => {
