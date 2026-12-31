@@ -1,0 +1,5 @@
+:root {
+	--evaluation-card-criterion-answered-background: var(
+		--p-comment-internal-foreground
+	);
+}

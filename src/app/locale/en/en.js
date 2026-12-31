@@ -91,8 +91,8 @@ export default {
 			popupDescription:
 				"Do you want to change the scorecard? Your answers for the current scorecard will be cleared. This can't be undone.",
 		},
-		save: {
-			answerAllRequired: 'Answer all required criteria',
+		answerAllRequired: 'Answer all required criteria',
+		evaluationExists: {
 			title: 'Evaluation already exists',
 			popupDescription:
 				"This interaction has already been evaluated. Another user saved an evaluation for this interaction while you were working on it. Your changes weren't saved.",

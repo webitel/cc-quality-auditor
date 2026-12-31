@@ -201,6 +201,7 @@ const findItems = (filter: SearchFilter = {}, sort?: string) =>
 		sort,
 	);
 
+// saving the first Pending interaction always returns 409, to check the "Evaluation already exists" popup
 const conflictInteraction = interactionsMock.find(
 	({ status }) => status === InteractionStatus.Pending,
 );

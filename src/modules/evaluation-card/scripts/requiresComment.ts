@@ -1,9 +1,10 @@
+import type { WebitelAuditV1Criterion } from '@webitel/api-services/gen/models';
+
 import { CriterionType } from '../enums/CriterionType.enum';
 import type { EvaluationCardAnswer } from '../types/evaluationCardAnswer';
-import type { EvaluationCardCriterion } from '../types/evaluationCardCriterion';
 
 export const requiresComment = (
-	criterion: EvaluationCardCriterion,
+	criterion: WebitelAuditV1Criterion,
 	answer?: EvaluationCardAnswer,
 ) => {
 	const { score, optionId, yes } = answer ?? {};

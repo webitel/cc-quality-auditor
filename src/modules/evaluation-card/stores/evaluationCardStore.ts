@@ -1,4 +1,5 @@
 import { InteractionStatus } from '@webitel/api-services/enums';
+import type { WebitelAuditV1Scorecard } from '@webitel/api-services/gen/models';
 import { defineStore } from 'pinia';
 import { computed, ref } from 'vue';
 
@@ -9,20 +10,30 @@ import type {
 	InteractionResponseItem,
 } from '../../interactions/types/interaction';
 import { useUserinfoStore } from '../../userinfo/userInfoStore';
+import { requiresComment } from '../scripts/requiresComment';
 import type { EvaluationCardAnswer } from '../types/evaluationCardAnswer';
-import type { EvaluationCardScorecard } from '../types/evaluationCardScorecard';
 
 export const useEvaluationCardStore = defineStore(
 	'audit/evaluation-card',
 	() => {
 		const interaction = ref<InteractionResponseItem | null>(null);
 		const isLoading = ref(false);
-		const scorecard = ref<EvaluationCardScorecard | null>(null);
+		const scorecard = ref<WebitelAuditV1Scorecard | null>(null);
 		const answers = ref<Record<string, EvaluationCardAnswer>>({});
 		const comment = ref('');
 		const queue = ref<InteractionQueue | null>(null);
 
 		const hasAnswers = computed(() => Object.keys(answers.value).length > 0);
+
+		const isValid = computed(() =>
+			scorecard.value?.items
+				.flatMap(({ criterion, group }) => group?.criteria ?? criterion)
+				.every((criterion) => {
+					const answer = answers.value[criterion.id];
+					if (!answer) return !(criterion.score ?? criterion.choice)?.required;
+					return !requiresComment(criterion, answer) || !!answer.comment;
+				}),
+		);
 
 		const clearAnswers = () => {
 			answers.value = {};
@@ -90,6 +101,7 @@ export const useEvaluationCardStore = defineStore(
 			answers,
 			comment,
 			hasAnswers,
+			isValid,
 			clearAnswers,
 			loadInteraction,
 			refreshInteraction,

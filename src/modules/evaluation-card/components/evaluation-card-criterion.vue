@@ -7,10 +7,10 @@
       <wt-icon
         v-if="criterion.yes?.critical"
         icon="violation--filled"
-        size="md"
+        :size="ComponentSize.MD"
       />
       <p
-        :class="{ 'evaluation-card-criterion__name--required': criterion.required }"
+        :class="{ 'evaluation-card-criterion__name--required': answerField.required }"
         class="evaluation-card-criterion__name"
       >
         {{ criterion.text }}
@@ -34,20 +34,20 @@
       />
     </div>
     <component
-      :is="answerComponent"
+      :is="answerField.component"
       :answer="auditFormAnswer"
-      :question="auditFormQuestion"
+      :question="answerField.question"
       mode="read"
       @update:answer="updateAnswer"
     />
     <wt-textarea
       v-if="isCommentShown"
-      v-model:model-value="answers[criterion.id].comment"
-      class="evaluation-card-criterion__comment"
+      :model-value="answer.comment"
       :label="isCommentRequired && $t('reusable.comment')"
       :placeholder="$t('evaluationCard.writeComment')"
       :required="isCommentRequired"
       autoresize
+      @update:model-value="updateComment"
     />
     <evaluation-card-criterion-description-popup
       v-if="isDescriptionOpened"
@@ -58,20 +58,25 @@
 </template>
 
 <script setup lang="ts">
-import AuditFormQuestionOptions from '@webitel/ui-sdk/src/modules/AuditForm/components/form-questions/options/audit-form-question-options.vue';
-import AuditFormQuestionScore from '@webitel/ui-sdk/src/modules/AuditForm/components/form-questions/score/audit-form-question-score.vue';
-import AuditFormQuestionYes from '@webitel/ui-sdk/src/modules/AuditForm/components/form-questions/yes/audit-form-question-yes.vue';
+import '../css/_variables.css';
+
+import type { WebitelAuditV1Criterion } from '@webitel/api-services/gen/models';
+import { ComponentSize } from '@webitel/ui-sdk/enums';
+import {
+	AuditFormQuestionOptions,
+	AuditFormQuestionScore,
+	AuditFormQuestionYes,
+} from '@webitel/ui-sdk/modules/AuditForm';
 import { storeToRefs } from 'pinia';
 import { computed, ref } from 'vue';
 
-import { CriterionType } from '../enums/CriterionType.enum';
 import { requiresComment } from '../scripts/requiresComment';
 import { useEvaluationCardStore } from '../stores/evaluationCardStore';
-import type { EvaluationCardCriterion } from '../types/evaluationCardCriterion';
+import type { EvaluationCardAnswer } from '../types/evaluationCardAnswer';
 import EvaluationCardCriterionDescriptionPopup from './evaluation-card-criterion-description-popup.vue';
 
 const { criterion } = defineProps<{
-	criterion: EvaluationCardCriterion;
+	criterion: WebitelAuditV1Criterion;
 }>();
 
 const evaluationCardStore = useEvaluationCardStore();
@@ -82,71 +87,64 @@ const answer = computed(() => answers.value[criterion.id]);
 const isCommentOpened = ref(false);
 const isDescriptionOpened = ref(false);
 
-const AnswerComponents = {
-	[CriterionType.Score]: AuditFormQuestionScore,
-	[CriterionType.Choice]: AuditFormQuestionOptions,
-	[CriterionType.Yes]: AuditFormQuestionYes,
-};
-
-const criterionType = computed(() =>
-	Object.values(CriterionType).find((type) => criterion[type]),
-);
-
-const answerComponent = computed(() => AnswerComponents[criterionType.value]);
-
-const auditFormQuestion = computed(() => ({
-	min: criterion.score?.scale?.first,
-	max: criterion.score?.scale?.last,
-	options: criterion.choice?.options,
-	allowNa: criterion.allowNa,
-	criticalViolation: criterion.yes?.critical,
-}));
-
-const toFormScore = () => {
-	const { na, yes, optionId, score } = answer.value;
-	if (na) return 'na';
-	switch (criterionType.value) {
-		case CriterionType.Score:
-			return score;
-		case CriterionType.Choice:
-			return optionId;
-		case CriterionType.Yes:
-			return yes ? 1 : 0;
-	}
-};
-
-const toAnswer = (score: number | string) => {
-	if (score === 'na')
+const answerField = computed(() => {
+	const { score, choice, yes, allowNa } = criterion;
+	if (score)
 		return {
-			na: true,
+			component: AuditFormQuestionScore,
+			required: score.required,
+			question: {
+				allowNa,
+				min: score.scale?.first,
+				max: score.scale?.last,
+			},
 		};
-	switch (criterionType.value) {
-		case CriterionType.Score:
-			return {
-				score: Number(score),
+	if (choice)
+		return {
+			component: AuditFormQuestionOptions,
+			required: choice.required,
+			question: {
+				allowNa,
+				options: choice.options,
+			},
+		};
+	return {
+		component: AuditFormQuestionYes,
+		question: {
+			allowNa,
+			criticalViolation: yes?.critical,
+		},
+	};
+});
+
+const auditFormAnswer = computed(() => {
+	if (!answer.value) return null;
+	const { yes, ...formAnswer } = answer.value;
+	return yes == null
+		? formAnswer
+		: {
+				...formAnswer,
+				score: Number(yes),
 			};
-		case CriterionType.Choice:
-			return {
-				optionId: String(score),
-			};
-		case CriterionType.Yes:
-			return {
-				yes: score === 1,
-			};
-	}
+});
+
+const updateAnswer = ({ score, ...newAnswer }: EvaluationCardAnswer) => {
+	answers.value[criterion.id] =
+		criterion.yes && score != null
+			? {
+					...newAnswer,
+					yes: !!score,
+				}
+			: {
+					...newAnswer,
+					score,
+				};
 };
 
-const auditFormAnswer = computed(
-	() =>
-		answer.value && {
-			score: toFormScore(),
-		},
-);
-
-const updateAnswer = ({ score }) => {
+const updateComment = (comment: string) => {
 	answers.value[criterion.id] = {
-		...toAnswer(score),
-		comment: answer.value?.comment,
+		...answer.value,
+		comment,
 	};
 };
 
@@ -175,12 +173,8 @@ const clearAnswer = () => {
   box-shadow: var(--elevation-1);
 }
 
-.evaluation-card-criterion__comment :deep(.wt-textarea__textarea) {
-  min-height: auto;
-}
-
 .evaluation-card-criterion--answered {
-  background: var(--p-comment-internal-foreground);
+  background: var(--evaluation-card-criterion-answered-background);
 }
 
 .evaluation-card-criterion__header {

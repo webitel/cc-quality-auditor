@@ -27,6 +27,7 @@
         <opened-evaluation-tabs
           :interaction="interaction"
           :collapsed="isEvaluationPanelCollapsed"
+          :show-panel-toggle="hasReadAccess"
           class="opened-evaluation__panel"
           @toggle="toggleEvaluationPanel"
           @reload="loadRouteInteraction"

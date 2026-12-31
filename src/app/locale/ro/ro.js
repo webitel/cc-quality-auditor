@@ -91,8 +91,8 @@ export default {
 			popupDescription:
 				'Doriți să schimbați fișa de evaluare? Răspunsurile din fișa curentă vor fi șterse. Această acțiune nu poate fi anulată.',
 		},
-		save: {
-			answerAllRequired: 'Răspundeți la toate criteriile obligatorii',
+		answerAllRequired: 'Răspundeți la toate criteriile obligatorii',
+		evaluationExists: {
 			title: 'Evaluarea există deja',
 			popupDescription:
 				'Această interacțiune a fost deja evaluată. Un alt utilizator a salvat o evaluare pentru această interacțiune în timp ce lucrați la ea. Modificările dvs. nu au fost salvate.',
