@@ -43,7 +43,6 @@
     <wt-textarea
       v-if="isCommentShown"
       :model-value="answer.comment"
-      class="evaluation-card-criterion__comment"
       :label="isCommentRequired && $t('reusable.comment')"
       :placeholder="$t('evaluationCard.writeComment')"
       :required="isCommentRequired"
@@ -176,10 +175,6 @@ const clearAnswer = () => {
   padding: var(--spacing-sm);
   border-radius: var(--border-radius);
   box-shadow: var(--elevation-1);
-}
-
-.evaluation-card-criterion__comment :deep(.wt-textarea__textarea) {
-  min-height: auto;
 }
 
 .evaluation-card-criterion--answered {
