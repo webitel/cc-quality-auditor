@@ -10,7 +10,7 @@
         :size="ComponentSize.MD"
       />
       <p
-        :class="{ 'evaluation-card-criterion__name--required': isRequired }"
+        :class="{ 'evaluation-card-criterion__name--required': answerField.required }"
         class="evaluation-card-criterion__name"
       >
         {{ criterion.text }}
@@ -34,9 +34,9 @@
       />
     </div>
     <component
-      :is="answerComponent"
+      :is="answerField.component"
       :answer="auditFormAnswer"
-      :question="auditFormQuestion"
+      :question="answerField.question"
       mode="read"
       @update:answer="updateAnswer"
     />
@@ -87,29 +87,39 @@ const answer = computed(() => answers.value[criterion.id]);
 const isCommentOpened = ref(false);
 const isDescriptionOpened = ref(false);
 
-const AnswerComponents = {
-	[CriterionType.Score]: AuditFormQuestionScore,
-	[CriterionType.Choice]: AuditFormQuestionOptions,
-	[CriterionType.Yes]: AuditFormQuestionYes,
-};
-
-const isRequired = computed(
-	() => !!(criterion.score ?? criterion.choice)?.required,
-);
-
 const criterionType = computed(() =>
 	Object.values(CriterionType).find((type) => criterion[type]),
 );
 
-const answerComponent = computed(() => AnswerComponents[criterionType.value]);
-
-const auditFormQuestion = computed(() => ({
-	min: criterion.score?.scale?.first,
-	max: criterion.score?.scale?.last,
-	options: criterion.choice?.options,
-	allowNa: criterion.allowNa,
-	criticalViolation: criterion.yes?.critical,
-}));
+const answerField = computed(() => {
+	const { score, choice, yes, allowNa } = criterion;
+	if (score)
+		return {
+			component: AuditFormQuestionScore,
+			required: score.required,
+			question: {
+				allowNa,
+				min: score.scale?.first,
+				max: score.scale?.last,
+			},
+		};
+	if (choice)
+		return {
+			component: AuditFormQuestionOptions,
+			required: choice.required,
+			question: {
+				allowNa,
+				options: choice.options,
+			},
+		};
+	return {
+		component: AuditFormQuestionYes,
+		question: {
+			allowNa,
+			criticalViolation: yes?.critical,
+		},
+	};
+});
 
 const auditFormAnswer = computed(() => {
 	if (!answer.value) return null;
